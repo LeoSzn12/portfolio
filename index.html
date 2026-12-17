@@ -371,7 +371,7 @@ a { color: inherit; }
           <div class="eyebrow">Ankit Patel<span class="eb-more"> · Island Lab</span></div>
           <h1>I'm not an engineer. I learned to build with AI, and now my apps are live.</h1>
           <p class="sub">I try every new AI tool by building something real with it, one experiment at a time.</p>
-          <p class="proof">2 apps live on the App Store · Open to roles building with AI</p>
+          <p class="proof">2 apps live on the App Store · Open to collaborations</p>
         </div>
         <div class="bar-btns">
           <button type="button" class="cta-main" id="btn-projects">Projects</button>
@@ -380,7 +380,7 @@ a { color: inherit; }
       </div>
       <div class="intro" id="intro">
         <p>I took Blink Stop from a web game to the App Store with Claude Code, and versions 1.0 and 1.0.1 shipped in November 2026. Immerse is live too, and five more are on the bench.<span class="lead-more"> Each building here is one of them.</span></p>
-        <p class="role">Open to roles building with AI at labs and startups</p>
+        <p class="role">Open to collaborations, projects and the right team</p>
         <nav class="cta" aria-label="Contact">
           <a href="https://www.linkedin.com/in/ankitpatel12/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://x.com/RealAnkitPatel" target="_blank" rel="noopener" aria-label="X, @RealAnkitPatel">X</a>
@@ -473,7 +473,7 @@ const APPS = [
     links: [] },
   { id: "about", name: "About Ankit", short: "About", color: "#f2f0ff", icon: "hello", status: ["Builder", "pre"],
     pitch: "I'm not a software engineer. I'm a builder, a tinkerer who can't leave a new model, tool or harness alone. When something new drops, I'm in it that night, poking at it to see how far it'll go. Sometimes it breaks. Sometimes it turns into an app: Immerse and Blink Stop are live on the App Store, and five more are in progress. I love every minute of it.",
-    scan: ["Open to roles building with AI at frontier labs and AI startups",
+    scan: ["Open to collaborations, projects and the right team",
            "Shipped: Immerse and Blink Stop, both live on the web and the App Store",
            "Building: five more, across learning, habits, music, money and founder tools"],
     tags: [], standout: null,
@@ -1298,7 +1298,7 @@ const contactHTML = () => CONTACT.filter(([, href]) => href).map(([label, href])
 function renderList() {
   const tool = APPS.find((a) => a.id === "toolbox");
   plist.innerHTML = `
-    <div class="plist-head"><div><h2 id="plist-title">Projects</h2><p class="role">Open to roles building with AI at labs and startups</p></div>
+    <div class="plist-head"><div><h2 id="plist-title">Projects</h2><p class="role">Open to collaborations, projects and the right team</p></div>
       <button class="shop-x" type="button" data-close-list aria-label="Close projects list">×</button></div>
     <div class="plist-body">
       ${PROJECTS.map((a) => `
