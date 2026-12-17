@@ -2,20 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Ankit Patel's Island Lab</title>
+<title>Ankit Patel | I build apps with AI</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Ankit Patel's apps and AI tools as workshops on a floating island, plus a few things to play with.">
-<meta property="og:title" content="Ankit Patel's Island Lab">
-<meta property="og:description" content="Apps and AI tools by Ankit Patel, one workshop each on a floating island. Tap a building, or skip a stone in the pond.">
+<meta name="description" content="I'm not an engineer. I learned to build with AI, and now my apps are live: two on the App Store, five more in progress. Each one is a building on this island.">
+<meta property="og:title" content="Ankit Patel | I build apps with AI">
+<meta property="og:description" content="I'm not an engineer. I learned to build with AI, and now my apps are live. Two are on the App Store. Tap a building to see how each one was built.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ankitpatel.si/">
+<meta property="og:image" content="https://ankitpatel.si/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ankit Patel: I'm not an engineer. I learned to build with AI, and now my apps are live. A floating island with one building per app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@RealAnkitPatel">
+<link rel="canonical" href="https://ankitpatel.si/">
 <meta name="theme-color" content="#2a6fd6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='26' rx='26' ry='11' fill='%239ee374'/%3E%3Cpath d='M6 27 L58 27 L36 58 Z' fill='%23c98a4b'/%3E%3Ccircle cx='32' cy='18' r='5' fill='%23ffcf6b'/%3E%3C/svg%3E">
 <style>body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap"></noscript>
 <style>
 /* Layout: phone-first. A full-screen island you drag and pinch, the masthead over the sky, a play dock at the right thumb, and the harbor board pinned along the bottom (right column on wide screens). Sky follows a day, dusk or night dial. */
 :root {
@@ -113,6 +120,9 @@ a { color: inherit; }
 .masthead::before { content: ""; position: absolute; inset: 0 0 -36px 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(8, 20, 70, .6), rgba(8, 20, 70, .3) 65%, rgba(8, 20, 70, 0)); }
 .masthead .eyebrow, .masthead p.role { text-shadow: 0 1px 8px rgba(5, 8, 30, .7); }
 .masthead p.sub { margin: 0 0 4px; max-width: 52ch; }
+/* phones only: the proof and the ask stay on screen; wide screens show them in the intro */
+.masthead p.proof { display: none; }
+@media (max-width: 899px) { .masthead p.proof { display: block; grid-column: 1 / -1; margin: 5px 0 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: .03em; line-height: 1.35; color: var(--amber); opacity: 1; text-shadow: 0 1px 8px rgba(5, 8, 30, .8); } }
 
 /* top bar: name, one line, Projects and an info button; the full intro is one tap away on phones */
 .masthead .bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -344,6 +354,7 @@ a { color: inherit; }
   .hint { bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); }
   .toast { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); font-size: 12.5px; padding: 6px 12px; }
 }
+.calm .world, .calm .world * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -360,6 +371,7 @@ a { color: inherit; }
           <div class="eyebrow">Ankit Patel<span class="eb-more"> · Island Lab</span></div>
           <h1>I'm not an engineer. I learned to build with AI, and now my apps are live.</h1>
           <p class="sub">I try every new AI tool by building something real with it, one experiment at a time.</p>
+          <p class="proof">2 apps live on the App Store · Open to roles building with AI</p>
         </div>
         <div class="bar-btns">
           <button type="button" class="cta-main" id="btn-projects">Projects</button>
@@ -402,14 +414,14 @@ a { color: inherit; }
 <script>
 /* ---------- Shared project data (from the live portfolio) ---------- */
 const APPS = [
-  { id: "immerse", agents: {"lines": ["Started in August 2025 as a Replit project, built with Replit's AI agent: 567 commits through December 2025.", "Book upload, chapter audio with OpenAI voices, FFmpeg trailers and character portraits, on React, Vite and Express."], "unverified": "The App Store app and immersebooks.com are built in another place, so their later work isn't in this repo."}, built: "Shipped the iPhone app and the website: book trailers, character chat, series recaps and reader shelves.", name: "Immerse", color: "#8d7bff", icon: "book", status: ["Live", "live"],
+  { id: "immerse", agents: {"lines": ["Started in August 2025 as a Replit project, built with Replit's AI agent: 567 commits through December 2025.", "Book upload, chapter audio with OpenAI voices, FFmpeg trailers and character portraits, on React, Vite and Express."], "unverified": "I built the App Store app and immersebooks.com in a separate codebase, so their later work isn't in this history."}, built: "Shipped the iPhone app and the website: book trailers, character chat, series recaps and reader shelves.", name: "Immerse", color: "#8d7bff", icon: "book", status: ["Live", "live"],
     pitch: "Cinematic book trailers, a cast you can meet, and a bookshelf that shows who you are as a reader.",
     scan: ["Watch a book's trailer and meet its characters before you pick what to read next",
            "Catch up on a series with book-by-book recaps, or read the classics with audio",
            "Find books by trope or mood, and build a shelf with your Top 5 and half-star reviews"],
     tags: ["iPhone app", "Web"], standout: ["Standout", "Character chat: talk with the cast of a book."],
     links: [["Visit Immerse", "https://immersebooks.com", "primary"], ["App Store", "https://apps.apple.com/app/id6761164604"]] },
-  { id: "blink-stop", agents: {"lines": ["Began as a web game in November 2025, then became an iPhone app in fall 2026: on-device MediaPipe face tracking wrapped with Capacitor.", "Claude Code co-wrote about a third of the 94 commits, the November 2026 push: holiday skins, Balloon Pop, blink clips and App Store prep.", "GitHub Actions builds the iPhone app in the cloud and sends it to TestFlight after an approval step. The repo is at version 1.0.1."], "unverified": "The App Store release dates come from Ankit, not the repo."}, built: "Took it from a web game to an iPhone app on the App Store, with Claude Code on the November 2026 push. Versions 1.0 and 1.0.1 shipped in November 2026.", name: "Blink Stop", color: "#ff4d6d", icon: "eye", status: ["Live", "live"],
+  { id: "blink-stop", agents: {"lines": ["Began as a web game in November 2025, then became an iPhone app in fall 2026: on-device MediaPipe face tracking wrapped with Capacitor.", "Claude Code co-wrote about a third of the 94 commits, the November 2026 push: holiday skins, Balloon Pop, blink clips and App Store prep.", "GitHub Actions builds the iPhone app in the cloud and sends it to TestFlight after an approval step. The repo is at version 1.0.1."], "unverified": "The release dates aren't in the code history; they're on the App Store listing."}, built: "Took it from a web game to an iPhone app on the App Store, with Claude Code on the November 2026 push. Versions 1.0 and 1.0.1 shipped in November 2026.", name: "Blink Stop", color: "#ff4d6d", icon: "eye", status: ["Live", "live"],
     pitch: "A staring contest against your phone's camera. Blink and you lose, so the whole family plays.",
     scan: ["Classic, Precision, Endurance and Daily modes, plus Balloon Pop",
            "Face tracking runs on the device, and scores stay on it",
@@ -423,7 +435,7 @@ const APPS = [
            "Release week results with a first-week number, an all-time ladder and a share card"],
     tags: ["Next.js", "TypeScript", "Zustand", "Web Audio", "Gemini"], standout: ["AI inside", "A critic panel scores each album with reasons you can read, and Gemini can narrate it."],
     links: [["Play in your browser", "https://leoszn12.github.io/album-architect/", "primary"], ["Code", "https://github.com/LeoSzn12/album-architect"]] },
-  { id: "electric-city", agents: {"lines": ["The game is one web file. This repo wraps it as an offline iPhone and iPad app with Capacitor.", "Claude Code wrote all six commits here in November 2026: the app shell, tests on the app build, privacy and support pages and the App Store listing.", "GitHub Actions runs the tests on every push and builds TestFlight releases after an approval step."], "unverified": "How the game file itself was built isn't in this repo."}, built: "A phone and iOS game for kids, from wiring one house up to a whole city, with a guide who reads every step aloud.", name: "Electric City", color: "#3fd2ff", icon: "bolt", status: ["In testing", "test"],
+  { id: "electric-city", agents: {"lines": ["The game is one web file. This repo wraps it as an offline iPhone and iPad app with Capacitor.", "Claude Code wrote all six commits here in November 2026: the app shell, tests on the app build, privacy and support pages and the App Store listing.", "GitHub Actions runs the tests on every push and builds TestFlight releases after an approval step."], "unverified": "The game file's own build history lives outside this repo."}, built: "A phone and iOS game for kids, from wiring one house up to a whole city, with a guide who reads every step aloud.", name: "Electric City", color: "#3fd2ff", icon: "bolt", status: ["In testing", "test"],
     pitch: "Kids learn how power gets from the plant to the light switch by wiring up a city.",
     scan: ["Wire bulbs, switches, breakers and transformers, from one house up to a whole city",
            "Volt, a friendly guide who reads every step aloud",
@@ -454,7 +466,7 @@ const APPS = [
   { id: "toolbox", name: "The Toolbox", short: "Toolbox", color: "#ff7ad9", icon: "wrench", status: ["Always growing", "dev"],
     pitch: "The models, agents and tools I keep reaching for, and what I use each one for. New ones get tried the week they drop.",
     scan: ["Agents that write code with me: Claude Code, Codex, Gemini, Antigravity and Abacus DeepAgent",
-           "Models inside my apps: Gemini narration in First Week, on-device face tracking with MediaPipe in Blink Stop, ElevenLabs voices in Confessions",
+           "Models inside my apps: Gemini narration in First Week and on-device face tracking with MediaPipe in Blink Stop",
            "Video and launch content: Google Flow, Remotion and FFmpeg",
            "Shipping: GitHub Actions, Vercel, Cloudflare and Capacitor for iOS"],
     tags: [], standout: ["How I work", "I give agents a written charter or rulebook, then review and ship what they build."],
@@ -483,7 +495,7 @@ const ICONS = {
 function iconSVG(name, size, stroke) {
   return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${stroke || "currentColor"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 }
-/* Contact links. Resume and email stay empty until Ankit sends them; empty ones show as placeholders. */
+/* Contact links. Resume and email stay hidden until they have a link: fill in the link to show the button. */
 const CONTACT = [
   ["LinkedIn", "https://www.linkedin.com/in/ankitpatel12/"],
   ["X @RealAnkitPatel", "https://x.com/RealAnkitPatel"],
@@ -507,7 +519,7 @@ const store = {
 };
 
 /* ---------- Sound (tiny synth, no files) ---------- */
-let soundOn = store.get("sound", true), actx = null;
+let soundOn = store.get("sound", false), actx = null;
 function tone(freq, dur, type, vol, delay) {
   if (!soundOn) return;
   try {
@@ -1232,10 +1244,10 @@ function render(a) {
         <span class="pill k-${a.status[1]}"><span class="dot"></span>${esc(a.status[0])}</span></div>
       <p class="lede">${esc(a.pitch)}</p>
       ${links || a.sealed ? `<div class="actions">${links}${a.sealed ? `<span class="sealed">Live site ${esc(a.sealed.toLowerCase())}</span>` : ""}</div>` : ""}
-      <div><div class="sect-k">${a.id === "about" ? "So far" : a.id === "toolbox" ? "On the wall" : "On the bench"}</div><ul class="scan">${a.scan.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
+      <div><div class="sect-k">${a.id === "about" ? "So far" : a.id === "toolbox" ? "On the wall" : "Highlights"}</div><ul class="scan">${a.scan.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
       ${a.standout ? `<div class="callout"><div class="sect-k">${esc(a.standout[0])}</div>${esc(a.standout[1])}</div>` : ""}
       ${a.tags.length ? `<div><div class="sect-k">Built with</div><div class="chips">${a.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div></div>` : ""}
-      ${a.agents ? `<div class="agents"><div class="sect-k">How I built this with agents</div><ul class="scan">${a.agents.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>${a.agents.unverified ? `<p class="unv"><strong>Not checked:</strong> ${esc(a.agents.unverified)}</p>` : ""}<p class="src">From the project's code history on GitHub.</p></div>` : ""}
+      ${a.agents ? `<div class="agents"><div class="sect-k">How I built this with agents</div><ul class="scan">${a.agents.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>${a.agents.unverified ? `<p class="unv"><strong>Note:</strong> ${esc(a.agents.unverified)}</p>` : ""}<p class="src">From the project's code history on GitHub.</p></div>` : ""}
       <div class="nav"><button type="button" data-go="${prev.id}">← ${esc(shortName(prev))}</button><button type="button" data-close>Back to island</button><button type="button" data-go="${next.id}">${esc(shortName(next))} →</button></div>
     </div>`;
   shop.querySelector("#shop-x").addEventListener("click", close);
@@ -1249,7 +1261,7 @@ function powerUp(a) {
   if (REDUCED) { meter.setAttribute("width", 130); readout.textContent = `${shortName(a)} · online`; return; }
   const t0 = performance.now(), dur = 850; sparks.setAttribute("opacity", 1); tone(220, .6, "sawtooth", .015); tone(440, .5, "sine", .03, .45);
   (function step(now) {
-    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    const p = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
     meter.setAttribute("width", (130 * e).toFixed(1)); core.style.transform = `scale(${(.6 + .5 * e).toFixed(3)})`;
     readout.textContent = p < 1 ? `Powering up · ${Math.round(e * 100)}%` : `${shortName(a)} · online`;
     if (p < 1) requestAnimationFrame(step); else powerTimer = setTimeout(() => sparks.setAttribute("opacity", 0), 900);
@@ -1260,7 +1272,7 @@ function open(id, fromNav) {
   if (!currentId) { lastFocus = document.activeElement; camBefore = { cx: cam.cx, cy: cam.cy, w: cam.w }; }
   currentId = id; findsPanel.hidden = true; hideHint();
   flyTo({ cx: a.x, cy: a.y - a.spot.h * .6, w: 300 });
-  render(a);
+  render(a); setCalm(true);
   backdrop.hidden = false; shop.hidden = false;
   requestAnimationFrame(() => { backdrop.classList.add("open"); shop.classList.add("open"); });
   shop.querySelector(fromNav ? "[data-go]" : "#shop-x").focus({ preventScroll: true });
@@ -1268,7 +1280,7 @@ function open(id, fromNav) {
 }
 function close() {
   if (!currentId) return;
-  currentId = null;
+  currentId = null; if (!listOpen) wake();
   shop.classList.remove("open"); backdrop.classList.remove("open");
   setTimeout(() => { if (!currentId) { shop.hidden = true; if (!listOpen) backdrop.hidden = true; } }, REDUCED ? 0 : 260);
   flyTo(camBefore || home);
@@ -1281,9 +1293,8 @@ backdrop.addEventListener("click", () => { if (listOpen) closeList(); else close
 const plist = document.getElementById("plist");
 let listOpen = false, listFocus = null;
 const PROJECTS = APPS.filter((a) => a.id !== "about" && a.id !== "toolbox");
-const contactHTML = () => CONTACT.map(([label, href]) => href
-  ? `<a href="${href}" ${href.startsWith("mailto:") ? "" : 'target="_blank" rel="noopener"'}>${esc(label)}</a>`
-  : `<span title="Coming soon">${esc(label)} (adding soon)</span>`).join("");
+const contactHTML = () => CONTACT.filter(([, href]) => href).map(([label, href]) =>
+  `<a href="${href}" ${href.startsWith("mailto:") ? "" : 'target="_blank" rel="noopener"'}>${esc(label)}</a>`).join("");
 function renderList() {
   const tool = APPS.find((a) => a.id === "toolbox");
   plist.innerHTML = `
@@ -1307,14 +1318,14 @@ function openList() {
   if (currentId) close();
   if (listOpen) return;
   listOpen = true; listFocus = document.activeElement; findsPanel.hidden = true; hideHint();
-  renderList(); backdrop.hidden = false; plist.hidden = false;
+  renderList(); setCalm(true); backdrop.hidden = false; plist.hidden = false;
   requestAnimationFrame(() => { backdrop.classList.add("open"); plist.classList.add("open"); });
   plist.querySelector("[data-close-list]").focus({ preventScroll: true });
   try { if (location.hash !== "#projects") history.replaceState(null, "", "#projects"); } catch (_) {}
 }
 function closeList(quiet) {
   if (!listOpen) return;
-  listOpen = false;
+  listOpen = false; if (!currentId) wake();
   plist.classList.remove("open"); if (!quiet) backdrop.classList.remove("open");
   setTimeout(() => { if (!listOpen) plist.hidden = true; if (!listOpen && !currentId) backdrop.hidden = true; }, REDUCED ? 0 : 260);
   if (!quiet) {
@@ -1351,7 +1362,7 @@ function stopTour() {
 }
 function startTour(clean) {
   if (currentId) close(); if (listOpen) closeList();
-  touring = true; document.body.classList.add("touring");
+  touring = true; setCalm(false); document.body.classList.add("touring");
   if (clean) { document.body.classList.add("tour-clean"); layout(); }
   let i = -1;
   const step = () => {
@@ -1367,6 +1378,16 @@ function startTour(clean) {
 }
 ["pointerdown", "keydown", "wheel"].forEach((ev) => window.addEventListener(ev, () => { if (touring) stopTour(); }, { capture: true, passive: true }));
 
+/* ---------- Calm: pause the island's ambient motion while a card or the list covers it, and after 20 s without input (saves phone battery). The tour never goes calm. ---------- */
+let calm = false, idleTimer = null;
+function setCalm(on) { if (calm === on) return; calm = on; document.body.classList.toggle("calm", on); }
+function wake() {
+  clearTimeout(idleTimer);
+  if (!currentId && !listOpen) setCalm(false);
+  idleTimer = setTimeout(() => { if (!touring) setCalm(true); }, 20000);
+}
+["pointerdown", "pointermove", "keydown", "wheel", "touchstart"].forEach((ev) => window.addEventListener(ev, wake, { passive: true }));
+
 /* ---------- Loop ---------- */
 function tick(now) {
   if (anim) {
@@ -1374,7 +1395,7 @@ function tick(now) {
     cam.cx = anim.from.cx + (anim.to.cx - anim.from.cx) * e; cam.cy = anim.from.cy + (anim.to.cy - anim.from.cy) * e; cam.w = anim.from.w + (anim.to.w - anim.from.w) * e;
     clampCam(); applyCam(); if (p >= 1) anim = null;
   }
-  if (!REDUCED && !document.hidden) {
+  if (!REDUCED && !document.hidden && !calm) {
     drones.forEach((d) => {
       const t = now / (2600 + d.i * 700) + d.i * 2.1;
       let x = CX + Math.cos(t) * (RX + 30 + d.i * 22), y = CY - 70 - d.i * 34 + Math.sin(t) * (RY * .5);
@@ -1403,7 +1424,7 @@ function layout() {
 layout();
 window.addEventListener("resize", layout);
 requestAnimationFrame(layout);
-requestAnimationFrame(tick);
+requestAnimationFrame(tick); wake();
 const tourQ = new URLSearchParams(location.search).get("tour");
 if (tourQ !== null) { scene.classList.add("played"); startTour(tourQ === "clean"); }
 else if (location.hash.startsWith("#tour")) { scene.classList.add("played"); startTour(location.hash === "#tour=clean"); }
