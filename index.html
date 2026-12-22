@@ -213,6 +213,13 @@ a { color: inherit; }
 @keyframes drift2 { from { transform: translateX(0); } to { transform: translateX(120px); } }
 @keyframes drift { from { transform: translateX(-200px) } to { transform: translateX(1300px) } }
 .ring-pulse { animation: rp 3s ease-in-out infinite; }
+/* live apps: a slow beacon behind the badge */
+.beacon { transform-box: fill-box; transform-origin: center; animation: beacon 2.8s ease-out infinite; }
+.beacon.b2 { animation-delay: 1.4s; }
+@keyframes beacon { 0% { transform: scale(.7); opacity: .55 } 100% { transform: scale(1.35); opacity: 0 } }
+/* first load: each building drops onto the island */
+.bld.rise { transform-box: fill-box; transform-origin: 50% 100%; animation: rise .7s cubic-bezier(.2, 1.3, .4, 1) both; animation-delay: calc(.25s + var(--i, 0) * .09s); }
+@keyframes rise { from { transform: translateY(-40px) scale(.85); opacity: 0 } to { transform: none; opacity: 1 } }
 @keyframes rp { 0%,100% { opacity: .3 } 50% { opacity: .75 } }
 .bloom { transform-box: fill-box; transform-origin: 50% 100%; animation: grow .9s cubic-bezier(.2,1.4,.4,1) both; }
 @keyframes grow { from { transform: scale(0) } to { transform: scale(1) } }
@@ -361,6 +368,7 @@ a { color: inherit; }
   .toast { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); font-size: 12.5px; padding: 6px 12px; }
 }
 .calm .world, .calm .world * { animation-play-state: paused !important; }
+.calm .world .bld.rise { animation-play-state: running !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -420,14 +428,14 @@ a { color: inherit; }
 <script>
 /* ---------- Shared project data (from the live portfolio) ---------- */
 const APPS = [
-  { id: "immerse", agents: {"lines": ["Started in August 2025 as a Replit project, built with Replit's AI agent: 567 commits through December 2025.", "Book upload, chapter audio with OpenAI voices, FFmpeg trailers and character portraits, on React, Vite and Express."], "unverified": "I built the App Store app and immersebooks.com in a separate codebase, so their later work isn't in this history."}, built: "Shipped the iPhone app and the website: book trailers, character chat, series recaps and reader shelves.", name: "Immerse", color: "#8d7bff", icon: "book", status: ["Live", "live"],
+  { id: "immerse", agents: {"lines": ["Started in August 2025 as a Replit project, built with Replit's AI agent: 567 commits through December 2025.", "Book upload, chapter audio with OpenAI voices, FFmpeg trailers and character portraits, on React, Vite and Express."], "unverified": "I built the App Store app and immersebooks.com in a separate codebase, so their later work isn't in this history."}, built: "Started on Replit's AI agent (567 commits in five months), then shipped the iPhone app and the website: trailers, character chat, recaps and reader shelves.", name: "Immerse", color: "#8d7bff", icon: "book", status: ["Live", "live"],
     pitch: "Cinematic book trailers, a cast you can meet, and a bookshelf that shows who you are as a reader.",
     scan: ["Watch a book's trailer and meet its characters before you pick what to read next",
            "Catch up on a series with book-by-book recaps, or read the classics with audio",
            "Find books by trope or mood, and build a shelf with your Top 5 and half-star reviews"],
     tags: ["iPhone app", "Web"], standout: ["Standout", "Character chat: talk with the cast of a book."],
     links: [["Visit Immerse", "https://immersebooks.com", "primary"], ["App Store", "https://apps.apple.com/app/id6761164604"]] },
-  { id: "blink-stop", agents: {"lines": ["Began as a web game in November 2025, then became an iPhone app in fall 2026: on-device MediaPipe face tracking wrapped with Capacitor.", "Claude Code co-wrote about a third of the 94 commits, the November 2026 push: holiday skins, Balloon Pop, blink clips and App Store prep.", "GitHub Actions builds the iPhone app in the cloud and sends it to TestFlight after an approval step. The repo is at version 1.0.1."], "unverified": "The release dates aren't in the code history; they're on the App Store listing."}, built: "Took it from a web game to an iPhone app on the App Store, with Claude Code on the November 2026 push. Versions 1.0 and 1.0.1 shipped in November 2026.", name: "Blink Stop", color: "#ff4d6d", icon: "eye", status: ["Live", "live"],
+  { id: "blink-stop", agents: {"lines": ["Began as a web game in November 2025, then became an iPhone app in fall 2026: on-device MediaPipe face tracking wrapped with Capacitor.", "Claude Code co-wrote about a third of the 94 commits, the November 2026 push: holiday skins, Balloon Pop, blink clips and App Store prep.", "GitHub Actions builds the iPhone app in the cloud and sends it to TestFlight after an approval step. The repo is at version 1.0.1."], "unverified": "The release dates aren't in the code history; they're on the App Store listing."}, built: "Took a web game to the App Store with Claude Code: on-device face tracking, cloud builds to TestFlight, and versions 1.0 and 1.0.1 in November 2026.", name: "Blink Stop", color: "#ff4d6d", icon: "eye", status: ["Live", "live"],
     pitch: "A staring contest against your phone's camera. Blink and you lose, so the whole family plays.",
     scan: ["Classic, Precision, Endurance and Daily modes, plus Balloon Pop",
            "Face tracking runs on the device, and scores stay on it",
@@ -441,7 +449,7 @@ const APPS = [
            "Built-in tools for unit economics, growth and cash runway"],
     tags: ["TypeScript", "Turborepo", "Claude API"], standout: ["AI inside", "A multi-model advisor council, with Claude as a provider, grounded in cited passages."],
     links: [], sealed: "Opens at launch" },
-  { id: "routine", agents: {"lines": ["Started November 16, 2026: a Cloudflare Worker with a D1 database, plus agent tools (MCP) so an assistant can check you in and plan your day.", "Claude Code added the research-based habit coach and the GitHub Actions deploy to Cloudflare."], "unverified": "The first build commit is signed \"Routine builder\", so the agent behind it isn't named."}, built: "A Cloudflare app with agent tools (MCP) so an AI assistant can check you in and plan your day; Claude Code added the coach and the deploy.", name: "Routine", color: "#4ef09a", icon: "ring", status: ["In development", "dev"],
+  { id: "routine", agents: {"lines": ["Started November 16, 2026: a Cloudflare Worker with a D1 database, plus agent tools (MCP) so an assistant can check you in and plan your day.", "Claude Code added the research-based habit coach and the GitHub Actions deploy to Cloudflare."], "unverified": "The first build commit is signed \"Routine builder\", so the agent behind it isn't named."}, built: "Built the app and its MCP tools, so any AI assistant can check you in and plan your day; Claude Code added the coach and the deploy.", name: "Routine", color: "#4ef09a", icon: "ring", status: ["In development", "dev"],
     pitch: "A daily habit coach that scores your day, keeps your streaks and nudges you at the right time.",
     scan: ["A score for every day, streaks and 28-day patterns",
            "Coaching tips grounded in habit research",
@@ -455,14 +463,14 @@ const APPS = [
            "Release week results with a first-week number, an all-time ladder and a share card"],
     tags: ["Next.js", "TypeScript", "Zustand", "Web Audio", "Gemini"], standout: ["AI inside", "A critic panel scores each album with reasons you can read, and Gemini can narrate it."],
     links: [["Play in your browser", "https://leoszn12.github.io/album-architect/", "primary"], ["Code", "https://github.com/LeoSzn12/album-architect"]] },
-  { id: "electric-city", agents: {"lines": ["The game is one web file. This repo wraps it as an offline iPhone and iPad app with Capacitor.", "Claude Code wrote all six commits here in November 2026: the app shell, tests on the app build, privacy and support pages and the App Store listing.", "GitHub Actions runs the tests on every push and builds TestFlight releases after an approval step."], "unverified": "The game file's own build history lives outside this repo."}, built: "A phone and iOS game for kids, from wiring one house up to a whole city, with a guide who reads every step aloud.", name: "Electric City", color: "#3fd2ff", icon: "bolt", status: ["In testing", "test"],
+  { id: "electric-city", agents: {"lines": ["The game is one web file. This repo wraps it as an offline iPhone and iPad app with Capacitor.", "Claude Code wrote all six commits here in November 2026: the app shell, tests on the app build, privacy and support pages and the App Store listing.", "GitHub Actions runs the tests on every push and builds TestFlight releases after an approval step."], "unverified": "The game file's own build history lives outside this repo."}, built: "Turned a one-file web game into an offline iPhone and iPad app with Claude Code: tests, privacy pages, the App Store listing and TestFlight builds.", name: "Electric City", color: "#3fd2ff", icon: "bolt", status: ["In testing", "test"],
     pitch: "Kids learn how power gets from the plant to the light switch by wiring up a city.",
     scan: ["Wire bulbs, switches, breakers and transformers, from one house up to a whole city",
            "Volt, a friendly guide who reads every step aloud",
            "A sandbox and a build-your-own-city mode"],
     tags: ["JavaScript", "Mobile web", "iOS"], standout: null,
     links: [], sealed: "Opens at launch" },
-  { id: "giftgrow", agents: {"lines": ["Abacus DeepAgent built the first full version in January 2026.", "AGENTS.md holds a permanent agent charter, and CLAUDE.md and GEMINI.md sit beside it. Its money rule: GiftGrow never holds the money.", "A pre-launch security pass landed in October 2026, and Claude Code handled the November dependency upgrades and launch checklist."], "unverified": "The October commits don't say which agent wrote them."}, built: "A first version by Abacus DeepAgent, then agents working from one charter that keeps money handling honest.", name: "GiftGrow", color: "#ff9a6b", icon: "sprout", status: ["Pre-launch", "pre"],
+  { id: "giftgrow", agents: {"lines": ["Abacus DeepAgent built the first full version in January 2026.", "AGENTS.md holds a permanent agent charter, and CLAUDE.md and GEMINI.md sit beside it. Its money rule: GiftGrow never holds the money.", "A pre-launch security pass landed in October 2026, and Claude Code handled the November dependency upgrades and launch checklist."], "unverified": "The October commits don't say which agent wrote them."}, built: "Abacus DeepAgent built the first version; now every agent works from one charter whose first rule is that GiftGrow never touches the money.", name: "GiftGrow", color: "#ff9a6b", icon: "sprout", status: ["Pre-launch", "pre"],
     pitch: "Gift pages for kids, where family give toward a child's future and leave messages they'll keep.",
     scan: ["Private child pages, goals and invite links for trusted family",
            "Gifts go through approved providers, so GiftGrow never holds the money",
@@ -481,7 +489,7 @@ const APPS = [
     pitch: "I'm not a software engineer. I'm a builder, a tinkerer who can't leave a new model, tool or harness alone. When something new drops, I'm in it that night, poking at it to see how far it'll go. Sometimes it breaks. Sometimes it turns into an app: Immerse and Blink Stop are live on the App Store, and five more are in progress. I love every minute of it.",
     scan: ["Open to collaborations, projects and the right team",
            "Shipped: Immerse and Blink Stop, both live on the web and the App Store",
-           "Building: five more, across learning, habits, music, money and founder tools"],
+           "Building: five more, across founder tools, habits, music, kids' learning and family gifting"],
     tags: [], standout: null,
     links: [["Let's talk", "https://www.linkedin.com/in/ankitpatel12/", "primary"], ["X @RealAnkitPatel", "https://x.com/RealAnkitPatel"], ["GitHub", "https://github.com/LeoSzn12"]] }
 ];
@@ -852,6 +860,10 @@ function drawBuilding(a, parent) {
   }
   if (s.b) {
     const topY = y - s.b - (s.kind === "lookout" ? 0 : 0);
+    if (a.status[1] === "live") {
+      el("circle", { cx: x, cy: topY, r: 36, fill: c, opacity: .22, class: "beacon" }, g);
+      el("circle", { cx: x, cy: topY, r: 29, fill: "none", stroke: "#ffffff", "stroke-width": 2, opacity: .7, class: "beacon b2" }, g);
+    }
     const holo = el("g", { class: "holo" }, g);
     el("circle", { cx: x, cy: topY, r: 22, fill: "#ffffff", ...ink(2.4) }, holo);
     el("circle", { cx: x, cy: topY, r: 17, fill: "none", stroke: c, "stroke-width": 3 }, holo);
@@ -909,7 +921,7 @@ const items = [
   { y: LIGHT.y, light: 1 }, { y: CAT.y, cat: 1 }
 ].sort((p, q) => p.y - q.y);
 items.forEach((it) => {
-  if (it.a) { it.a.node = drawBuilding(it.a, isle); return; }
+  if (it.a) { const n = drawBuilding(it.a, isle); n.classList.add("rise"); n.style.setProperty("--i", APPS.indexOf(it.a)); n.addEventListener("animationend", (e) => { if (e.target === n) n.classList.remove("rise"); }); it.a.node = n; return; }
   if (it.light) { lampNode = drawLighthouse(isle); return; }
   if (it.cat) { catParts = drawCat(isle); return; }
   const [x, y] = it.tree, r = rnd();
