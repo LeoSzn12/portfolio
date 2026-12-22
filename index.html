@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@RealAnkitPatel">
 <link rel="canonical" href="https://ankitpatel.si/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ankit Patel","url":"https://ankitpatel.si/","description":"I'm not an engineer. I learned to build with AI, and now my apps are live.","sameAs":["https://www.linkedin.com/in/ankitpatel12/","https://x.com/RealAnkitPatel","https://github.com/LeoSzn12"]}</script>
 <meta name="theme-color" content="#2a6fd6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='26' rx='26' ry='11' fill='%239ee374'/%3E%3Cpath d='M6 27 L58 27 L36 58 Z' fill='%23c98a4b'/%3E%3Ccircle cx='32' cy='18' r='5' fill='%23ffcf6b'/%3E%3C/svg%3E">
 <style>body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -122,7 +123,7 @@ a { color: inherit; }
 .masthead p.sub { margin: 0 0 4px; max-width: 52ch; }
 /* phones only: the proof and the ask stay on screen; wide screens show them in the intro */
 .masthead p.proof { display: none; }
-@media (max-width: 899px) { .masthead p.proof { display: block; grid-column: 1 / -1; margin: 5px 0 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: .03em; line-height: 1.35; color: var(--amber); opacity: 1; text-shadow: 0 1px 8px rgba(5, 8, 30, .8); } }
+@media (max-width: 899px) { .masthead p.proof { display: block; grid-column: 1 / -1; justify-self: start; margin: 7px 0 0; padding: 3px 10px; border-radius: 999px; background: rgba(10, 16, 40, .62); font-family: var(--font-body); font-weight: 600; font-size: 12.5px; line-height: 1.35; color: var(--amber); opacity: 1; text-shadow: 0 1px 8px rgba(5, 8, 30, .8); } }
 
 /* top bar: name, one line, Projects and an info button; the full intro is one tap away on phones */
 .masthead .bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -133,6 +134,8 @@ a { color: inherit; }
 .masthead .icon-btn { width: 36px; padding: 0 !important; display: inline-grid; place-items: center; }
 .masthead .icon-btn svg { width: 20px; height: 20px; }
 @media (min-width: 900px) { .masthead .icon-btn { display: none; } }
+/* wide screens: a soft panel keeps the intro readable when a cloud drifts behind it */
+@media (min-width: 900px) { .masthead .intro { display: inline-block; max-width: 46ch; margin-left: -12px; padding: 10px 12px; border-radius: 14px; background: rgba(8, 20, 70, .38); } .masthead .intro p { max-width: none; } }
 @media (max-width: 899px) {
   .masthead { padding-top: calc(env(safe-area-inset-top, 0px) + 10px); padding-bottom: 10px; background: none; }
   .masthead::before { inset: 0 0 -24px 0; background: linear-gradient(180deg, rgba(8, 20, 70, .55), rgba(8, 20, 70, .25) 70%, rgba(8, 20, 70, 0)); transition: opacity .4s; }
@@ -283,6 +286,9 @@ a { color: inherit; }
 .pcard .acts span { border-style: dashed; background: none; color: var(--ink-dim); font-family: var(--font-mono); font-size: 12px; font-weight: 400; cursor: default; }
 .pcard .acts button { background: none; color: var(--ink-dim); font-weight: 500; }
 .plist .contact { display: flex; flex-wrap: wrap; gap: 6px; }
+.plist-head .contact.top { margin-top: 10px; }
+.plist-head .contact.top a { min-height: 36px; font-size: 13px; }
+.plist .callout.how ul { margin: 6px 0 0; }
 .plist .contact a, .plist .contact span { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; text-decoration: none; }
 .plist .contact span { border-style: dashed; color: var(--ink-dim); font-weight: 400; }
 
@@ -428,6 +434,20 @@ const APPS = [
            "Family scoreboard, holiday skins and shareable result cards"],
     tags: ["JavaScript", "MediaPipe", "Capacitor", "iOS", "Vercel"], standout: ["AI inside", "An on-device face-landmark model catches every blink in real time."],
     links: [["Play Blink Stop", "https://www.playblinkstop.com", "primary"], ["App Store", "https://apps.apple.com/us/app/blink-stop/id6822026817"], ["Code", "https://github.com/LeoSzn12/blink-stop"]] },
+  { id: "eios", agents: {"lines": ["Built July to October 2026. About two thirds of the 52 commits are co-written with Claude.", "52 advisor lenses answer from a private library of sources, and every answer shows its cited passages.", "The council also ships as a Claude Code plugin, and a GitHub Actions check runs it against real model providers."], "unverified": null}, built: "Built with Claude over four months: a council of 52 AI advisor lenses that cite their sources, also shipped as a Claude Code plugin.", name: "EIOS", full: "Executive Intelligence OS", color: "#c9d0ff", icon: "council", status: ["In development", "dev"],
+    pitch: "Founders ask a business question, and a council of 52 AI advisors answers with sources and a first move.",
+    scan: ["The right advisors are picked as you type, and each one cites its sources inline",
+           "Second opinions, one-page briefs and a scoreboard of open experiments",
+           "Built-in tools for unit economics, growth and cash runway"],
+    tags: ["TypeScript", "Turborepo", "Claude API"], standout: ["AI inside", "A multi-model advisor council, with Claude as a provider, grounded in cited passages."],
+    links: [], sealed: "Opens at launch" },
+  { id: "routine", agents: {"lines": ["Started November 16, 2026: a Cloudflare Worker with a D1 database, plus agent tools (MCP) so an assistant can check you in and plan your day.", "Claude Code added the research-based habit coach and the GitHub Actions deploy to Cloudflare."], "unverified": "The first build commit is signed \"Routine builder\", so the agent behind it isn't named."}, built: "A Cloudflare app with agent tools (MCP) so an AI assistant can check you in and plan your day; Claude Code added the coach and the deploy.", name: "Routine", color: "#4ef09a", icon: "ring", status: ["In development", "dev"],
+    pitch: "A daily habit coach that scores your day, keeps your streaks and nudges you at the right time.",
+    scan: ["A score for every day, streaks and 28-day patterns",
+           "Coaching tips grounded in habit research",
+           "Phone reminders, works offline, its own sign-in"],
+    tags: ["Cloudflare Workers", "D1", "Drizzle", "MCP", "Web Push"], standout: ["AI inside", "Agent tools (MCP) let an AI assistant check you in and plan your day."],
+    links: [], sealed: "Opens at launch" },
   { id: "first-week", agents: {"lines": ["Started in July 2026 from a fresh Next.js app. CLAUDE.md points to one AGENTS.md, so every agent works from the same rules.", "Codex prepared the friends-and-deploy release, and Claude Code patched security issues in the dependencies.", "A critic panel scores each album with reasons, and Gemini can narrate it, with a local fallback when it's off."], "unverified": "Most of the 35 commits don't say which agent wrote them."}, built: "Built with agents from one AGENTS.md rulebook: the draft, the rival, the release week and a critic panel that explains its scores.", name: "First Week", color: "#ffc83f", icon: "record", status: ["In development", "dev"],
     pitch: "Draft an album against a rival, drop it, and see how it sells in its first week.",
     scan: ["Pick a lane: Hip-Hop, R&B, Country, EDM, Bollywood or a decade",
@@ -442,24 +462,10 @@ const APPS = [
            "A sandbox and a build-your-own-city mode"],
     tags: ["JavaScript", "Mobile web", "iOS"], standout: null,
     links: [], sealed: "Opens at launch" },
-  { id: "routine", agents: {"lines": ["Started November 16, 2026: a Cloudflare Worker with a D1 database, plus agent tools (MCP) so an assistant can check you in and plan your day.", "Claude Code added the research-based habit coach and the GitHub Actions deploy to Cloudflare."], "unverified": "The first build commit is signed \"Routine builder\", so the agent behind it isn't named."}, built: "A Cloudflare app with agent tools (MCP) so an AI assistant can check you in and plan your day; Claude Code added the coach and the deploy.", name: "Routine", color: "#4ef09a", icon: "ring", status: ["In development", "dev"],
-    pitch: "A daily habit coach that scores your day, keeps your streaks and nudges you at the right time.",
-    scan: ["A score for every day, streaks and 28-day patterns",
-           "Coaching tips grounded in habit research",
-           "Phone reminders, works offline, its own sign-in"],
-    tags: ["Cloudflare Workers", "D1", "Drizzle", "MCP", "Web Push"], standout: ["AI inside", "Agent tools (MCP) let an AI assistant check you in and plan your day."],
-    links: [], sealed: "Opens at launch" },
-  { id: "eios", agents: {"lines": ["Built July to October 2026. About two thirds of the 52 commits are co-written with Claude.", "52 advisor lenses answer from a private library of sources, and every answer shows its cited passages.", "The council also ships as a Claude Code plugin, and a GitHub Actions check runs it against real model providers."], "unverified": null}, built: "Built with Claude over four months: a council of 52 AI advisor lenses that cite their sources, also shipped as a Claude Code plugin.", name: "EIOS", full: "Executive Intelligence OS", color: "#c9d0ff", icon: "council", status: ["In development", "dev"],
-    pitch: "Founders ask a business question, and a council of 52 AI advisors answers with sources and a first move.",
-    scan: ["The right advisors are picked as you type, and each one cites its sources inline",
-           "Second opinions, one-page briefs and a scoreboard of open experiments",
-           "Built-in tools for unit economics, growth and cash runway"],
-    tags: ["TypeScript", "Turborepo", "Claude API"], standout: ["AI inside", "A multi-model advisor council, with Claude as a provider, grounded in cited passages."],
-    links: [], sealed: "Opens at launch" },
-  { id: "kinvest", agents: {"lines": ["Abacus DeepAgent built the first full version in January 2026.", "AGENTS.md holds a permanent agent charter, and CLAUDE.md and GEMINI.md sit beside it. Its money rule: KinVest never holds the money.", "A pre-launch security pass landed in October 2026, and Claude Code handled the November dependency upgrades and launch checklist."], "unverified": "The October commits don't say which agent wrote them."}, built: "A first version by Abacus DeepAgent, then agents working from one charter that keeps money handling honest.", name: "KinVest", color: "#ff9a6b", icon: "sprout", status: ["Pre-launch", "pre"],
+  { id: "giftgrow", agents: {"lines": ["Abacus DeepAgent built the first full version in January 2026.", "AGENTS.md holds a permanent agent charter, and CLAUDE.md and GEMINI.md sit beside it. Its money rule: GiftGrow never holds the money.", "A pre-launch security pass landed in October 2026, and Claude Code handled the November dependency upgrades and launch checklist."], "unverified": "The October commits don't say which agent wrote them."}, built: "A first version by Abacus DeepAgent, then agents working from one charter that keeps money handling honest.", name: "GiftGrow", color: "#ff9a6b", icon: "sprout", status: ["Pre-launch", "pre"],
     pitch: "Gift pages for kids, where family give toward a child's future and leave messages they'll keep.",
     scan: ["Private child pages, goals and invite links for trusted family",
-           "Gifts go through approved providers, so KinVest never holds the money",
+           "Gifts go through approved providers, so GiftGrow never holds the money",
            "A memory library and a yearly Yearbook Wrapped"],
     tags: ["Next.js", "TypeScript", "Resend"], standout: null,
     links: [], sealed: "Opens at launch" },
@@ -553,7 +559,7 @@ const SPOTS = {
   "electric-city": { a: -32,  r: .72, h: 128, b: 160, w: 30, kind: "spark",    place: "Spark Tower" },
   "eios":          { a: 48,   r: .72, h: 70,  b: 88,  w: 44, kind: "rotunda",  place: "Council Rotunda" },
   "toolbox":       { a: 80,   r: .72, h: 44,  b: 78,  w: 44, kind: "garage",   place: "Gear Garage" },
-  "kinvest":       { at: [776, 664],  h: 52,  b: 98,  w: 40, kind: "cottage",  place: "Sprout Cottage" },
+  "giftgrow":      { at: [776, 664],  h: 52,  b: 98,  w: 40, kind: "cottage",  place: "Sprout Cottage" },
   "routine":       { a: 125,  r: .8,  h: 72,  b: 96,  w: 34, kind: "pod",      place: "Habit Pod" }
 };
 APPS.forEach((a, i) => {
@@ -1267,7 +1273,9 @@ function powerUp(a) {
     if (p < 1) requestAnimationFrame(step); else powerTimer = setTimeout(() => sparks.setAttribute("opacity", 0), 900);
   })(t0);
 }
+const RENAMED = { kinvest: "giftgrow" };
 function open(id, fromNav) {
+  id = RENAMED[id] || id;
   const a = APPS.find((x) => x.id === id); if (!a) return;
   if (!currentId) { lastFocus = document.activeElement; camBefore = { cx: cam.cx, cy: cam.cy, w: cam.w }; }
   currentId = id; findsPanel.hidden = true; hideHint();
@@ -1293,14 +1301,22 @@ backdrop.addEventListener("click", () => { if (listOpen) closeList(); else close
 const plist = document.getElementById("plist");
 let listOpen = false, listFocus = null;
 const PROJECTS = APPS.filter((a) => a.id !== "about" && a.id !== "toolbox");
+/* The proof a recruiter looks for first, each line backed by a project card above. */
+const HOW = [
+  "Shipped two apps to the App Store: Immerse and Blink Stop",
+  "Agents build from a written rulebook (AGENTS.md, CLAUDE.md); I review and ship what they make",
+  "Built tools for AI assistants: MCP tools in Routine and a Claude Code plugin in EIOS",
+  "Cloud builds send my iPhone apps to TestFlight after I approve them"
+];
 const contactHTML = () => CONTACT.filter(([, href]) => href).map(([label, href]) =>
   `<a href="${href}" ${href.startsWith("mailto:") ? "" : 'target="_blank" rel="noopener"'}>${esc(label)}</a>`).join("");
 function renderList() {
   const tool = APPS.find((a) => a.id === "toolbox");
   plist.innerHTML = `
-    <div class="plist-head"><div><h2 id="plist-title">Projects</h2><p class="role">Open to collaborations, projects and the right team</p></div>
+    <div class="plist-head"><div><h2 id="plist-title">Projects</h2><p class="role">Open to collaborations, projects and the right team</p><div class="contact top">${contactHTML()}</div></div>
       <button class="shop-x" type="button" data-close-list aria-label="Close projects list">×</button></div>
     <div class="plist-body">
+      <div class="callout how" style="--c:${tool.color}"><div class="sect-k">How I build with agents</div><ul class="scan">${HOW.map((h) => `<li>${esc(h)}</li>`).join("")}</ul></div>
       ${PROJECTS.map((a) => `
       <article class="pcard" style="--c:${a.color}">
         <div class="top"><h3><span class="ic">${iconSVG(a.icon, 18)}</span>${esc(a.name)}</h3><span class="pill k-${a.status[1]}"><span class="dot"></span>${esc(a.status[0])}</span></div>
@@ -1308,7 +1324,6 @@ function renderList() {
         <p><span class="k">What I built</span>${esc(a.built || "")}</p>
         <div class="acts">${a.links.map(([label, href, kind]) => `<a class="${kind === "primary" ? "primary" : ""}" href="${href}" target="_blank" rel="noopener">${esc(label)}</a>`).join("")}${a.links.some((l) => l[2] === "primary") ? "" : "<span>In progress</span>"}<button type="button" data-shop="${a.id}">Its workshop</button></div>
       </article>`).join("")}
-      <div class="callout" style="--c:${tool.color}"><div class="sect-k">${esc(tool.standout[0])}</div>${esc(tool.standout[1])}</div>
       <div><div class="sect-k">Get in touch</div><div class="contact">${contactHTML()}</div></div>
     </div>`;
   plist.querySelector("[data-close-list]").addEventListener("click", closeList);
