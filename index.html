@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Ankit Patel | I build apps with AI</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="I'm not an engineer. I learned to build with AI, and now my apps are live: two on the App Store, five more in progress. Each one is a building on this island.">
+<meta name="description" content="I'm not an engineer. I learned to build with AI, and now my apps are live: two on the App Store, one you can play in your browser, five more in progress. Each one is a building on this island.">
 <meta property="og:title" content="Ankit Patel | I build apps with AI">
 <meta property="og:description" content="I'm not an engineer. I learned to build with AI, and now my apps are live. Two are on the App Store. Tap a building to see how each one was built.">
 <meta property="og:type" content="website">
@@ -68,7 +68,7 @@ button { font: inherit; color: inherit; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 
-.app { position: relative; height: 100%; display: grid; grid-template-columns: 1fr; }
+.app { position: relative; height: 100%; display: grid; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr); }
 @media (min-width: 900px) { .app { grid-template-columns: 1fr var(--board-w); } }
 
 /* ---------- Scene ---------- */
@@ -218,8 +218,8 @@ a { color: inherit; }
 .beacon.b2 { animation-delay: 1.4s; }
 @keyframes beacon { 0% { transform: scale(.7); opacity: .55 } 100% { transform: scale(1.35); opacity: 0 } }
 /* first load: each building drops onto the island */
-.bld.rise { transform-box: fill-box; transform-origin: 50% 100%; animation: rise .7s cubic-bezier(.2, 1.3, .4, 1) both; animation-delay: calc(.25s + var(--i, 0) * .09s); }
-@keyframes rise { from { transform: translateY(-40px) scale(.85); opacity: 0 } to { transform: none; opacity: 1 } }
+.bld.rise { transform-box: fill-box; transform-origin: 50% 100%; animation: drop-in .7s cubic-bezier(.2, 1.3, .4, 1) both; animation-delay: calc(.25s + var(--i, 0) * .09s); }
+@keyframes drop-in { from { transform: translateY(-40px) scale(.85); opacity: 0 } to { transform: none; opacity: 1 } }
 @keyframes rp { 0%,100% { opacity: .3 } 50% { opacity: .75 } }
 .bloom { transform-box: fill-box; transform-origin: 50% 100%; animation: grow .9s cubic-bezier(.2,1.4,.4,1) both; }
 @keyframes grow { from { transform: scale(0) } to { transform: scale(1) } }
@@ -241,12 +241,12 @@ a { color: inherit; }
 .board-head .sub { font-family: var(--font-mono); font-size: 11px; color: var(--ink-dim); }
 .board-head .as-list { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0 12px; min-height: 32px; cursor: pointer; color: var(--ink); letter-spacing: .06em; text-transform: uppercase; }
 .board-list { list-style: none; margin: 0; padding: 6px 8px 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.row { width: 100%; text-align: left; background: transparent; border: 0; border-radius: 10px; cursor: pointer; display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 10px; align-items: center; padding: 10px; }
+.row { width: 100%; text-align: left; background: transparent; border: 0; border-radius: 10px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; align-items: center; padding: 10px; }
 .row:hover, .row.is-hot { background: var(--panel-2); }
-.row .dockno { font-family: var(--font-mono); font-size: 11px; color: var(--ink-dim); }
+.row .dockno { grid-column: 1 / -1; order: 3; font-family: var(--font-mono); font-size: 11px; color: var(--ink-dim); }
 .row .nm { font-family: var(--font-display); font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .row .nm .ic { color: var(--c); display: inline-flex; flex: none; }
-.row .pitch { grid-column: 2 / 4; font-size: 12.5px; color: var(--ink-dim); line-height: 1.4; }
+.row .pitch { grid-column: 1 / -1; order: 2; font-size: 12.5px; color: var(--ink-dim); line-height: 1.4; }
 .pill { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--ink-dim); }
 .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--s); box-shadow: 0 0 8px var(--s); }
 .k-live { --s: var(--live); } .k-test { --s: var(--test); } .k-dev { --s: var(--dev); } .k-pre { --s: var(--pre); }
@@ -336,9 +336,44 @@ a { color: inherit; }
 .agents .unv { margin: 8px 0 0; font-size: 13px; color: var(--ink-dim); }
 .agents .unv strong { color: var(--amber); font-weight: 600; }
 .agents .src { margin: 4px 0 0; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-dim); opacity: .8; }
+/* About: the Lookout deck and its whiteboard */
+.deck { background: #9fd3f7; border-bottom: 2px solid #1c2647; }
+.deck text { fill: #1c2647; }
+.deck .bh { font: 700 14px var(--font-mono); letter-spacing: .09em; }
+.deck .bt { font: 600 18.5px var(--font-body); } .deck .bp { font: 700 15px var(--font-mono); text-anchor: middle; fill: #1f8f52; opacity: 0; }
+.deck .bs { font: 800 27px var(--font-display); } .deck .bl { font: 700 8.5px var(--font-mono); letter-spacing: .08em; }
+.deck .tick { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .35s ease-out; }
+.deck .goal.done .tick { stroke-dashoffset: 0; opacity: 1; } .deck .goal.done .bp { opacity: 1; transition: opacity .3s .15s; }
+.deck .goal.next { cursor: pointer; } .deck .goal.next:not(.done) .bt { fill: #5a648c; }
+.shop-body.about { gap: 16px; }
+.about .lede { font-size: 19px; font-weight: 600; line-height: 1.4; }
+.about .story { margin: 0; font-size: 15.5px; line-height: 1.5; color: #dbe1fb; max-width: 60ch; }
+.find-me { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.find-me a { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 92px; justify-content: center; padding: 12px 4px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel-2); text-decoration: none; text-align: center; }
+.find-me a:hover { border-color: var(--amber); }
+.mark { width: 36px; height: 36px; border-radius: 50%; background: var(--amber); color: #1a1530; display: grid; place-items: center; margin-bottom: 4px; }
+.mark b, .social b { font: 800 16px/1 var(--font-display); } .mark svg { width: 20px; height: 20px; }
+.find-me .n { font-weight: 700; font-size: 14.5px; line-height: 1.2; } .find-me .h { font-size: 12px; color: var(--ink-dim); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.find-me.nudge a { animation: nudge .6s ease-out; } .find-me.nudge a:nth-child(2) { animation-delay: .08s; } .find-me.nudge a:nth-child(3) { animation-delay: .16s; }
+@keyframes nudge { 40% { transform: translateY(-7px); border-color: var(--amber); } }
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.steps li { counter-increment: s; position: relative; padding-left: 34px; min-height: 24px; font-size: 15px; line-height: 1.6; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--amber); color: var(--amber); font: 700 12px/21px var(--font-mono); text-align: center; }
+.bench-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bench-chips button { min-height: 40px; padding: 0 13px 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+.bench-chips svg { color: var(--k); } .bench-chips button:hover { border-color: var(--k); }
+.about .role { margin: 0; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; color: var(--amber); }
+/* social links: phones get them at the left thumb, across from the play icons; wide screens have them in the intro */
+.social { display: none; }
+@media (max-width: 899px) {
+  .social { display: flex; gap: 6px; position: absolute; z-index: 6; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
+  .social a { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(10, 16, 40, .62); color: var(--ink); display: grid; place-items: center; text-decoration: none; }
+  .social a::after { content: ""; position: absolute; inset: -3px; }
+  .social svg { width: 18px; height: 18px; }
+}
 /* auto tour for recording: ?tour (or #tour); ?tour=clean hides the page chrome */
 .touring .hint { display: none; }
-.tour-clean .masthead, .tour-clean .board, .tour-clean .dock, .tour-clean .finds { display: none !important; }
+.tour-clean .masthead, .tour-clean .board, .tour-clean .dock, .tour-clean .social, .tour-clean .finds { display: none !important; }
 .tour-clean .app { grid-template-columns: 1fr; }
 .tour-clean .toast { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -364,7 +399,7 @@ a { color: inherit; }
   .dock-btn { width: 40px; height: 40px; background: rgba(10, 16, 40, .62); }
   .dock-btn svg { width: 19px; height: 19px; }
   .finds { bottom: calc(env(safe-area-inset-bottom, 0px) + 62px); }
-  .hint { bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); }
+  .hint { bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); }
   .toast { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); font-size: 12.5px; padding: 6px 12px; }
 }
 .calm .world, .calm .world * { animation-play-state: paused !important; }
@@ -393,9 +428,10 @@ a { color: inherit; }
         </div>
       </div>
       <div class="intro" id="intro">
-        <p>I took Blink Stop from a web game to the App Store with Claude Code, and versions 1.0 and 1.0.1 shipped in November 2026. Immerse is live too, and five more are on the bench.<span class="lead-more"> Each building here is one of them.</span></p>
+        <p>Immerse and Blink Stop are on the App Store, and First Week plays right in your browser. Five more are on the bench.<span class="lead-more"> Each building here is one of them.</span></p>
         <p class="role">Open to collaborations, projects and the right team</p>
-        <nav class="cta" aria-label="Contact">
+        <nav class="cta" aria-label="About and social links">
+          <button type="button" class="cta-main" id="btn-me">About me</button>
           <a href="https://www.linkedin.com/in/ankitpatel12/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://x.com/RealAnkitPatel" target="_blank" rel="noopener" aria-label="X, @RealAnkitPatel">X</a>
           <a href="https://github.com/LeoSzn12" target="_blank" rel="noopener">GitHub</a>
@@ -404,6 +440,11 @@ a { color: inherit; }
     </header>
     <div class="hint" id="hint">Drag, pinch, tap anything</div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <nav class="social" id="social" aria-label="Find Ankit online">
+      <a href="https://www.linkedin.com/in/ankitpatel12/" target="_blank" rel="noopener" aria-label="LinkedIn"><b>in</b></a>
+      <a href="https://x.com/RealAnkitPatel" target="_blank" rel="noopener" aria-label="X, @RealAnkitPatel"><b>X</b></a>
+      <a href="https://github.com/LeoSzn12" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6.5-5.5 5.5L8 17.500M16 6.500l5.500 5.500-5.500 5.500"/></svg></a>
+    </nav>
     <div class="dock" id="dock">
       <button class="dock-btn" type="button" id="btn-finds" aria-label="Island secrets found"><svg viewBox="0 0 24 24" fill="none" stroke="#ffcf6b" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9 1.3 5.8L12 16l-4.9 3 1.3-5.8L4 9.3l5.8-.7z"/></svg><span class="badge" id="finds-count">0/6</span></button>
       <button class="dock-btn" type="button" id="btn-time" aria-label="Change time of day"></button>
@@ -435,63 +476,66 @@ const APPS = [
            "Find books by trope or mood, and build a shelf with your Top 5 and half-star reviews"],
     tags: ["iPhone app", "Web"], standout: ["Standout", "Character chat: talk with the cast of a book."],
     links: [["Visit Immerse", "https://immersebooks.com", "primary"], ["App Store", "https://apps.apple.com/app/id6761164604"]] },
-  { id: "blink-stop", agents: {"lines": ["Began as a web game in November 2025, then became an iPhone app in fall 2026: on-device MediaPipe face tracking wrapped with Capacitor.", "Claude Code co-wrote about a third of the 94 commits, the November 2026 push: holiday skins, Balloon Pop, blink clips and App Store prep.", "GitHub Actions builds the iPhone app in the cloud and sends it to TestFlight after an approval step. The repo is at version 1.0.1."], "unverified": "The release dates aren't in the code history; they're on the App Store listing."}, built: "Took a web game to the App Store with Claude Code: on-device face tracking, cloud builds to TestFlight, and versions 1.0 and 1.0.1 in November 2026.", name: "Blink Stop", color: "#ff4d6d", icon: "eye", status: ["Live", "live"],
+  { id: "blink-stop", agents: {"lines": ["Began as a web game in November 2025, then became an iPhone app in fall 2026: on-device MediaPipe face tracking wrapped with Capacitor.", "Claude Code wrote or co-wrote 40 of the 108 commits, including Balloon Pop, blink clips, Blink Rush and the App Store prep.", "GitHub Actions builds the iPhone app in the cloud and sends it to TestFlight after an approval step."], "unverified": "The release dates aren't in the code history; they're on the App Store listing."}, built: "Took a web game to the App Store with Claude Code: on-device face tracking, cloud builds to TestFlight, and new modes that land on the web first.", name: "Blink Stop", color: "#ff4d6d", icon: "eye", status: ["Live", "live"],
     pitch: "A staring contest against your phone's camera. Blink and you lose, so the whole family plays.",
-    scan: ["Classic, Precision, Endurance and Daily modes, plus Balloon Pop",
-           "Face tracking runs on the device, and scores stay on it",
-           "Family scoreboard, holiday skins and shareable result cards"],
+    scan: ["Pass the Phone for a full room, plus Stare-Down, Blink Beat, Precision and a daily Balloon Pop",
+           "New on the website: Blink Rush, and links that race a friend",
+           "Face tracking runs on the device, and scores stay on it"],
     tags: ["JavaScript", "MediaPipe", "Capacitor", "iOS", "Vercel"], standout: ["AI inside", "An on-device face-landmark model catches every blink in real time."],
     links: [["Play Blink Stop", "https://www.playblinkstop.com", "primary"], ["App Store", "https://apps.apple.com/us/app/blink-stop/id6822026817"], ["Code", "https://github.com/LeoSzn12/blink-stop"]] },
-  { id: "eios", agents: {"lines": ["Built July to October 2026. About two thirds of the 52 commits are co-written with Claude.", "52 advisor lenses answer from a private library of sources, and every answer shows its cited passages.", "The council also ships as a Claude Code plugin, and a GitHub Actions check runs it against real model providers."], "unverified": null}, built: "Built with Claude over four months: a council of 52 AI advisor lenses that cite their sources, also shipped as a Claude Code plugin.", name: "EIOS", full: "Executive Intelligence OS", color: "#c9d0ff", icon: "council", status: ["In development", "dev"],
-    pitch: "Founders ask a business question, and a council of 52 AI advisors answers with sources and a first move.",
-    scan: ["The right advisors are picked as you type, and each one cites its sources inline",
-           "Second opinions, one-page briefs and a scoreboard of open experiments",
-           "Built-in tools for unit economics, growth and cash runway"],
-    tags: ["TypeScript", "Turborepo", "Claude API"], standout: ["AI inside", "A multi-model advisor council, with Claude as a provider, grounded in cited passages."],
+  { id: "first-week", agents: {"lines": ["Started in July 2026 from a fresh Next.js app. CLAUDE.md points to one AGENTS.md, so every agent works from the same rules.", "Codex prepared the friends-and-deploy release. Claude Code built artist mode in December 2026 and keeps the web version shipping.", "Before a build goes out, a scripted check plays both games in a phone-sized browser."], "unverified": "Many of the earlier commits don't say which agent wrote them."}, built: "Built with agents from one AGENTS.md rulebook: the song drafts, the computer rivals, the release week and a check that plays the game before it ships.", name: "First Week", color: "#ffc83f", icon: "record", status: ["Live on the web", "live"],
+    pitch: "Draft an album on a budget, drop it, and see whose record sells more in its first week.",
+    scan: ["Artist mode: one artist, seven songs, $22 to spend, and the hits cost more",
+           "Play the computer, go solo, or pass one phone around with 2 to 4 friends",
+           "Or draft across Hip-Hop, R&B, Country, EDM, Bollywood and whole decades, with a new Today's Drop to beat"],
+    tags: ["Next.js", "TypeScript", "Zustand", "Web Audio", "GitHub Pages"], standout: ["What makes it fun", "You hear a snippet before you spend, so your ear counts as much as your budget."],
+    links: [["Play artist mode", "https://leoszn12.github.io/album-architect/artist/", "primary"], ["All game modes", "https://leoszn12.github.io/album-architect/"], ["Code", "https://github.com/LeoSzn12/album-architect"]] },
+  { id: "astro", agents: {"lines": ["Started in December 2026 and built with Claude: the chart math, the plain-English readings and the tests.", "One agent builds it. A second one, which didn't, works through the math again on its own and tests the readings against the charts.", "The chart math was compared with a separate program on 400 made-up births."], "unverified": null, "src": "From Astro's own build notes."}, built: "Building it with Claude, with a second agent that rechecks the first one's math and reads every line against the chart.", name: "Astro", color: "#c77dff", icon: "star", status: ["In the works", "dev"],
+    pitch: "The astrology app that explains itself. Vedic first, in plain English, with the reason behind every line.",
+    scan: ["Every term explained: what it is and why it matters",
+           "Vedic is the main view, with Western right beside it",
+           "Tap through the planets and houses, starting with your own chart"],
+    tags: ["JavaScript", "Web app"], standout: ["Who it's for", "Anyone curious about Vedic astrology who wants it in plain words."],
     links: [], sealed: "Opens at launch" },
-  { id: "routine", agents: {"lines": ["Started November 16, 2026: a Cloudflare Worker with a D1 database, plus agent tools (MCP) so an assistant can check you in and plan your day.", "Claude Code added the research-based habit coach and the GitHub Actions deploy to Cloudflare."], "unverified": "The first build commit is signed \"Routine builder\", so the agent behind it isn't named."}, built: "Built the app and its MCP tools, so any AI assistant can check you in and plan your day; Claude Code added the coach and the deploy.", name: "Routine", color: "#4ef09a", icon: "ring", status: ["In development", "dev"],
-    pitch: "A daily habit coach that scores your day, keeps your streaks and nudges you at the right time.",
+  { id: "electric-city", agents: {"lines": ["It began as one web file. In November 2026 Claude Code wrapped it as an offline iPhone and iPad app, with tests, privacy pages and an App Store listing.", "In December agents started rebuilding it in 3D: the town, an open dollhouse and Volt are modeled in Blender, and every circuit lights up on its own.", "Scripted test plays run the whole storm at five screen sizes before I pick up the phone and play it."], "unverified": null, "src": "From the project's code history and build notes."}, built: "Took it from a one-file web game to an iPhone and iPad app with Claude Code, and now to a 3D town modeled in Blender by agents.", name: "Electric City", color: "#3fd2ff", icon: "bolt", status: ["Rebuilding in 3D", "dev"],
+    pitch: "A storm knocks out the whole town, and kids bring the lights back. Along the way they learn how electricity really works.",
+    scan: ["Real repairs for ages 7 to 11: trace the break, carry the new wire, fix an overloaded breaker, wire a bulb to its switch",
+           "Volt, a friendly guide, talks you through each one",
+           "In the morning, spend your sparks on a new building and wire it up"],
+    tags: ["Blender", "JavaScript", "iOS"], standout: ["The big moment", "You make the last connection with your own hands, and the street lights up."],
+    links: [], sealed: "Opens at launch" },
+  { id: "eios", agents: {"lines": ["Built since July 2026. About two thirds of the 79 commits are written or co-written with Claude.", "The web app answers from a private library of sources and shows the passages it cites.", "In December 2026 the Claude plugin was rebuilt to be much shorter, with a separate mode that debates the big decisions in full."], "unverified": null}, built: "Built with Claude: a web app that answers from cited sources, and a Claude plugin that pressure-tests a decision and gives one clear call.", name: "EIOS", full: "Executive Intelligence OS", color: "#c9d0ff", icon: "council", status: ["In development", "dev"],
+    pitch: "A council of AI advisors for hard decisions. It argues the other side, then gives you one clear call.",
+    scan: ["One answer you can act on, with the strongest case against it",
+           "One step for this week, and what would change its mind",
+           "Remembers your decisions, so you can check later which ones were right"],
+    tags: ["TypeScript", "Turborepo", "Claude API", "Claude plugin"], standout: ["AI inside", "It also comes as a Claude plugin, so the council can work right inside Claude."],
+    links: [], sealed: "Opens at launch" },
+  { id: "routine", agents: {"lines": ["Started November 16, 2026: a Cloudflare Worker with a D1 database, plus agent tools (MCP) so an assistant can check you in and plan your day.", "Claude Code added the research-based habit coach and the GitHub Actions deploy to Cloudflare."], "unverified": "The first build commit is signed \"Routine builder\", so the agent behind it isn't named."}, built: "Turned my own points system into an app with MCP tools, so any AI assistant can check you in and plan your day. Claude Code added the coach and the deploy.", name: "Routine", color: "#4ef09a", icon: "ring", status: ["Early testing", "test"],
+    pitch: "The points system I've run on a whiteboard for 15+ years, turned into a daily habit coach.",
     scan: ["A score for every day, streaks and 28-day patterns",
            "Coaching tips grounded in habit research",
-           "Phone reminders, works offline, its own sign-in"],
+           "Ask your own AI assistant to check you in or plan your day"],
     tags: ["Cloudflare Workers", "D1", "Drizzle", "MCP", "Web Push"], standout: ["AI inside", "Agent tools (MCP) let an AI assistant check you in and plan your day."],
-    links: [], sealed: "Opens at launch" },
-  { id: "first-week", agents: {"lines": ["Started in July 2026 from a fresh Next.js app. CLAUDE.md points to one AGENTS.md, so every agent works from the same rules.", "Codex prepared the friends-and-deploy release, and Claude Code patched security issues in the dependencies.", "A critic panel scores each album with reasons, and Gemini can narrate it, with a local fallback when it's off."], "unverified": "Most of the 35 commits don't say which agent wrote them."}, built: "Built with agents from one AGENTS.md rulebook: the draft, the rival, the release week and a critic panel that explains its scores.", name: "First Week", color: "#ffc83f", icon: "record", status: ["In development", "dev"],
-    pitch: "Draft an album against a rival, drop it, and see how it sells in its first week.",
-    scan: ["Pick a lane: Hip-Hop, R&B, Country, EDM, Bollywood or a decade",
-           "A rival with a personality, rule cards and a blind Snippet Round",
-           "Release week results with a first-week number, an all-time ladder and a share card"],
-    tags: ["Next.js", "TypeScript", "Zustand", "Web Audio", "Gemini"], standout: ["AI inside", "A critic panel scores each album with reasons you can read, and Gemini can narrate it."],
-    links: [["Play in your browser", "https://leoszn12.github.io/album-architect/", "primary"], ["Code", "https://github.com/LeoSzn12/album-architect"]] },
-  { id: "electric-city", agents: {"lines": ["The game is one web file. This repo wraps it as an offline iPhone and iPad app with Capacitor.", "Claude Code wrote all six commits here in November 2026: the app shell, tests on the app build, privacy and support pages and the App Store listing.", "GitHub Actions runs the tests on every push and builds TestFlight releases after an approval step."], "unverified": "The game file's own build history lives outside this repo."}, built: "Turned a one-file web game into an offline iPhone and iPad app with Claude Code: tests, privacy pages, the App Store listing and TestFlight builds.", name: "Electric City", color: "#3fd2ff", icon: "bolt", status: ["In testing", "test"],
-    pitch: "Kids learn how power gets from the plant to the light switch by wiring up a city.",
-    scan: ["Wire bulbs, switches, breakers and transformers, from one house up to a whole city",
-           "Volt, a friendly guide who reads every step aloud",
-           "A sandbox and a build-your-own-city mode"],
-    tags: ["JavaScript", "Mobile web", "iOS"], standout: null,
-    links: [], sealed: "Opens at launch" },
-  { id: "giftgrow", agents: {"lines": ["Abacus DeepAgent built the first full version in January 2026.", "AGENTS.md holds a permanent agent charter, and CLAUDE.md and GEMINI.md sit beside it. Its money rule: GiftGrow never holds the money.", "A pre-launch security pass landed in October 2026, and Claude Code handled the November dependency upgrades and launch checklist."], "unverified": "The October commits don't say which agent wrote them."}, built: "Abacus DeepAgent built the first version; now every agent works from one charter whose first rule is that GiftGrow never touches the money.", name: "GiftGrow", color: "#ff9a6b", icon: "sprout", status: ["Pre-launch", "pre"],
+    links: [], sealed: "Opens after testing" },
+  { id: "kinvest", agents: {"lines": ["Abacus DeepAgent built the first full version in January 2026.", "AGENTS.md holds a permanent agent charter, and CLAUDE.md and GEMINI.md sit beside it. Its money rule: KinVest never holds the money.", "A pre-launch security pass landed in October 2026, and Claude Code handled the November dependency upgrades and launch checklist."], "unverified": "The October commits don't say which agent wrote them."}, built: "Abacus DeepAgent built the first version; now every agent works from one charter whose first rule is that KinVest never touches the money.", name: "KinVest", color: "#ff9a6b", icon: "sprout", status: ["Pre-launch", "pre"],
     pitch: "Gift pages for kids, where family give toward a child's future and leave messages they'll keep.",
     scan: ["Private child pages, goals and invite links for trusted family",
-           "Gifts go through approved providers, so GiftGrow never holds the money",
+           "Gifts go through approved providers, so KinVest never holds the money",
            "A memory library and a yearly Yearbook Wrapped"],
     tags: ["Next.js", "TypeScript", "Resend"], standout: null,
     links: [], sealed: "Opens at launch" },
   { id: "toolbox", name: "The Toolbox", short: "Toolbox", color: "#ff7ad9", icon: "wrench", status: ["Always growing", "dev"],
     pitch: "The models, agents and tools I keep reaching for, and what I use each one for. New ones get tried the week they drop.",
     scan: ["Agents that write code with me: Claude Code, Codex, Gemini, Antigravity and Abacus DeepAgent",
-           "Models inside my apps: Gemini narration in First Week and on-device face tracking with MediaPipe in Blink Stop",
-           "Video and launch content: Google Flow, Remotion and FFmpeg",
+           "Models inside my apps: on-device face tracking with MediaPipe in Blink Stop, and Claude in EIOS",
+           "3D, video and launch content: Blender, Google Flow, Remotion and FFmpeg",
            "Shipping: GitHub Actions, Vercel, Cloudflare and Capacitor for iOS"],
     tags: [], standout: ["How I work", "I give agents a written charter or rulebook, then review and ship what they build."],
     links: [] },
-  { id: "about", name: "About Ankit", short: "About", color: "#f2f0ff", icon: "hello", status: ["Builder", "pre"],
-    pitch: "I'm not a software engineer. I'm a builder, a tinkerer who can't leave a new model, tool or harness alone. When something new drops, I'm in it that night, poking at it to see how far it'll go. Sometimes it breaks. Sometimes it turns into an app: Immerse and Blink Stop are live on the App Store, and five more are in progress. I love every minute of it.",
-    scan: ["Open to collaborations, projects and the right team",
-           "Shipped: Immerse and Blink Stop, both live on the web and the App Store",
-           "Building: five more, across founder tools, habits, music, kids' learning and family gifting"],
-    tags: [], standout: null,
-    links: [["Let's talk", "https://www.linkedin.com/in/ankitpatel12/", "primary"], ["X @RealAnkitPatel", "https://x.com/RealAnkitPatel"], ["GitHub", "https://github.com/LeoSzn12"]] }
+  { id: "about", name: "About Ankit", short: "About", color: "#ffcf6b", icon: "hello", status: ["Builder", "pre"],
+    pitch: "Not a software engineer. A builder and tinkerer who can't leave a new AI tool alone.",
+    scan: [], tags: [], standout: null, links: [] }
 ];
 
 /* 24x24 stroke icons, original */
@@ -504,11 +548,22 @@ const ICONS = {
   council: '<circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="4" r="1.6"/><circle cx="19" cy="8.5" r="1.6"/><circle cx="19" cy="15.5" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="5" cy="15.5" r="1.6"/><circle cx="5" cy="8.5" r="1.6"/>',
   sprout: '<path d="M12 21v-9"/><path d="M12 12c0-4 3-6.5 7.5-6.5 0 4.5-3 6.5-7.5 6.5z"/><path d="M12 14.5C12 11 9.5 9 5 9c0 3.5 2.5 5.5 7 5.5z"/><path d="M7 21h10"/>',
   wrench: '<path d="M14.5 4.5a4.5 4.5 0 0 0 4.9 6.1l-8.9 8.9a2.1 2.1 0 0 1-3-3l8.9-8.9a4.5 4.5 0 0 0-1.9-3.1z"/>',
+  star: '<path d="M12 3.2l2 5.6 5.8 2-5.8 2-2 5.6-2-5.6-5.8-2 5.8-2z"/><path d="M19 16.5v4M17 18.5h4"/>',
   hello: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/>'
 };
 function iconSVG(name, size, stroke) {
   return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${stroke || "currentColor"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 }
+/* About: the words and the whiteboard. Each ticked goal is a fact from a card above. */
+const ABOUT = {
+  hello: "Hi, I'm Ankit.",
+  lede: "I'm not a software engineer. I'm a builder and a tinkerer, and I can't leave a new AI tool alone.",
+  story: ["When a new model, tool or harness drops, I'm in it that night, building something real to see how far it'll go. Sometimes it breaks. Sometimes it turns into an app, and two of those are on the App Store.",
+          "For 15+ years I've kept my goals on a whiteboard: get one done, earn a point. It still works on me, so I'm turning it into an app called Routine."],
+  board: ["Immerse on the App Store", "Blink Stop on the App Store", "First Week live on the web"],
+  how: ["Pick up the new tool and build something real with it.", "Give the agents a written rulebook and let them code.", "Review what they make and decide what ships."],
+  role: "Open to collaborations, projects and the right team"
+};
 /* Contact links. Resume and email stay hidden until they have a link: fill in the link to show the button. */
 const CONTACT = [
   ["LinkedIn", "https://www.linkedin.com/in/ankitpatel12/"],
@@ -516,6 +571,12 @@ const CONTACT = [
   ["GitHub", "https://github.com/LeoSzn12"],
   ["Resume", ""],
   ["Email", ""]
+];
+/* The three social links, drawn as plain letters. Shown on the island (phones), in the intro (wide screens) and in About. */
+const SOCIAL = [
+  { id: "linkedin", name: "LinkedIn", sub: "Let's talk", href: "https://www.linkedin.com/in/ankitpatel12/", mark: "<b>in</b>" },
+  { id: "x", name: "X", sub: "@RealAnkitPatel", href: "https://x.com/RealAnkitPatel", mark: "<b>X</b>" },
+  { id: "github", name: "GitHub", sub: "LeoSzn12", href: "https://github.com/LeoSzn12", mark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6.5-5.5 5.5L8 17.5M16 6.5l5.5 5.5-5.5 5.5"/></svg>' }
 ];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const shortName = (a) => a.short || a.name;
@@ -567,7 +628,8 @@ const SPOTS = {
   "electric-city": { a: -32,  r: .72, h: 128, b: 160, w: 30, kind: "spark",    place: "Spark Tower" },
   "eios":          { a: 48,   r: .72, h: 70,  b: 88,  w: 44, kind: "rotunda",  place: "Council Rotunda" },
   "toolbox":       { a: 80,   r: .72, h: 44,  b: 78,  w: 44, kind: "garage",   place: "Gear Garage" },
-  "giftgrow":      { at: [776, 664],  h: 52,  b: 98,  w: 40, kind: "cottage",  place: "Sprout Cottage" },
+  "astro":         { at: [234, 684],  h: 62,  b: 108, w: 40, kind: "observatory", place: "Star Observatory" },
+  "kinvest":       { at: [776, 664],  h: 52,  b: 98,  w: 40, kind: "cottage",  place: "Sprout Cottage" },
   "routine":       { a: 125,  r: .8,  h: 72,  b: 96,  w: 34, kind: "pod",      place: "Habit Pod" }
 };
 APPS.forEach((a, i) => {
@@ -750,7 +812,7 @@ const garden = el("g", {}, isle);
 function drawBuilding(a, parent) {
   const { x, y } = a, s = a.spot, w = s.w, c = a.color;
   const g = el("g", { class: "bld", tabindex: "0", role: "button", "aria-label": `${a.name}, ${s.place}, ${a.status[0]}. Open workshop`, "data-id": a.id }, parent);
-  if (s.kind !== "cottage") el("ellipse", { cx: x, cy: y + 4, rx: w + 16, ry: w * .5 + 8, fill: "#1f5a35", opacity: .28 }, g);
+  if (!s.at) el("ellipse", { cx: x, cy: y + 4, rx: w + 16, ry: w * .5 + 8, fill: "#1f5a35", opacity: .28 }, g);
   if (s.kind === "lookout") {
     // a slender striped tower, a saucer lookout on top, and a sky platform floating above it
     cyl(g, x, y, 26, 10, 14, ".walk-f");
@@ -858,6 +920,18 @@ function drawBuilding(a, parent) {
     palm(g, x + 44, y + 4, .95, 1);
     el("path", { d: `M${x + 22},${y + 10} l4,-12 m0,0 q6,-6 10,0 m-10,0 q-6,-5 -9,1`, fill: "none", stroke: c, "stroke-width": 2.6, "stroke-linecap": "round" }, g);
   }
+  if (s.kind === "observatory") {
+    // a floating islet with a night-blue dome, its shutter open and a telescope looking out
+    el("path", { d: `M${x - 62},${y} Q${x - 34},${y + 42} ${x + 4},${y + 72} Q${x + 28},${y + 42} ${x + 62},${y} Z`, fill: "url(#rock)", ...ink(2.4) }, g);
+    el("ellipse", { cx: x, cy: y, rx: 62, ry: 20, class: "grass-hi", ...ink(2.4) }, g);
+    cyl(g, x, y + 2, 32, 11, 20, ".w1", { bands: [[14, 20, c]], windows: { at: 7, n: 5, r: 3 } });
+    dome(g, x, y - 18, 32, 11, 34, "#3b3f94", { band: c, bw: 4 });
+    el("path", { d: `M${x + 4},${y - 51} Q${x + 21},${y - 42} ${x + 25},${y - 19} L${x + 13},${y - 15} Q${x + 11},${y - 36} ${x - 3},${y - 51} Z`, fill: "#ffe8a3", class: "win", ...ink(1.6) }, g);
+    el("path", { d: `M${x + 9},${y - 30} L${x + 38},${y - 53}`, fill: "none", ...ink(13) }, g);
+    el("path", { d: `M${x + 9},${y - 30} L${x + 38},${y - 53}`, fill: "none", stroke: "#ffffff", "stroke-width": 8.5, "stroke-linecap": "round" }, g);
+    el("path", { d: `M${x + 31},${y - 47.5} L${x + 38},${y - 53}`, fill: "none", stroke: c, "stroke-width": 8.5, "stroke-linecap": "round" }, g);
+    [[-46, -44, 6], [-30, -66, 4], [58, -34, 4.5]].forEach(([dx, dy, r], i) => el("path", { d: `M${x + dx},${y + dy - r} l${r * .3},${r * .7} l${r * .7},${r * .3} l${-r * .7},${r * .3} l${-r * .3},${r * .7} l${-r * .3},${-r * .7} l${-r * .7},${-r * .3} l${r * .7},${-r * .3} z`, fill: "#ffe14d", ...ink(1.2), class: "twinkle", style: `animation-delay:${i * .9}s` }, g));
+  }
   if (s.b) {
     const topY = y - s.b - (s.kind === "lookout" ? 0 : 0);
     if (a.status[1] === "live") {
@@ -932,12 +1006,15 @@ items.forEach((it) => {
 // name tags on their own layer so no roof ever hides one
 const tags = el("g", {}, isle);
 APPS.forEach((a) => {
-  const d = a.spot.kind === "cottage" ? 20 : a.spot.w * .5, label = shortName(a), tw = label.length * 11.2 + 26;
+  const d = a.spot.at ? 20 : a.spot.w * .5, label = shortName(a), tw = label.length * 11.2 + 32;
   const tag = el("g", { class: "bld", "data-id": a.id, "aria-hidden": "true" }, tags);
-  el("rect", { x: a.x - tw / 2, y: a.y + d + 8, width: tw, height: 30, rx: 15, fill: "#ffffff", ...ink(2.4) }, tag);
-  el("circle", { cx: a.x - tw / 2 + 13, cy: a.y + d + 23, r: 4.5, fill: a.color, ...ink(1.4) }, tag);
+  const plate = el("rect", { x: a.x - tw / 2, y: a.y + d + 8, width: tw, height: 30, rx: 15, fill: "#ffffff", ...ink(2.4) }, tag);
+  const dot = el("circle", { cx: a.x - tw / 2 + 13, cy: a.y + d + 23, r: 4.5, fill: a.color, ...ink(1.4) }, tag);
   const t = el("text", { x: a.x + 6, y: a.y + d + 29.5, "text-anchor": "middle", fill: INK, "font-family": "Sora, system-ui, sans-serif", "font-size": 19, "font-weight": 800 }, tag);
   t.textContent = label;
+  // once the font is in, size the plate to the word so the dot never touches it
+  const fit = () => { let n = 0; try { n = t.getComputedTextLength(); } catch (_) {} if (!n) return; const w = n + 38; plate.setAttribute("x", a.x - w / 2); plate.setAttribute("width", w); dot.setAttribute("cx", a.x - w / 2 + 14); t.setAttribute("x", a.x + 6); };
+  fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", fit);
 });
 // lighthouse beam sits above everything on the island
 const beamG = el("g", { opacity: 0, "pointer-events": "none" }, isle);
@@ -994,7 +1071,7 @@ renderFinds();
 
 let toastTimer;
 const toastEl = document.getElementById("toast");
-function toast(html) { toastEl.innerHTML = html; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600); }
+function toast(html) { document.getElementById("hint").classList.add("gone"); toastEl.innerHTML = html; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600); }
 
 /* ---------- Toys ---------- */
 let bestSkip = store.get("best", 0), skipping = false, plantedTotal = 0, lightOn = false, beamAng = 0, catAwake = false, doorOpen = false;
@@ -1145,7 +1222,8 @@ function fitHome() {
   const room = Math.max(200, H - mast * .8); // keep the island clear of the masthead
   home.w = Math.max(portrait ? 680 : Math.max(800, 780 * W / H), 650 * W / room);
   const topCover = mast * .8 * home.w / W; // masthead covers the top of the view
-  home.cx = portrait ? 508 : 500; home.cy = 465 - topCover / 2;
+  home.cx = portrait ? 508 : 500 - (mast > 200 ? Math.max(0, Math.min(90, (home.w - 900) * .3)) : 0); // on wide screens, step aside for the intro panel
+  home.cy = 465 - topCover / 2;
 }
 function flyTo(t, ms) {
   if (REDUCED) { Object.assign(cam, t); clampCam(); applyCam(); return; }
@@ -1250,8 +1328,62 @@ function benchSVG(a) {
     <rect x="90" y="156" width="70" height="12" rx="3" fill="#2b3769"/><rect x="96" y="159" width="8" height="6" rx="1" fill="${a.color}" opacity=".8"/><rect x="108" y="159" width="8" height="6" rx="1" fill="${a.color}" opacity=".5"/>
   </svg>`;
 }
-function render(a) {
+/* About: the Lookout deck, with the whiteboard that started it all */
+function deckSVG() {
+  const row = (t, i) => `<g class="goal" data-goal="${i}"><rect x="130" y="${63 + i * 28}" width="17" height="17" rx="4" fill="#fff" stroke="${INK}" stroke-width="2.2"/><path class="tick" pathLength="1" d="M${133.5},${71 + i * 28} l4.5,5 l10,-13" fill="none" stroke="#22a45d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="157" y="${78 + i * 28}" class="bt">${esc(t)}</text><text x="446" y="${78 + i * 28}" class="bp">+1</text></g>`;
+  return `<svg viewBox="0 0 560 226" role="img" aria-label="A whiteboard on the Lookout deck. One goal done is one point: ${esc(ABOUT.board.join(", "))}. The next goal: say hi to Ankit.">
+    <defs><linearGradient id="dkSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6fd6"/><stop offset=".7" stop-color="#9fd3f7"/><stop offset="1" stop-color="#dff3ff"/></linearGradient></defs>
+    <rect width="560" height="226" fill="url(#dkSky)"/>
+    <g fill="#fff" opacity=".92"><circle cx="38" cy="58" r="17"/><circle cx="60" cy="48" r="22"/><circle cx="84" cy="60" r="15"/><rect x="22" y="58" width="76" height="17" rx="8.5"/></g>
+    <g fill="#fff" opacity=".75"><circle cx="506" cy="124" r="13"/><circle cx="524" cy="116" r="17"/><circle cx="544" cy="126" r="12"/><rect x="494" y="124" width="62" height="13" rx="6.5"/></g>
+    <g stroke="${INK}" stroke-width="2.4" fill="none"><path d="M0,166 H560" stroke-width="4"/><path d="M30,166 V200 M88,166 V200 M476,166 V200 M534,166 V200"/></g>
+    <path d="M0,196 H560 V226 H0 Z" fill="#f6dfa4" stroke="${INK}" stroke-width="2.4"/><path d="M70,197 L52,226 M190,197 L182,226 M310,197 V226 M430,197 L438,226" stroke="#c9a760" stroke-width="2"/>
+    <path d="M150,186 L138,212 M434,186 L446,212" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+    <rect x="112" y="16" width="366" height="172" rx="12" fill="#c98a4b" stroke="${INK}" stroke-width="2.6"/><rect x="120" y="24" width="350" height="156" rx="7" fill="#fdfdfb" stroke="${INK}" stroke-width="2"/>
+    <text x="131" y="48" class="bh">ONE GOAL DONE, ONE POINT</text>
+    <path d="M131,55 q80,-4 160,0 t168,-1" fill="none" stroke="#ff9f43" stroke-width="2.6" stroke-linecap="round"/>
+    ${ABOUT.board.map(row).join("")}${row("Say hi to Ankit", 3).replace('class="goal"', 'class="goal next" id="goal-hi"')}
+    <g id="score"><circle cx="58" cy="138" r="29" fill="#ffcf6b" stroke="${INK}" stroke-width="2.6"/><text x="58" y="142" text-anchor="middle" class="bs" id="score-n">0</text><text x="58" y="155" text-anchor="middle" class="bl">POINTS</text></g>
+    <g><ellipse cx="506" cy="203" rx="22" ry="5" fill="${INK}" opacity=".18"/><path d="M522,198 q17,-2 11,-19" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M522,198 q17,-2 11,-19" stroke="#ffd08a" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M490,202 q-2,-29 15,-31 q19,2 19,31 z" fill="#ffd08a" stroke="${INK}" stroke-width="2.2"/><path d="M491,157 l1,-12 l9,6 h8 l9,-6 l1,12" fill="#ffe0a8" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="505" cy="163" r="14" fill="#ffe0a8" stroke="${INK}" stroke-width="2.2"/><circle cx="500" cy="162" r="1.9" fill="${INK}"/><circle cx="510" cy="162" r="1.9" fill="${INK}"/><path d="M502.500,167.500 q2.500,2.500 5,0" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/></g>
+  </svg>`;
+}
+function navHTML(a) {
   const i = APPS.indexOf(a), prev = APPS[(i + APPS.length - 1) % APPS.length], next = APPS[(i + 1) % APPS.length];
+  return `<div class="nav"><button type="button" data-go="${prev.id}">← ${esc(shortName(prev))}</button><button type="button" data-close>Back to island</button><button type="button" data-go="${next.id}">${esc(shortName(next))} →</button></div>`;
+}
+function wireShop() {
+  shop.querySelector("#shop-x").addEventListener("click", close);
+  shop.querySelector("[data-close]").addEventListener("click", close);
+  shop.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => open(b.dataset.go, true)));
+}
+function renderAbout(a) {
+  const bench = APPS.filter((x) => x.id !== "about" && x.id !== "toolbox" && x.status[1] !== "live");
+  shop.style.setProperty("--c", a.color);
+  shop.innerHTML = `
+    <div class="bench deck">${deckSVG()}<button class="shop-x" id="shop-x" type="button" aria-label="Close About">×</button></div>
+    <div class="shop-body reveal about">
+      <div class="top"><div><h2 id="shop-title">${esc(ABOUT.hello)}</h2><div class="full">${esc(a.place)}</div></div></div>
+      <p class="lede">${esc(ABOUT.lede)}</p>
+      ${ABOUT.story.map((p) => `<p class="story">${esc(p)}</p>`).join("")}
+      <div><div class="sect-k">Find me</div><div class="find-me">${SOCIAL.map((l) => `<a href="${l.href}" target="_blank" rel="noopener" data-hi><span class="mark">${l.mark}</span><span class="n">${esc(l.name)}</span><span class="h">${esc(l.sub)}</span></a>`).join("")}</div></div>
+      <div><div class="sect-k">How I work</div><ol class="steps">${ABOUT.how.map((h) => `<li>${esc(h)}</li>`).join("")}</ol></div>
+      <div><div class="sect-k">On the bench right now</div><div class="bench-chips">${bench.map((x) => `<button type="button" data-go="${x.id}" style="--k:${x.color}">${iconSVG(x.icon, 16)}${esc(x.name)}</button>`).join("")}</div></div>
+      <p class="role">${esc(ABOUT.role)}</p>
+      ${navHTML(a)}
+    </div>`;
+  wireShop();
+  // the board fills in one goal at a time; saying hi earns the last point
+  clearTimeout(powerTimer);
+  const goals = [...shop.querySelectorAll(".goal")], n = shop.querySelector("#score-n"), score = shop.querySelector("#score");
+  const tick = (i) => { if (goals[i].classList.contains("done")) return; goals[i].classList.add("done"); n.textContent = shop.querySelectorAll(".goal.done").length; sfx.pop(); score.classList.remove("ping"); void score.getBoundingClientRect(); score.classList.add("ping"); };
+  if (REDUCED) ABOUT.board.forEach((_, i) => tick(i));
+  else { let i = 0; const step = () => { if (currentId !== "about" || i >= ABOUT.board.length) return; tick(i++); powerTimer = setTimeout(step, 420); }; powerTimer = setTimeout(step, 520); }
+  const tiles = shop.querySelector(".find-me");
+  shop.querySelectorAll("[data-hi]").forEach((l) => l.addEventListener("click", () => tick(3)));
+  shop.querySelector("#goal-hi").addEventListener("click", () => { tiles.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" }); tiles.classList.remove("nudge"); void tiles.offsetWidth; tiles.classList.add("nudge"); });
+}
+function render(a) {
+  if (a.id === "about") { renderAbout(a); return; }
   const links = a.links.map(([label, href, kind]) => `<a class="btn ${kind === "primary" ? "primary" : ""}" href="${href}" target="_blank" rel="noopener">${esc(label)}</a>`).join("");
   shop.style.setProperty("--c", a.color);
   shop.innerHTML = `
@@ -1261,16 +1393,14 @@ function render(a) {
       <div class="top"><div><h2 id="shop-title">${esc(a.name)}</h2><div class="full">${esc(a.place)}${a.full ? " · " + esc(a.full) : ""}</div></div>
         <span class="pill k-${a.status[1]}"><span class="dot"></span>${esc(a.status[0])}</span></div>
       <p class="lede">${esc(a.pitch)}</p>
-      ${links || a.sealed ? `<div class="actions">${links}${a.sealed ? `<span class="sealed">Live site ${esc(a.sealed.toLowerCase())}</span>` : ""}</div>` : ""}
-      <div><div class="sect-k">${a.id === "about" ? "So far" : a.id === "toolbox" ? "On the wall" : "Highlights"}</div><ul class="scan">${a.scan.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
+      ${links || a.sealed ? `<div class="actions">${links}${a.sealed ? `<span class="sealed">${esc(a.sealed)}</span>` : ""}</div>` : ""}
+      <div><div class="sect-k">${a.id === "toolbox" ? "On the wall" : "Highlights"}</div><ul class="scan">${a.scan.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
       ${a.standout ? `<div class="callout"><div class="sect-k">${esc(a.standout[0])}</div>${esc(a.standout[1])}</div>` : ""}
       ${a.tags.length ? `<div><div class="sect-k">Built with</div><div class="chips">${a.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div></div>` : ""}
-      ${a.agents ? `<div class="agents"><div class="sect-k">How I built this with agents</div><ul class="scan">${a.agents.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>${a.agents.unverified ? `<p class="unv"><strong>Note:</strong> ${esc(a.agents.unverified)}</p>` : ""}<p class="src">From the project's code history on GitHub.</p></div>` : ""}
-      <div class="nav"><button type="button" data-go="${prev.id}">← ${esc(shortName(prev))}</button><button type="button" data-close>Back to island</button><button type="button" data-go="${next.id}">${esc(shortName(next))} →</button></div>
+      ${a.agents ? `<div class="agents"><div class="sect-k">How I built this with agents</div><ul class="scan">${a.agents.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>${a.agents.unverified ? `<p class="unv"><strong>Note:</strong> ${esc(a.agents.unverified)}</p>` : ""}<p class="src">${esc(a.agents.src || "From the project's code history on GitHub.")}</p></div>` : ""}
+      ${navHTML(a)}
     </div>`;
-  shop.querySelector("#shop-x").addEventListener("click", close);
-  shop.querySelector("[data-close]").addEventListener("click", close);
-  shop.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => open(b.dataset.go, true)));
+  wireShop();
   powerUp(a);
 }
 function powerUp(a) {
@@ -1285,7 +1415,7 @@ function powerUp(a) {
     if (p < 1) requestAnimationFrame(step); else powerTimer = setTimeout(() => sparks.setAttribute("opacity", 0), 900);
   })(t0);
 }
-const RENAMED = { kinvest: "giftgrow" };
+const RENAMED = { giftgrow: "kinvest", astrology: "astro" };
 function open(id, fromNav) {
   id = RENAMED[id] || id;
   const a = APPS.find((x) => x.id === id); if (!a) return;
@@ -1317,7 +1447,7 @@ const PROJECTS = APPS.filter((a) => a.id !== "about" && a.id !== "toolbox");
 const HOW = [
   "Shipped two apps to the App Store: Immerse and Blink Stop",
   "Agents build from a written rulebook (AGENTS.md, CLAUDE.md); I review and ship what they make",
-  "Built tools for AI assistants: MCP tools in Routine and a Claude Code plugin in EIOS",
+  "Built tools for AI assistants: MCP tools in Routine and a Claude plugin in EIOS",
   "Cloud builds send my iPhone apps to TestFlight after I approve them"
 ];
 const contactHTML = () => CONTACT.filter(([, href]) => href).map(([label, href]) =>
@@ -1365,6 +1495,7 @@ document.getElementById("btn-list").addEventListener("click", openList);
 // top bar: the info button opens the full intro and contact links; the first touch of the island tucks the headline away
 const mast = document.getElementById("mast"), btnAbout = document.getElementById("btn-about");
 function setIntro(open) { mast.classList.toggle("open", open); btnAbout.setAttribute("aria-expanded", String(open)); }
+document.getElementById("btn-me").addEventListener("click", () => { setIntro(false); open("about"); });
 btnAbout.addEventListener("click", () => { setIntro(!mast.classList.contains("open")); sfx.click(); });
 function played() { if (!scene.classList.contains("played")) { scene.classList.add("played"); hideHint(); } setIntro(false); }
 world.addEventListener("pointerdown", played);
