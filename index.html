@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Ankit Patel | I build apps with AI</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="I'm not an engineer. I learned to build with AI, and now my apps are live: two on the App Store, one you can play in your browser, five more in progress. Each one is a building on this island.">
+<meta name="description" content="I'm not an engineer. I learned to build with AI, and now my apps are live: two on the App Store, two more on the web, five in progress. Each one is a building on this island.">
 <meta property="og:title" content="Ankit Patel | I build apps with AI">
 <meta property="og:description" content="I'm not an engineer. I learned to build with AI, and now my apps are live. Two are on the App Store. Tap a building to see how each one was built.">
 <meta property="og:type" content="website">
@@ -428,7 +428,7 @@ a { color: inherit; }
         </div>
       </div>
       <div class="intro" id="intro">
-        <p>Immerse and Blink Stop are on the App Store, and First Week plays right in your browser. Five more are on the bench.<span class="lead-more"> Each building here is one of them.</span></p>
+        <p>Immerse and Blink Stop are on the App Store. First Week and Golfy run right in your browser. Five more are on the bench.<span class="lead-more"> Each building here is one of them.</span></p>
         <p class="role">Open to collaborations, projects and the right team</p>
         <nav class="cta" aria-label="About and social links">
           <button type="button" class="cta-main" id="btn-me">About me</button>
@@ -486,10 +486,17 @@ const APPS = [
   { id: "first-week", agents: {"lines": ["Started in July 2026 from a fresh Next.js app. CLAUDE.md points to one AGENTS.md, so every agent works from the same rules.", "Codex prepared the friends-and-deploy release. Claude Code built artist mode in December 2026 and keeps the web version shipping.", "Before a build goes out, a scripted check plays both games in a phone-sized browser."], "unverified": "Many of the earlier commits don't say which agent wrote them."}, built: "Built with agents from one AGENTS.md rulebook: the song drafts, the computer rivals, the release week and a check that plays the game before it ships.", name: "First Week", color: "#ffc83f", icon: "record", status: ["Live on the web", "live"],
     pitch: "Draft an album on a budget, drop it, and see whose record sells more in its first week.",
     scan: ["Artist mode: one artist, seven songs, $22 to spend, and the hits cost more",
-           "Play the computer, go solo, or pass one phone around with 2 to 4 friends",
+           "Play the computer, or pass one phone around with 2 to 4 friends",
            "Or draft across Hip-Hop, R&B, Country, EDM, Bollywood and whole decades, with a new Today's Drop to beat"],
     tags: ["Next.js", "TypeScript", "Zustand", "Web Audio", "GitHub Pages"], standout: ["What makes it fun", "You hear a snippet before you spend, so your ear counts as much as your budget."],
-    links: [["Play artist mode", "https://leoszn12.github.io/album-architect/artist/", "primary"], ["All game modes", "https://leoszn12.github.io/album-architect/"], ["Code", "https://github.com/LeoSzn12/album-architect"]] },
+    links: [["Play artist mode", "https://firstweek.ankitpatel.si/artist/", "primary"], ["All game modes", "https://firstweek.ankitpatel.si/"], ["Code", "https://github.com/LeoSzn12/album-architect"]] },
+  { id: "golfy", agents: {"lines": ["Started in November 2026 and built with Claude Code, which wrote or co-wrote 8 of the 12 commits.", "The phone app and its 22 tools for Claude and ChatGPT share the same golf math.", "Swing analysis runs pose detection right on the phone."], "unverified": null}, built: "Built with Claude Code: a phone web app and a set of MCP tools for AI assistants, both running on the same golf math.", name: "Golfy", color: "#a3e635", icon: "flag", status: ["Live on the web", "live"],
+    pitch: "A caddie for beginners who golf with friends. It gives you real distances, picks your club and helps you find your ball.",
+    scan: ["GPS distances to the front, center and back of the green, and a club pick for the wind and your own yardages",
+           "A ball finder with a search map and beeps that speed up as you get close",
+           "Scorecards for up to 8 players, with skins, Stableford and a leaderboard to share"],
+    tags: ["JavaScript", "GPS", "MediaPipe", "MCP", "Vercel"], standout: ["AI inside", "It films your swing and checks your tempo, head movement and weight shift, with a drill for each."],
+    links: [["Open Golfy", "https://golfy.ankitpatel.si", "primary"]] },
   { id: "astro", agents: {"lines": ["Started in December 2026 and built with Claude: the chart math, the plain-English readings and the tests.", "One agent builds it. A second one, which didn't, works through the math again on its own and tests the readings against the charts.", "The chart math was compared with a separate program on 400 made-up births."], "unverified": null, "src": "From Astro's own build notes."}, built: "Building it with Claude, with a second agent that rechecks the first one's math and reads every line against the chart.", name: "Astro", color: "#c77dff", icon: "star", status: ["In the works", "dev"],
     pitch: "The astrology app that explains itself. Vedic first, in plain English, with the reason behind every line.",
     scan: ["Every term explained: what it is and why it matters",
@@ -548,6 +555,7 @@ const ICONS = {
   council: '<circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="4" r="1.6"/><circle cx="19" cy="8.5" r="1.6"/><circle cx="19" cy="15.5" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="5" cy="15.5" r="1.6"/><circle cx="5" cy="8.5" r="1.6"/>',
   sprout: '<path d="M12 21v-9"/><path d="M12 12c0-4 3-6.5 7.5-6.5 0 4.5-3 6.5-7.5 6.5z"/><path d="M12 14.5C12 11 9.5 9 5 9c0 3.5 2.5 5.5 7 5.5z"/><path d="M7 21h10"/>',
   wrench: '<path d="M14.5 4.5a4.5 4.5 0 0 0 4.9 6.1l-8.9 8.9a2.1 2.1 0 0 1-3-3l8.9-8.9a4.5 4.5 0 0 0-1.9-3.1z"/>',
+  flag: '<path d="M7.5 21V3.5l10 4-10 4"/><path d="M4 21h8"/><circle cx="17" cy="19.5" r="1.5"/>',
   star: '<path d="M12 3.2l2 5.6 5.8 2-5.8 2-2 5.6-2-5.6-5.8-2 5.8-2z"/><path d="M19 16.5v4M17 18.5h4"/>',
   hello: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/>'
 };
@@ -626,6 +634,7 @@ const SPOTS = {
   "blink-stop":    { a: -62,  r: .72, h: 40,  b: 84,  w: 50, kind: "arena",    place: "Stare-Down Arena" },
   "first-week":    { a: -150, r: .72, h: 70,  b: 110, w: 46, kind: "capsule",  place: "Drop Hall" },
   "electric-city": { a: -32,  r: .72, h: 128, b: 160, w: 30, kind: "spark",    place: "Spark Tower" },
+  "golfy":         { a: 22.2, r: .8156, h: 40, b: 46, w: 36, kind: "links",    place: "The Back Nine" },
   "eios":          { a: 48,   r: .72, h: 70,  b: 88,  w: 44, kind: "rotunda",  place: "Council Rotunda" },
   "toolbox":       { a: 80,   r: .72, h: 44,  b: 78,  w: 44, kind: "garage",   place: "Gear Garage" },
   "astro":         { at: [234, 684],  h: 62,  b: 108, w: 40, kind: "observatory", place: "Star Observatory" },
@@ -919,6 +928,15 @@ function drawBuilding(a, parent) {
     el("polygon", { points: pts([[hx + 6, hy + 8], [hx + 6, hy - 4], [hx + 12, hy - 7], [hx + 12, hy + 5]]), fill: "#8a5a34", ...ink(1.4) }, g);
     palm(g, x + 44, y + 4, .95, 1);
     el("path", { d: `M${x + 22},${y + 10} l4,-12 m0,0 q6,-6 10,0 m-10,0 q-6,-5 -9,1`, fill: "none", stroke: c, "stroke-width": 2.6, "stroke-linecap": "round" }, g);
+  }
+  if (s.kind === "links") {
+    // a putting green with a bunker; the flagstick carries the badge
+    el("ellipse", { cx: x, cy: y, rx: 44, ry: 17, fill: "#2f9a4d", ...ink(2.2) }, g);
+    el("ellipse", { cx: x + 3, cy: y - 2, rx: 32, ry: 11, fill: "#a5ea78" }, g);
+    el("ellipse", { cx: x - 27, cy: y + 6, rx: 11, ry: 4.5, fill: "#f6dfa4", ...ink(1.6) }, g);
+    el("ellipse", { cx: x, cy: y - 2, rx: 5, ry: 2, fill: INK }, g);
+    el("line", { x1: x, y1: y - 2, x2: x, y2: y - 34, ...ink(3) }, g);
+    el("circle", { cx: x + 17, cy: y + 1, r: 3.6, fill: "#ffffff", ...ink(1.5) }, g);
   }
   if (s.kind === "observatory") {
     // a floating islet with a night-blue dome, its shutter open and a telescope looking out
@@ -1222,7 +1240,7 @@ function fitHome() {
   const room = Math.max(200, H - mast * .8); // keep the island clear of the masthead
   home.w = Math.max(portrait ? 680 : Math.max(800, 780 * W / H), 650 * W / room);
   const topCover = mast * .8 * home.w / W; // masthead covers the top of the view
-  home.cx = portrait ? 508 : 500 - (mast > 200 ? Math.max(0, Math.min(90, (home.w - 900) * .3)) : 0); // on wide screens, step aside for the intro panel
+  home.cx = portrait ? 511 : 500 - (mast > 200 ? Math.max(0, Math.min(90, (home.w - 900) * .3)) : 0); // on wide screens, step aside for the intro panel
   home.cy = 465 - topCover / 2;
 }
 function flyTo(t, ms) {
