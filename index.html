@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Ankit Patel | I build apps with AI</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="I'm not an engineer. I learned to build with AI, and now my apps are live: two on the App Store, two more on the web, five in progress. Each one is a building on this island.">
+<meta name="description" content="I'm not an engineer. I learned to build with AI, and now my apps are live: two on the App Store, three more on the web, four in progress. Each one is a building on this island.">
 <meta property="og:title" content="Ankit Patel | I build apps with AI">
 <meta property="og:description" content="I'm not an engineer. I learned to build with AI, and now my apps are live. Two are on the App Store. Tap a building to see how each one was built.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ankitpatel.si/">
-<meta property="og:image" content="https://ankitpatel.si/og.png">
+<meta property="og:image" content="https://ankitpatel.si/og.png?v=1227">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ankit Patel: I'm not an engineer. I learned to build with AI, and now my apps are live. A floating island with one building per app.">
@@ -428,7 +428,7 @@ a { color: inherit; }
         </div>
       </div>
       <div class="intro" id="intro">
-        <p>Immerse and Blink Stop are on the App Store. First Week and Golfy run right in your browser. Five more are on the bench.<span class="lead-more"> Each building here is one of them.</span></p>
+        <p>Immerse and Blink Stop are on the App Store. First Week, Big Someday and Golfy run right in your browser. Four more are on the bench.<span class="lead-more"> Each building here is one of them.</span></p>
         <p class="role">Open to collaborations, projects and the right team</p>
         <nav class="cta" aria-label="About and social links">
           <button type="button" class="cta-main" id="btn-me">About me</button>
@@ -476,11 +476,11 @@ const APPS = [
            "Find books by trope or mood, and build a shelf with your Top 5 and half-star reviews"],
     tags: ["iPhone app", "Web"], standout: ["Standout", "Character chat: talk with the cast of a book."],
     links: [["Visit Immerse", "https://immersebooks.com", "primary"], ["App Store", "https://apps.apple.com/app/id6761164604"]] },
-  { id: "blink-stop", agents: {"lines": ["Began as a web game in November 2025, then became an iPhone app in fall 2026: on-device MediaPipe face tracking wrapped with Capacitor.", "Claude Code wrote or co-wrote 40 of the 108 commits, including Balloon Pop, blink clips, Blink Rush and the App Store prep.", "GitHub Actions builds the iPhone app in the cloud and sends it to TestFlight after an approval step."], "unverified": "The release dates aren't in the code history; they're on the App Store listing."}, built: "Took a web game to the App Store with Claude Code: on-device face tracking, cloud builds to TestFlight, and new modes that land on the web first.", name: "Blink Stop", color: "#ff4d6d", icon: "eye", status: ["Live", "live"],
-    pitch: "A staring contest against your phone's camera. Blink and you lose, so the whole family plays.",
-    scan: ["Pass the Phone for a full room, plus Stare-Down, Blink Beat, Precision and a daily Balloon Pop",
-           "New on the website: Blink Rush, and links that race a friend",
-           "Face tracking runs on the device, and scores stay on it"],
+  { id: "blink-stop", agents: {"lines": ["Began as a web game in November 2025, then became an iPhone app in fall 2026: on-device MediaPipe face tracking wrapped with Capacitor.", "Claude Code wrote or co-wrote 60 of the 128 commits, including Balloon Pop, Blink Rush, Sharpeye and the App Store prep.", "GitHub Actions builds the iPhone app in the cloud and sends it to TestFlight after an approval step."], "unverified": "The release dates aren't in the code history; they're on the App Store listing."}, built: "Took a web game to the App Store with Claude Code: on-device face tracking, cloud builds to TestFlight, and new modes that land on the web first.", name: "Blink Stop", color: "#ff4d6d", icon: "eye", status: ["Live", "live"],
+    pitch: "Party games you play with your eyes. Blink to pop balloons, or hold a stare longer than everyone else in the room.",
+    scan: ["Pass the phone with 2 to 8 players, or play the daily Balloon Pop, where everyone gets the same balloons",
+           "New on the website: Blink Rush, Sharpeye, Blink Slice, and a New Year countdown you can't blink through",
+           "Face tracking runs on the device, and the camera picture never leaves it"],
     tags: ["JavaScript", "MediaPipe", "Capacitor", "iOS", "Vercel"], standout: ["AI inside", "An on-device face-landmark model catches every blink in real time."],
     links: [["Play Blink Stop", "https://www.playblinkstop.com", "primary"], ["App Store", "https://apps.apple.com/us/app/blink-stop/id6822026817"], ["Code", "https://github.com/LeoSzn12/blink-stop"]] },
   { id: "first-week", agents: {"lines": ["Started in July 2026 from a fresh Next.js app. CLAUDE.md points to one AGENTS.md, so every agent works from the same rules.", "Codex prepared the friends-and-deploy release. Claude Code built artist mode in December 2026 and keeps the web version shipping.", "Before a build goes out, a scripted check plays both games in a phone-sized browser."], "unverified": "Many of the earlier commits don't say which agent wrote them."}, built: "Built with agents from one AGENTS.md rulebook: the song drafts, the computer rivals, the release week and a check that plays the game before it ships.", name: "First Week", color: "#ffc83f", icon: "record", status: ["Live on the web", "live"],
@@ -488,30 +488,38 @@ const APPS = [
     scan: ["Artist mode: one artist, seven songs, $22 to spend, and the hits cost more",
            "Play the computer, or pass one phone around with 2 to 4 friends",
            "Or draft across Hip-Hop, R&B, Country, EDM, Bollywood and whole decades, with a new Today's Drop to beat"],
-    tags: ["Next.js", "TypeScript", "Zustand", "Web Audio", "GitHub Pages"], standout: ["What makes it fun", "You hear a snippet before you spend, so your ear counts as much as your budget."],
+    tags: ["Next.js", "TypeScript", "Zustand", "Web Audio", "GitHub Pages"], standout: ["What makes it fun", "Every song sits on a cover the game drew itself, and every dollar on a hit is one you can't spend later."],
     links: [["Play artist mode", "https://firstweek.ankitpatel.si/artist/", "primary"], ["All game modes", "https://firstweek.ankitpatel.si/"], ["Code", "https://github.com/LeoSzn12/album-architect"]] },
-  { id: "golfy", agents: {"lines": ["Started in November 2026 and built with Claude Code, which wrote or co-wrote 8 of the 12 commits.", "The phone app and its 22 tools for Claude and ChatGPT share the same golf math.", "Swing analysis runs pose detection right on the phone."], "unverified": null}, built: "Built with Claude Code: a phone web app and a set of MCP tools for AI assistants, both running on the same golf math.", name: "Golfy", color: "#a3e635", icon: "flag", status: ["Live on the web", "live"],
-    pitch: "A caddie for beginners who golf with friends. It gives you real distances, picks your club and helps you find your ball.",
-    scan: ["GPS distances to the front, center and back of the green, and a club pick for the wind and your own yardages",
-           "A ball finder with a search map and beeps that speed up as you get close",
+  { id: "big-someday", agents: {"lines": ["Abacus DeepAgent built the first full version in January 2026.", "AGENTS.md holds a permanent agent charter, and CLAUDE.md and GEMINI.md sit beside it. Its money rule: the app never holds the money.", "Claude Code handled the launch work, and it opened to everyone as Big Someday on December 26, 2026."], "unverified": "The October commits don't say which agent wrote them."}, built: "Abacus DeepAgent built the first version, and Claude Code took it to launch. Every agent works from one charter whose first rule is that the app never touches the money.", name: "Big Someday", color: "#ff9a6b", icon: "gift", status: ["Live on the web", "live"],
+    pitch: "A private gift page for your kid. Family chips in for the big things, leaves notes and comes to the party.",
+    scan: ["One link for every birthday: goals, party RSVPs, gift ideas and sizes",
+           "Gifts go straight to an account the parents already have, so Big Someday never holds the money",
+           "Every note is kept, with sealed letters that open when they turn 18"],
+    tags: ["Next.js", "TypeScript", "Resend"], standout: ["Why I made it", "I wanted to be part of a friend's kid's someday, and an envelope didn't feel like enough."],
+    links: [["Open Big Someday", "https://bigsomeday.com", "primary"], ["See a sample page", "https://bigsomeday.com/sample"]] },
+  { id: "golfy", agents: {"lines": ["Started in November 2026 and built with Claude Code, which wrote or co-wrote 16 of the 21 commits.", "The phone app and its 22 tools for Claude and ChatGPT share the same golf math.", "The shot tracer and the swing analysis both run right on the phone. A script films made-up swings to score the tracer before I try it on real ones."], "unverified": null}, built: "Built with Claude Code: a phone web app and a set of MCP tools for AI assistants, both running on the same golf math.", name: "Golfy", color: "#a3e635", icon: "flag", status: ["Live on the web", "live"],
+    pitch: "Hand a friend your phone and swing. Golfy films the shot, looks for the ball in flight and draws its line on the replay.",
+    scan: ["One button, Ready to swing. The shot tracer is new and still being tested on real swings",
+           "Mark your ball, walk to it, and GPS tells you how far it went. Lost it? The ball finder points you back",
+           "GPS distances to the green, and a club pick for the wind and your own yardages",
            "Scorecards for up to 8 players, with skins, Stableford and a leaderboard to share"],
-    tags: ["JavaScript", "GPS", "MediaPipe", "MCP", "Vercel"], standout: ["AI inside", "It films your swing and checks your tempo, head movement and weight shift, with a drill for each."],
+    tags: ["JavaScript", "GPS", "MediaPipe", "MCP", "Vercel"], standout: ["AI inside", "It checks your swing for tempo, head movement and weight shift, with a drill for each."],
     links: [["Open Golfy", "https://golfy.ankitpatel.si", "primary"]] },
   { id: "astro", agents: {"lines": ["Started in December 2026 and built with Claude: the chart math, the plain-English readings and the tests.", "One agent builds it. A second one, which didn't, works through the math again on its own and tests the readings against the charts.", "The chart math was compared with a separate program on 400 made-up births."], "unverified": null, "src": "From Astro's own build notes."}, built: "Building it with Claude, with a second agent that rechecks the first one's math and reads every line against the chart.", name: "Astro", color: "#c77dff", icon: "star", status: ["In the works", "dev"],
-    pitch: "The astrology app that explains itself. Vedic first, in plain English, with the reason behind every line.",
+    pitch: "The astrology app that explains itself, in plain English, with the reason behind every line.",
     scan: ["Every term explained: what it is and why it matters",
-           "Vedic is the main view, with Western right beside it",
-           "Tap through the planets and houses, starting with your own chart"],
-    tags: ["JavaScript", "Web app"], standout: ["Who it's for", "Anyone curious about Vedic astrology who wants it in plain words."],
+           "Switch between Western, Vedic and Chinese readings, or see them together",
+           "Pick how deep it goes: Simple, Why or Expert"],
+    tags: ["JavaScript", "Web app"], standout: ["Who it's for", "Anyone curious about their chart who wants it in plain words."],
     links: [], sealed: "Opens at launch" },
-  { id: "electric-city", agents: {"lines": ["It began as one web file. In November 2026 Claude Code wrapped it as an offline iPhone and iPad app, with tests, privacy pages and an App Store listing.", "In December agents started rebuilding it in 3D: the town, an open dollhouse and Volt are modeled in Blender, and every circuit lights up on its own.", "Scripted test plays run the whole storm at five screen sizes before I pick up the phone and play it."], "unverified": null, "src": "From the project's code history and build notes."}, built: "Took it from a one-file web game to an iPhone and iPad app with Claude Code, and now to a 3D town modeled in Blender by agents.", name: "Electric City", color: "#3fd2ff", icon: "bolt", status: ["Rebuilding in 3D", "dev"],
-    pitch: "A storm knocks out the whole town, and kids bring the lights back. Along the way they learn how electricity really works.",
-    scan: ["Real repairs for ages 7 to 11: trace the break, carry the new wire, fix an overloaded breaker, wire a bulb to its switch",
-           "Volt, a friendly guide, talks you through each one",
-           "In the morning, spend your sparks on a new building and wire it up"],
+  { id: "electric-city", agents: {"lines": ["It began as one web file. In November 2026 Claude Code wrapped it as an offline iPhone and iPad app, with tests, privacy pages and an App Store listing.", "In December agents started rebuilding it in 3D: the town, an open dollhouse and Volt are modeled in Blender, and every circuit lights up on its own.", "Then six AI play-testers, from a kid to an electrician, went through the jobs and found about 60 things to fix."], "unverified": null, "src": "From the project's code history and build notes."}, built: "Took it from a one-file web game to an iPhone and iPad app with Claude Code, and now to a 3D town modeled in Blender by agents.", name: "Electric City", color: "#3fd2ff", icon: "bolt", status: ["In testing", "test"],
+    pitch: "A storm knocks out the whole town, and you bring the lights back. Along the way you learn how electricity really works.",
+    scan: ["31 jobs in 3D: a house, apartments and a high rise, a stadium on game night, and a blast yard",
+           "Made for kids, and deep enough for grown-ups who want to know their breakers and switchgear",
+           "In the blast yard you set off the mistakes, replay them in slow motion, then pick what would have stopped them"],
     tags: ["Blender", "JavaScript", "iOS"], standout: ["The big moment", "You make the last connection with your own hands, and the street lights up."],
     links: [], sealed: "Opens at launch" },
-  { id: "eios", agents: {"lines": ["Built since July 2026. About two thirds of the 79 commits are written or co-written with Claude.", "The web app answers from a private library of sources and shows the passages it cites.", "In December 2026 the Claude plugin was rebuilt to be much shorter, with a separate mode that debates the big decisions in full."], "unverified": null}, built: "Built with Claude: a web app that answers from cited sources, and a Claude plugin that pressure-tests a decision and gives one clear call.", name: "EIOS", full: "Executive Intelligence OS", color: "#c9d0ff", icon: "council", status: ["In development", "dev"],
+  { id: "eios", agents: {"lines": ["Built since July 2026. About two thirds of the 83 commits are written or co-written with Claude.", "The web app answers from a private library of sources and shows the passages it cites.", "In December 2026 the Claude plugin was rebuilt to be much shorter, with a separate mode that debates the big decisions in full."], "unverified": null}, built: "Built with Claude: a web app that answers from cited sources, and a Claude plugin that pressure-tests a decision and gives one clear call.", name: "EIOS", full: "Executive Intelligence OS", color: "#c9d0ff", icon: "council", status: ["In development", "dev"],
     pitch: "A council of AI advisors for hard decisions. It argues the other side, then gives you one clear call.",
     scan: ["One answer you can act on, with the strongest case against it",
            "One step for this week, and what would change its mind",
@@ -520,18 +528,11 @@ const APPS = [
     links: [], sealed: "Opens at launch" },
   { id: "routine", agents: {"lines": ["Started November 16, 2026: a Cloudflare Worker with a D1 database, plus agent tools (MCP) so an assistant can check you in and plan your day.", "Claude Code added the research-based habit coach and the GitHub Actions deploy to Cloudflare."], "unverified": "The first build commit is signed \"Routine builder\", so the agent behind it isn't named."}, built: "Turned my own points system into an app with MCP tools, so any AI assistant can check you in and plan your day. Claude Code added the coach and the deploy.", name: "Routine", color: "#4ef09a", icon: "ring", status: ["Early testing", "test"],
     pitch: "The points system I've run on a whiteboard for 15+ years, turned into a daily habit coach.",
-    scan: ["A score for every day, streaks and 28-day patterns",
+    scan: ["Pick 3 small habits, do them for 3 days, and level up",
            "Coaching tips grounded in habit research",
            "Ask your own AI assistant to check you in or plan your day"],
     tags: ["Cloudflare Workers", "D1", "Drizzle", "MCP", "Web Push"], standout: ["AI inside", "Agent tools (MCP) let an AI assistant check you in and plan your day."],
     links: [], sealed: "Opens after testing" },
-  { id: "kinvest", agents: {"lines": ["Abacus DeepAgent built the first full version in January 2026.", "AGENTS.md holds a permanent agent charter, and CLAUDE.md and GEMINI.md sit beside it. Its money rule: KinVest never holds the money.", "A pre-launch security pass landed in October 2026, and Claude Code handled the November dependency upgrades and launch checklist."], "unverified": "The October commits don't say which agent wrote them."}, built: "Abacus DeepAgent built the first version; now every agent works from one charter whose first rule is that KinVest never touches the money.", name: "KinVest", color: "#ff9a6b", icon: "sprout", status: ["Pre-launch", "pre"],
-    pitch: "Gift pages for kids, where family give toward a child's future and leave messages they'll keep.",
-    scan: ["Private child pages, goals and invite links for trusted family",
-           "Gifts go through approved providers, so KinVest never holds the money",
-           "A memory library and a yearly Yearbook Wrapped"],
-    tags: ["Next.js", "TypeScript", "Resend"], standout: null,
-    links: [], sealed: "Opens at launch" },
   { id: "toolbox", name: "The Toolbox", short: "Toolbox", color: "#ff7ad9", icon: "wrench", status: ["Always growing", "dev"],
     pitch: "The models, agents and tools I keep reaching for, and what I use each one for. New ones get tried the week they drop.",
     scan: ["Agents that write code with me: Claude Code, Codex, Gemini, Antigravity and Abacus DeepAgent",
@@ -553,7 +554,7 @@ const ICONS = {
   bolt: '<path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z"/>',
   ring: '<circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.7 2.7L16.3 9"/>',
   council: '<circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="4" r="1.6"/><circle cx="19" cy="8.5" r="1.6"/><circle cx="19" cy="15.5" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="5" cy="15.5" r="1.6"/><circle cx="5" cy="8.5" r="1.6"/>',
-  sprout: '<path d="M12 21v-9"/><path d="M12 12c0-4 3-6.5 7.5-6.5 0 4.5-3 6.5-7.5 6.5z"/><path d="M12 14.5C12 11 9.5 9 5 9c0 3.5 2.5 5.5 7 5.5z"/><path d="M7 21h10"/>',
+  gift: '<path d="M4.5 11.5h15v8.5h-15z"/><path d="M3.5 8h17v3.5h-17z"/><path d="M12 8v12"/><path d="M12 8C9.5 8 7.5 7 7.5 5.2c0-2.6 3.6-2.4 4.5 2.8.9-5.2 4.5-5.4 4.5-2.8C16.5 7 14.5 8 12 8z"/>',
   wrench: '<path d="M14.5 4.5a4.5 4.5 0 0 0 4.9 6.1l-8.9 8.9a2.1 2.1 0 0 1-3-3l8.9-8.9a4.5 4.5 0 0 0-1.9-3.1z"/>',
   flag: '<path d="M7.5 21V3.5l10 4-10 4"/><path d="M4 21h8"/><circle cx="17" cy="19.5" r="1.5"/>',
   star: '<path d="M12 3.2l2 5.6 5.8 2-5.8 2-2 5.6-2-5.6-5.8-2 5.8-2z"/><path d="M19 16.5v4M17 18.5h4"/>',
@@ -568,7 +569,7 @@ const ABOUT = {
   lede: "I'm not a software engineer. I'm a builder and a tinkerer, and I can't leave a new AI tool alone.",
   story: ["When a new model, tool or harness drops, I'm in it that night, building something real to see how far it'll go. Sometimes it breaks. Sometimes it turns into an app, and two of those are on the App Store.",
           "For 15+ years I've kept my goals on a whiteboard: get one done, earn a point. It still works on me, so I'm turning it into an app called Routine."],
-  board: ["Immerse on the App Store", "Blink Stop on the App Store", "First Week live on the web"],
+  board: ["Immerse on the App Store", "Blink Stop on the App Store", "Big Someday open to everyone"],
   how: ["Pick up the new tool and build something real with it.", "Give the agents a written rulebook and let them code.", "Review what they make and decide what ships."],
   role: "Open to collaborations, projects and the right team"
 };
@@ -638,7 +639,7 @@ const SPOTS = {
   "eios":          { a: 48,   r: .72, h: 70,  b: 88,  w: 44, kind: "rotunda",  place: "Council Rotunda" },
   "toolbox":       { a: 80,   r: .72, h: 44,  b: 78,  w: 44, kind: "garage",   place: "Gear Garage" },
   "astro":         { at: [234, 684],  h: 62,  b: 108, w: 40, kind: "observatory", place: "Star Observatory" },
-  "kinvest":       { at: [776, 664],  h: 52,  b: 98,  w: 40, kind: "cottage",  place: "Sprout Cottage" },
+  "big-someday":   { at: [752, 668],  h: 52,  b: 98,  w: 40, kind: "cottage",  place: "Sprout Cottage" },
   "routine":       { a: 125,  r: .8,  h: 72,  b: 96,  w: 34, kind: "pod",      place: "Habit Pod" }
 };
 APPS.forEach((a, i) => {
@@ -1433,7 +1434,7 @@ function powerUp(a) {
     if (p < 1) requestAnimationFrame(step); else powerTimer = setTimeout(() => sparks.setAttribute("opacity", 0), 900);
   })(t0);
 }
-const RENAMED = { giftgrow: "kinvest", astrology: "astro" };
+const RENAMED = { kinvest: "big-someday", giftgrow: "big-someday", bigsomeday: "big-someday", astrology: "astro" };
 function open(id, fromNav) {
   id = RENAMED[id] || id;
   const a = APPS.find((x) => x.id === id); if (!a) return;
