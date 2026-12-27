@@ -289,7 +289,6 @@ a { color: inherit; }
 .pcard .k { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); margin-right: 6px; }
 .pcard .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .pcard .acts a, .pcard .acts button, .pcard .acts span { min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
-.pcard .acts a.primary { background: var(--c); border-color: var(--c); color: #0a1026; }
 .pcard .acts span { border-style: dashed; background: none; color: var(--ink-dim); font-family: var(--font-mono); font-size: 12px; font-weight: 400; cursor: default; }
 .pcard .acts button { background: none; color: var(--ink-dim); font-weight: 500; }
 .plist .contact { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -378,9 +377,11 @@ a { color: inherit; }
 .tour-clean .toast { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); text-decoration: none; font-weight: 600; font-size: 14.5px; cursor: pointer; }
-.btn.primary { flex: 1 1 100%; background: var(--c); border-color: var(--c); color: #0a1026; box-shadow: 0 0 24px color-mix(in srgb, var(--c) 45%, transparent); }
-@media (min-width: 900px) { .btn.primary { flex: 0 0 auto; } }
-.sealed { font-family: var(--font-mono); font-size: 12px; color: var(--ink-dim); display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; border: 1px dashed var(--line); border-radius: 12px; }
+.go { display: flex; align-items: center; justify-content: space-between; gap: 0 12px; flex-wrap: wrap; min-height: 56px; padding: 8px 18px; border-radius: 14px; background: var(--c); color: #0a1026; text-decoration: none; cursor: pointer; box-shadow: 0 0 24px color-mix(in srgb, var(--c) 45%, transparent); }
+.go-l { font-family: var(--font-display); font-weight: 800; font-size: 17.5px; letter-spacing: -.01em; } .go-l::after { content: " →"; }
+.go-u { font-size: 12.5px; font-weight: 600; opacity: .78; }
+.pcard .go { min-height: 48px; padding: 6px 14px; border-radius: 12px; box-shadow: none; margin: 2px 0; } .pcard .go-l { font-size: 15.5px; }
+.sealed { margin: 0; padding-left: 12px; border-left: 3px solid var(--line); font-size: 15px; line-height: 1.4; color: var(--ink-dim); }
 .nav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
 .nav button { background: none; border: 0; color: var(--ink-dim); cursor: pointer; font-size: 13.5px; min-height: 46px; padding: 0 6px; }
 .nav [data-go]:first-child { text-align: left; } .nav [data-go]:last-child { text-align: right; }
@@ -438,7 +439,7 @@ a { color: inherit; }
         </nav>
       </div>
     </header>
-    <div class="hint" id="hint">Drag, pinch, tap anything</div>
+    <div class="hint" id="hint">Tap a building to go inside</div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <nav class="social" id="social" aria-label="Find Ankit online">
       <a href="https://www.linkedin.com/in/ankitpatel12/" target="_blank" rel="noopener" aria-label="LinkedIn"><b>in</b></a>
@@ -489,14 +490,14 @@ const APPS = [
            "Play the computer, or pass one phone around with 2 to 4 friends",
            "Or draft across Hip-Hop, R&B, Country, EDM, Bollywood and whole decades, with a new Today's Drop to beat"],
     tags: ["Next.js", "TypeScript", "Zustand", "Web Audio", "GitHub Pages"], standout: ["What makes it fun", "Every song sits on a cover the game drew itself, and every dollar on a hit is one you can't spend later."],
-    links: [["Play artist mode", "https://firstweek.ankitpatel.si/artist/", "primary"], ["All game modes", "https://firstweek.ankitpatel.si/"], ["Code", "https://github.com/LeoSzn12/album-architect"]] },
+    links: [["Play First Week", "https://firstweek.ankitpatel.si/artist/", "primary"], ["All game modes", "https://firstweek.ankitpatel.si/"], ["Code", "https://github.com/LeoSzn12/album-architect"]] },
   { id: "big-someday", agents: {"lines": ["Abacus DeepAgent built the first full version in January 2026.", "AGENTS.md holds a permanent agent charter, and CLAUDE.md and GEMINI.md sit beside it. Its money rule: the app never holds the money.", "Claude Code handled the launch work, and it opened to everyone as Big Someday on December 26, 2026."], "unverified": "The October commits don't say which agent wrote them.", "src": "From the project's code history and launch notes."}, built: "Abacus DeepAgent built the first version, and Claude Code took it to launch. Every agent works from one charter whose first rule is that the app never touches the money.", name: "Big Someday", color: "#ff9a6b", icon: "gift", status: ["Live on the web", "live"],
     pitch: "A private gift page for your kid. Family chips in for the big things, leaves notes and comes to the party.",
     scan: ["One link for every birthday: goals, party RSVPs, gift ideas and sizes",
            "Gifts go straight to an account the parents already have, so Big Someday never holds the money",
            "Every note is kept, with sealed letters that open when they turn 18"],
     tags: ["Next.js", "TypeScript", "Resend"], standout: ["Why I made it", "I wanted to be part of a friend's kid's someday, and an envelope didn't feel like enough."],
-    links: [["Open Big Someday", "https://bigsomeday.com", "primary"], ["See a sample page", "https://bigsomeday.com/sample"]] },
+    links: [["Visit Big Someday", "https://bigsomeday.com", "primary"], ["See a sample page", "https://bigsomeday.com/sample"]] },
   { id: "golfy", agents: {"lines": ["Started in November 2026 and built with Claude Code, which wrote or co-wrote 16 of the 21 commits.", "The phone app and its 22 tools for Claude and ChatGPT share the same golf math.", "The shot tracer and the swing analysis both run right on the phone. A script films made-up swings to score the tracer before I try it on real ones."], "unverified": null}, built: "Built with Claude Code: a phone web app and a set of MCP tools for AI assistants, both running on the same golf math.", name: "Golfy", color: "#a3e635", icon: "flag", status: ["Live on the web", "live"],
     pitch: "Hand a friend your phone and swing. Golfy films the shot, looks for the ball in flight and draws its line on the replay.",
     scan: ["One button, Ready to swing. The shot tracer is new and still being tested on real swings",
@@ -511,28 +512,28 @@ const APPS = [
            "Switch between Western, Vedic and Chinese readings, or see them together",
            "Pick how deep it goes: Simple, Why or Expert"],
     tags: ["JavaScript", "Web app"], standout: ["Who it's for", "Anyone curious about their chart who wants it in plain words."],
-    links: [], sealed: "Opens at launch" },
+    links: [], sealed: "Not open yet. I'm still building it." },
   { id: "electric-city", agents: {"lines": ["It began as one web file. In November 2026 Claude Code wrapped it as an offline iPhone and iPad app, with tests, privacy pages and an App Store listing.", "In December agents started rebuilding it in 3D: the town, an open dollhouse and Volt are modeled in Blender, and every circuit lights up on its own.", "Then six AI play-testers, from a kid to an electrician, went through the jobs and found about 60 things to fix."], "unverified": null, "src": "From the project's code history and build notes."}, built: "Took it from a one-file web game to an iPhone and iPad app with Claude Code, and now to a 3D town modeled in Blender by agents.", name: "Electric City", color: "#3fd2ff", icon: "bolt", status: ["In testing", "test"],
     pitch: "A storm knocks out the whole town, and you bring the lights back. Along the way you learn how electricity really works.",
     scan: ["31 jobs in 3D: a house, apartments and a high rise, a stadium on game night, and a blast yard",
            "Made for kids, and deep enough for grown-ups who want to know their breakers and switchgear",
            "In the blast yard you set off the mistakes, replay them in slow motion, then pick what would have stopped them"],
     tags: ["Blender", "JavaScript", "iOS"], standout: ["The big moment", "You make the last connection with your own hands, and the street lights up."],
-    links: [], sealed: "Opens at launch" },
+    links: [], sealed: "Not open yet. It's in testing." },
   { id: "eios", agents: {"lines": ["Built since July 2026. About two thirds of the 83 commits are written or co-written with Claude.", "The web app answers from a private library of sources and shows the passages it cites.", "In December 2026 the Claude plugin was rebuilt to be much shorter, with a separate mode that debates the big decisions in full."], "unverified": null}, built: "Built with Claude: a web app that answers from cited sources, and a Claude plugin that pressure-tests a decision and gives one clear call.", name: "EIOS", full: "Executive Intelligence OS", color: "#c9d0ff", icon: "council", status: ["In development", "dev"],
     pitch: "A council of AI advisors for hard decisions. It argues the other side, then gives you one clear call.",
     scan: ["One answer you can act on, with the strongest case against it",
            "One step for this week, and what would change its mind",
            "Remembers your decisions, so you can check later which ones were right"],
     tags: ["TypeScript", "Turborepo", "Claude API", "Claude plugin"], standout: ["AI inside", "It also comes as a Claude plugin, so the council can work right inside Claude."],
-    links: [], sealed: "Opens at launch" },
+    links: [], sealed: "No public site yet. I'm still building it." },
   { id: "routine", agents: {"lines": ["Started November 16, 2026: a Cloudflare Worker with a D1 database, plus agent tools (MCP) so an assistant can check you in and plan your day.", "Claude Code added the research-based habit coach and the GitHub Actions deploy to Cloudflare."], "unverified": "The first build commit is signed \"Routine builder\", so the agent behind it isn't named."}, built: "Turned my own points system into an app with MCP tools, so any AI assistant can check you in and plan your day. Claude Code added the coach and the deploy.", name: "Routine", color: "#4ef09a", icon: "ring", status: ["Early testing", "test"],
     pitch: "The points system I've run on a whiteboard for 15+ years, turned into a daily habit coach.",
     scan: ["Pick 3 small habits, do them for 3 days, and level up",
            "Coaching tips grounded in habit research",
            "Ask your own AI assistant to check you in or plan your day"],
     tags: ["Cloudflare Workers", "D1", "Drizzle", "MCP", "Web Push"], standout: ["AI inside", "Agent tools (MCP) let an AI assistant check you in and plan your day."],
-    links: [], sealed: "Opens after testing" },
+    links: [], sealed: "Not open yet. It's in early testing." },
   { id: "toolbox", name: "The Toolbox", short: "Toolbox", color: "#ff7ad9", icon: "wrench", status: ["Always growing", "dev"],
     pitch: "The models, agents and tools I keep reaching for, and what I use each one for. New ones get tried the week they drop.",
     scan: ["Agents that write code with me: Claude Code, Codex, Gemini, Antigravity and Abacus DeepAgent",
@@ -1238,11 +1239,13 @@ function fitHome() {
   const portrait = H > W * 1.05;
   // island, labels and rings span about x 150..850 and y 140..790 (center 465, height 650)
   const mast = (document.querySelector(".masthead") || {}).offsetHeight || (portrait ? 140 : 95);
-  const room = Math.max(200, H - mast * .8); // keep the island clear of the masthead
+  const foot = portrait ? 58 : 0; // the round buttons along the bottom on phones
+  const room = Math.max(200, H - mast * .8 - foot); // keep the island clear of the masthead and those buttons
   home.w = Math.max(portrait ? 680 : Math.max(800, 780 * W / H), 650 * W / room);
   const topCover = mast * .8 * home.w / W; // masthead covers the top of the view
   home.cx = portrait ? 511 : 500 - (mast > 200 ? Math.max(0, Math.min(90, (home.w - 900) * .3)) : 0); // on wide screens, step aside for the intro panel
   home.cy = 465 - topCover / 2;
+  if (portrait) home.cy = Math.max(home.cy, 752 + (foot - H / 2) * home.w / W); // the lowest name tags stay tappable
 }
 function flyTo(t, ms) {
   if (REDUCED) { Object.assign(cam, t); clampCam(); applyCam(); return; }
@@ -1268,7 +1271,7 @@ window.addEventListener("pointermove", (e) => {
   ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
   const { W } = viewSize(), k = cam.w / W;
   if (ptrs.size === 1 && last) {
-    if (!dragged && Math.hypot(e.clientX - last.sx, e.clientY - last.sy) > 8) { dragged = true; world.classList.add("dragging"); }
+    if (!dragged && Math.hypot(e.clientX - last.sx, e.clientY - last.sy) > (e.pointerType === "touch" ? 14 : 8)) { dragged = true; world.classList.add("dragging"); }
     if (dragged) { cam.cx -= (e.clientX - last.x) * k; cam.cy -= (e.clientY - last.y) * k; clampCam(); applyCam(); }
     last.x = e.clientX; last.y = e.clientY;
   } else if (ptrs.size === 2 && pinch0) {
@@ -1401,9 +1404,15 @@ function renderAbout(a) {
   shop.querySelectorAll("[data-hi]").forEach((l) => l.addEventListener("click", () => tick(3)));
   shop.querySelector("#goal-hi").addEventListener("click", () => { tiles.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" }); tiles.classList.remove("nudge"); void tiles.offsetWidth; tiles.classList.add("nudge"); });
 }
+/* The way in: one big button to the project's own site, or a plain line when it has none yet. */
+function goHTML(a) {
+  const main = a.links.find((l) => l[2] === "primary");
+  if (main) return `<a class="go" href="${main[1]}" target="_blank" rel="noopener"><span class="go-l">${esc(main[0])}</span> <span class="go-u">${new URL(main[1]).hostname.replace(/^www\./, "")}</span></a>`;
+  return a.sealed ? `<p class="sealed">${esc(a.sealed)}</p>` : "";
+}
 function render(a) {
   if (a.id === "about") { renderAbout(a); return; }
-  const links = a.links.map(([label, href, kind]) => `<a class="btn ${kind === "primary" ? "primary" : ""}" href="${href}" target="_blank" rel="noopener">${esc(label)}</a>`).join("");
+  const links = a.links.filter((l) => l[2] !== "primary").map(([label, href]) => `<a class="btn" href="${href}" target="_blank" rel="noopener">${esc(label)}</a>`).join("");
   shop.style.setProperty("--c", a.color);
   shop.innerHTML = `
     <div class="bench">${benchSVG(a)}<div class="readout" id="readout">Powering up · ${esc(a.dock)}</div>
@@ -1411,8 +1420,9 @@ function render(a) {
     <div class="shop-body reveal">
       <div class="top"><div><h2 id="shop-title">${esc(a.name)}</h2><div class="full">${esc(a.place)}${a.full ? " · " + esc(a.full) : ""}</div></div>
         <span class="pill k-${a.status[1]}"><span class="dot"></span>${esc(a.status[0])}</span></div>
+      ${goHTML(a)}
       <p class="lede">${esc(a.pitch)}</p>
-      ${links || a.sealed ? `<div class="actions">${links}${a.sealed ? `<span class="sealed">${esc(a.sealed)}</span>` : ""}</div>` : ""}
+      ${links ? `<div class="actions">${links}</div>` : ""}
       <div><div class="sect-k">${a.id === "toolbox" ? "On the wall" : "Highlights"}</div><ul class="scan">${a.scan.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
       ${a.standout ? `<div class="callout"><div class="sect-k">${esc(a.standout[0])}</div>${esc(a.standout[1])}</div>` : ""}
       ${a.tags.length ? `<div><div class="sect-k">Built with</div><div class="chips">${a.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div></div>` : ""}
@@ -1422,24 +1432,34 @@ function render(a) {
   wireShop();
   powerUp(a);
 }
+const ready = (a) => a.sealed ? "in the works" : "online";
 function powerUp(a) {
   clearTimeout(powerTimer);
   const meter = shop.querySelector("#meter"), sparks = shop.querySelector("#sparks"), readout = shop.querySelector("#readout"), core = shop.querySelector("#core-glow");
-  if (REDUCED) { meter.setAttribute("width", 130); readout.textContent = `${shortName(a)} · online`; return; }
+  if (REDUCED) { meter.setAttribute("width", 130); readout.textContent = `${shortName(a)} · ${ready(a)}`; return; }
   const t0 = performance.now(), dur = 850; sparks.setAttribute("opacity", 1); tone(220, .6, "sawtooth", .015); tone(440, .5, "sine", .03, .45);
   (function step(now) {
     const p = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
     meter.setAttribute("width", (130 * e).toFixed(1)); core.style.transform = `scale(${(.6 + .5 * e).toFixed(3)})`;
-    readout.textContent = p < 1 ? `Powering up · ${Math.round(e * 100)}%` : `${shortName(a)} · online`;
+    readout.textContent = p < 1 ? `Powering up · ${Math.round(e * 100)}%` : `${shortName(a)} · ${ready(a)}`;
     if (p < 1) requestAnimationFrame(step); else powerTimer = setTimeout(() => sparks.setAttribute("opacity", 0), 900);
   })(t0);
 }
+/* On phones and tablets every link opens in place: browsers inside other apps can drop a new tab, and Back returns to this card.
+   A second tap that lands while a card is still sliding in is ignored. */
+const TOUCH = matchMedia("(hover: none), (pointer: coarse)").matches;
+let openedAt = 0;
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+  if (performance.now() - openedAt < 350) { e.preventDefault(); return; }
+  if (TOUCH) a.removeAttribute("target");
+}, true);
 const RENAMED = { kinvest: "big-someday", giftgrow: "big-someday", bigsomeday: "big-someday", astrology: "astro" };
 function open(id, fromNav) {
   id = RENAMED[id] || id;
   const a = APPS.find((x) => x.id === id); if (!a) return;
   if (!currentId) { lastFocus = document.activeElement; camBefore = { cx: cam.cx, cy: cam.cy, w: cam.w }; }
-  currentId = id; findsPanel.hidden = true; hideHint();
+  currentId = id; openedAt = performance.now(); findsPanel.hidden = true; hideHint();
   flyTo({ cx: a.x, cy: a.y - a.spot.h * .6, w: 300 });
   render(a); setCalm(true);
   backdrop.hidden = false; shop.hidden = false;
@@ -1477,14 +1497,15 @@ function renderList() {
     <div class="plist-head"><div><h2 id="plist-title">Projects</h2><p class="role">Open to collaborations, projects and the right team</p><div class="contact top">${contactHTML()}</div></div>
       <button class="shop-x" type="button" data-close-list aria-label="Close projects list">×</button></div>
     <div class="plist-body">
-      <div class="callout how" style="--c:${tool.color}"><div class="sect-k">How I build with agents</div><ul class="scan">${HOW.map((h) => `<li>${esc(h)}</li>`).join("")}</ul></div>
       ${PROJECTS.map((a) => `
       <article class="pcard" style="--c:${a.color}">
         <div class="top"><h3><span class="ic">${iconSVG(a.icon, 18)}</span>${esc(a.name)}</h3><span class="pill k-${a.status[1]}"><span class="dot"></span>${esc(a.status[0])}</span></div>
+        ${goHTML(a)}
         <p><span class="k">What it is</span>${esc(a.pitch)}</p>
         <p><span class="k">What I built</span>${esc(a.built || "")}</p>
-        <div class="acts">${a.links.map(([label, href, kind]) => `<a class="${kind === "primary" ? "primary" : ""}" href="${href}" target="_blank" rel="noopener">${esc(label)}</a>`).join("")}${a.links.some((l) => l[2] === "primary") ? "" : "<span>In progress</span>"}<button type="button" data-shop="${a.id}">Its workshop</button></div>
+        <div class="acts">${a.links.filter((l) => l[2] !== "primary").map(([label, href]) => `<a href="${href}" target="_blank" rel="noopener">${esc(label)}</a>`).join("")}<button type="button" data-shop="${a.id}">Its workshop</button></div>
       </article>`).join("")}
+      <div class="callout how" style="--c:${tool.color}"><div class="sect-k">How I build with agents</div><ul class="scan">${HOW.map((h) => `<li>${esc(h)}</li>`).join("")}</ul></div>
       <div><div class="sect-k">Get in touch</div><div class="contact">${contactHTML()}</div></div>
     </div>`;
   plist.querySelector("[data-close-list]").addEventListener("click", closeList);
