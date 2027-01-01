@@ -351,6 +351,9 @@ a { color: inherit; }
 .callout .sect-k { color: var(--c); margin-bottom: 2px; }
 .log { font-size: 13.5px; color: var(--ink-dim); margin: 0; }
 .yard .readout { color: #fff3dc; text-shadow: 0 1px 6px rgba(28, 38, 71, .8); }
+.plates { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.plates li { padding: 10px 15px; border: 1px dashed color-mix(in srgb, var(--c) 55%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--c) 9%, transparent); font-family: var(--font-display); font-size: 16px; font-weight: 700; line-height: 1.25; }
+.plates li:nth-child(3n+1) { rotate: -1.2deg; } .plates li:nth-child(3n) { rotate: 1deg; }
 .junk { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .junk li { border: 1px dashed color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: 12px; padding: 11px 14px; }
 .junk .jh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; } .junk .jh b { font-family: var(--font-display); font-size: 16px; } .junk .jh span { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-dim); flex: none; }
@@ -556,13 +559,13 @@ const APPS = [
            "Remembers your decisions, so you can check later which ones were right"],
     tags: ["TypeScript", "Turborepo", "Claude API", "Claude plugin"], standout: ["AI inside", "It also comes as a Claude plugin, so the council can work right inside Claude."],
     links: [], sealed: "No public site yet. I'm still building it." },
-  { id: "routine", agents: {"lines": ["Started November 16, 2026: a Cloudflare Worker with a D1 database, plus agent tools (MCP) so an assistant can check you in and plan your day.", "Claude Code added the research-based habit coach and the GitHub Actions deploy to Cloudflare."], "unverified": "The first build commit is signed \"Routine builder\", so the agent behind it isn't named."}, built: "Turned my own points system into an app with MCP tools, so any AI assistant can check you in and plan your day. Claude Code added the coach and the deploy.", name: "Routine", color: "#4ef09a", icon: "ring", status: ["Early testing", "test"],
+  { id: "routine", agents: {"lines": ["Started November 16, 2026: a Cloudflare Worker with a D1 database, plus agent tools (MCP) so an assistant can check you in and plan your day.", "Claude Code added the research-based habit coach and the GitHub Actions deploy to Cloudflare."], "unverified": "The first build commit is signed \"Routine builder\", so the agent behind it isn't named."}, built: "Turned my own points system into an app with MCP tools, so any AI assistant can check you in and plan your day. Claude Code added the coach and the deploy.", name: "Routine", color: "#4ef09a", icon: "ring", status: ["Live on the web", "live"],
     pitch: "The points system I've run on a whiteboard for 15+ years, turned into a daily habit coach.",
     scan: ["Pick 3 small habits, do them for 3 days, and level up",
            "Coaching tips grounded in habit research",
            "Ask your own AI assistant to check you in or plan your day"],
     tags: ["Cloudflare Workers", "D1", "Drizzle", "MCP", "Web Push"], standout: ["AI inside", "Agent tools (MCP) let an AI assistant check you in and plan your day."],
-    links: [], sealed: "Not open yet. It's in early testing." },
+    links: [["Open Routine", "https://routine.ankitpatel.si", "primary"]] },
   { id: "toolbox", name: "The Toolbox", short: "Toolbox", color: "#ff7ad9", icon: "wrench", status: ["Always growing", "dev"],
     pitch: "The models, agents and tools I keep reaching for, and what I use each one for. New ones get tried the week they drop.",
     scan: ["Agents that write code with me: Claude Code, Codex, Gemini, Antigravity and Abacus DeepAgent",
@@ -576,8 +579,8 @@ const APPS = [
     scan: [], tags: [], standout: null, links: [] }
 ];
 
-/* The junkyard's contents: dropped projects only, and never a link. While the list is empty, the card shows nameless wrecks. */
-const JUNK = [];
+/* The junkyard's contents: names of dropped projects only, and never a link. While the list is empty, the card shows nameless wrecks. */
+const JUNK = ["Origin Graph", "Market Wars", "AgentDesk", "LM Council", "OpenClaw Meter", "BookTok Trailer Studio", "Looma"];
 const WRECKS = [
   ["A rusty rocket", "Never left the pad."],
   ["A cracked screen", "Nobody remembers what was on it."],
@@ -1565,7 +1568,7 @@ function renderYard(a) {
     <div class="shop-body reveal">
       <div class="top"><div><h2 id="shop-title">${esc(a.name)}</h2><div class="full">${esc(a.place)}</div></div></div>
       <p class="lede">Where projects go when I stop mentioning them.</p>
-      <ul class="junk">${JUNK.length ? JUNK.map((j) => `<li><div class="jh"><b>${esc(j.name)}</b><span>${esc(j.when)}</span></div><p>${esc(j.what)}</p><p class="why"><span class="k">What happened</span>${esc(j.why)}</p></li>`).join("") : WRECKS.map(([n, w]) => `<li><div class="jh"><b>${n}</b><span>no name on it</span></div><p>${w}</p></li>`).join("")}</ul>
+      ${JUNK.length ? `<ul class="plates">${JUNK.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : `<ul class="junk">${WRECKS.map(([n, w]) => `<li><div class="jh"><b>${n}</b><span>no name on it</span></div><p>${w}</p></li>`).join("")}</ul>`}
       <p class="log">No refunds. Plenty of room for more.</p>
       <div class="nav one"><button type="button" data-close>Back to island</button></div>
     </div>`;
