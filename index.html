@@ -9,7 +9,7 @@
 <meta property="og:description" content="I'm not an engineer. I learned to build with AI, and now my apps are live. Two are on the App Store. Tap a building to see how each one was built.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ankitpatel.si/">
-<meta property="og:image" content="https://ankitpatel.si/og.png?v=1227">
+<meta property="og:image" content="https://ankitpatel.si/og.png?v=0101">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ankit Patel: I'm not an engineer. I learned to build with AI, and now my apps are live. A floating island with one building per app.">
@@ -40,7 +40,7 @@
   --font-display: "Sora", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --board-w: 330px;
+  --board-w: 300px;
   color-scheme: dark;
 }
 .scene[data-time="day"] {
@@ -154,6 +154,12 @@ a { color: inherit; }
   .masthead.open .icon-btn { background: var(--ink); color: #1a1530; }
   .masthead .intro p { text-shadow: none; }
 }
+/* phones: the headline and one plain line of proof; the longer intro waits behind the info button */
+@media (max-width: 899px) { .masthead p.sub { display: none; } .masthead p.proof { padding: 0; margin-top: 5px; background: none; } }
+@media (max-width: 899px) and (max-height: 500px) { .masthead p.proof { display: none; } }
+.masthead .sub-in { margin-bottom: 8px; }
+/* wide screens: the headline, one line and the links; the board beside it already lists the projects */
+@media (min-width: 900px) { .masthead h1 { font-size: 32px; } .masthead p.sub { max-width: none; } .masthead .lead, .masthead .sub-in, .masthead p.role, .masthead #btn-projects { display: none; } .masthead .intro { margin: 2px 0 0; padding: 0; background: none; } }
 /* hint + toast */
 .hint, .toast {
   position: absolute; z-index: 5; left: 50%; transform: translateX(-50%);
@@ -198,7 +204,13 @@ a { color: inherit; }
 .finds .row-end { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
 .finds button.lnk { background: none; border: 0; color: var(--ink-dim); cursor: pointer; font-size: 12.5px; min-height: 36px; padding: 0 4px; }
 
+.finds .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+.finds .tools button { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.finds .tools svg { width: 20px; height: 20px; }
+
 /* building + toys */
+.tag.is-hot .plate { stroke: var(--amber); stroke-width: 3.5; }
+.tag.soon { opacity: .92; }
 .bld, .toy { cursor: pointer; outline: none; }
 .bld .holo { transform-box: fill-box; transform-origin: center; transition: transform .25s ease; }
 .bld:hover .holo, .bld:focus-visible .holo, .bld.is-hot .holo { transform: scale(1.18); }
@@ -244,7 +256,7 @@ a { color: inherit; }
 .row { width: 100%; text-align: left; background: transparent; border: 0; border-radius: 10px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; align-items: center; padding: 10px; }
 .row:hover, .row.is-hot { background: var(--panel-2); }
 .row .dockno { grid-column: 1 / -1; order: 3; font-family: var(--font-mono); font-size: 11px; color: var(--ink-dim); }
-.row .nm { font-family: var(--font-display); font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.row .nm { white-space: nowrap; font-family: var(--font-display); font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .row .nm .ic { color: var(--c); display: inline-flex; flex: none; }
 .row .pitch { grid-column: 1 / -1; order: 2; font-size: 12.5px; color: var(--ink-dim); line-height: 1.4; }
 .pill { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--ink-dim); }
@@ -294,7 +306,7 @@ a { color: inherit; }
 .plist .contact { display: flex; flex-wrap: wrap; gap: 6px; }
 .plist-head .contact.top { margin-top: 10px; }
 .plist-head .contact.top a { min-height: 36px; font-size: 13px; }
-.plist .callout.how ul { margin: 6px 0 0; }
+.plist .callout.how ul { margin: 6px 0 0; } .plist .how .acts { margin-top: 10px; } .plist .how .acts button { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); font-size: 13.5px; font-weight: 600; cursor: pointer; }
 .plist .contact a, .plist .contact span { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; text-decoration: none; }
 .plist .contact span { border-style: dashed; color: var(--ink-dim); font-weight: 400; }
 
@@ -330,6 +342,13 @@ a { color: inherit; }
 .callout { border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line)); background: color-mix(in srgb, var(--c) 9%, transparent); border-radius: 14px; padding: 12px 14px; }
 .callout .sect-k { color: var(--c); margin-bottom: 2px; }
 .log { font-size: 13.5px; color: var(--ink-dim); margin: 0; }
+.yard .readout { color: #fff3dc; text-shadow: 0 1px 6px rgba(28, 38, 71, .8); }
+.junk { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.junk li { border: 1px dashed color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: 12px; padding: 11px 14px; }
+.junk .jh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; } .junk .jh b { font-family: var(--font-display); font-size: 16px; } .junk .jh span { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-dim); flex: none; }
+.junk p { margin: 3px 0 0; font-size: 14.5px; line-height: 1.45; color: #dbe1fb; } .junk .why { color: var(--ink); } .junk .k { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--c); margin-right: 7px; }
+.standin-note { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--amber); color: #1a1530; font-weight: 600; font-size: 14px; }
+.nav.one { grid-template-columns: 1fr; }
 .agents { border-top: 1px solid var(--line); padding-top: 12px; }
 .agents .scan li { font-size: 14px; }
 .agents .unv { margin: 8px 0 0; font-size: 13px; color: var(--ink-dim); }
@@ -400,7 +419,7 @@ a { color: inherit; }
   .dock-btn { width: 40px; height: 40px; background: rgba(10, 16, 40, .62); }
   .dock-btn svg { width: 19px; height: 19px; }
   .finds { bottom: calc(env(safe-area-inset-bottom, 0px) + 62px); }
-  .hint { bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); }
+  .hint { left: calc(max(12px, env(safe-area-inset-left, 0px)) + 142px); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); font-size: 12px; padding: 6px 10px; } .hint .eb-more { display: none; } /* between the two sets of round buttons, never over a name */
   .toast { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); font-size: 12.5px; padding: 6px 12px; }
 }
 .calm .world, .calm .world * { animation-play-state: paused !important; }
@@ -429,7 +448,8 @@ a { color: inherit; }
         </div>
       </div>
       <div class="intro" id="intro">
-        <p>Immerse and Blink Stop are on the App Store. First Week, Big Someday and Golfy run right in your browser. Four more are on the bench.<span class="lead-more"> Each building here is one of them.</span></p>
+        <p class="sub-in">I try every new AI tool by building something real with it, one experiment at a time.</p>
+        <p class="lead">Immerse and Blink Stop are on the App Store. First Week, Big Someday and Golfy run right in your browser. Four more are on the bench.<span class="lead-more"> Each building here is one of them.</span></p>
         <p class="role">Open to collaborations, projects and the right team</p>
         <nav class="cta" aria-label="About and social links">
           <button type="button" class="cta-main" id="btn-me">About me</button>
@@ -439,7 +459,7 @@ a { color: inherit; }
         </nav>
       </div>
     </header>
-    <div class="hint" id="hint">Tap a building to go inside</div>
+    <div class="hint" id="hint">Tap a building<span class="eb-more"> to go inside</span></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <nav class="social" id="social" aria-label="Find Ankit online">
       <a href="https://www.linkedin.com/in/ankitpatel12/" target="_blank" rel="noopener" aria-label="LinkedIn"><b>in</b></a>
@@ -447,17 +467,19 @@ a { color: inherit; }
       <a href="https://github.com/LeoSzn12" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6.5-5.5 5.5L8 17.500M16 6.500l5.500 5.500-5.500 5.500"/></svg></a>
     </nav>
     <div class="dock" id="dock">
-      <button class="dock-btn" type="button" id="btn-finds" aria-label="Island secrets found"><svg viewBox="0 0 24 24" fill="none" stroke="#ffcf6b" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9 1.3 5.8L12 16l-4.9 3 1.3-5.8L4 9.3l5.8-.7z"/></svg><span class="badge" id="finds-count">0/6</span></button>
-      <button class="dock-btn" type="button" id="btn-time" aria-label="Change time of day"></button>
-      <button class="dock-btn" type="button" id="btn-sound" aria-pressed="true" aria-label="Sound on"></button>
+      <button class="dock-btn" type="button" id="btn-finds" aria-label="Play: island secrets, day or night, and sound" aria-expanded="false" aria-controls="finds"><svg viewBox="0 0 24 24" fill="none" stroke="#ffcf6b" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9 1.3 5.8L12 16l-4.9 3 1.3-5.8L4 9.3l5.8-.7z"/></svg><span class="badge" id="finds-count">0/6</span></button>
     </div>
-    <section class="finds" id="finds" hidden aria-labelledby="finds-title"></section>
+    <section class="finds" id="finds" hidden aria-labelledby="finds-title">
+      <div id="finds-body"></div>
+      <div class="tools"><button type="button" id="btn-time" aria-label="Change time of day"></button><button type="button" id="btn-sound" aria-pressed="true" aria-label="Sound on"></button></div>
+      <div class="row-end"><button class="lnk" type="button" data-reset>Start over</button><button class="lnk" type="button" data-shut>Close</button></div>
+    </section>
   </main>
 
   <aside class="board" id="board" aria-labelledby="board-title">
     <div class="board-head">
-      <span class="title" id="board-title">Harbor board · my projects</span>
-      <button type="button" class="sub as-list" id="btn-list">List view</button>
+      <span class="title" id="board-title">My projects</span>
+      <button type="button" class="sub as-list" id="btn-list">Details</button>
     </div>
     <ul class="board-list" id="board-list"></ul>
   </aside>
@@ -547,6 +569,13 @@ const APPS = [
     scan: [], tags: [], standout: null, links: [] }
 ];
 
+/* The junkyard's contents. Empty list = no junkyard island at all. Stand-ins are for the private preview only: never publish while any entry has standin. */
+const JUNK = [
+  { name: "Gridiron AI", when: "Aug to Sep 2026", what: "A fantasy football war room with live scores, a mock draft and start-or-sit advice.", why: "Out for the season." },
+  { standin: 1, name: "Stand-in no. 2", when: "One weekend", what: "One line on what it was meant to be goes here.", why: "Sample: peaked at the logo." },
+  { standin: 1, name: "Stand-in no. 3", when: "2026 to 2026", what: "One line on what it was meant to be goes here.", why: "Sample: the README said coming soon. It was not." },
+  { standin: 1, name: "Stand-in no. 4", when: "Three late nights", what: "One line on what it was meant to be goes here.", why: "Sample: a better idea walked past." }
+];
 /* 24x24 stroke icons, original */
 const ICONS = {
   book: '<path d="M4 5.5c2.5-1 5-1 8 1 3-2 5.5-2 8-1v13c-2.5-1-5-1-8 1-3-2-5.5-2-8-1z"/><path d="M12 6.5v13"/>',
@@ -630,31 +659,36 @@ const sfx = {
 };
 
 /* ---------- Island geometry ---------- */
-const CX = 500, CY = 420, RX = 400, RY = 175;
-// Each project gets an original building in a 90s anime sky-island style. h = height, b = badge height, w = footprint half-width.
+// Tall screens get a tall island and wide screens a wide one, so the projects spread out and still fit without dragging.
+const TALL = innerHeight > innerWidth * 1.05;
+const CX = 500, CY = TALL ? 515 : 430, RX = TALL ? 318 : 486, RY = TALL ? 322 : 208, EDGE = CY + 30;
+const SEA = TALL ? 930 : 704;
+const rim = (dx) => EDGE + RY * Math.sqrt(Math.max(0, 1 - (dx / RX) ** 2)); // y of the island's front edge
+// Each project gets an original building in a 90s anime sky-island style. h = height, w = footprint half-width, tall and wide = where it stands.
 const SPOTS = {
-  "about":         { a: 0,    r: 0,   h: 250, b: 0,   w: 30, kind: "lookout",  place: "The Lookout" },
-  "immerse":       { a: -110, r: .72, h: 80,  b: 120, w: 46, kind: "dome",     place: "Story Dome" },
-  "blink-stop":    { a: -62,  r: .72, h: 40,  b: 84,  w: 50, kind: "arena",    place: "Stare-Down Arena" },
-  "first-week":    { a: -150, r: .72, h: 70,  b: 110, w: 46, kind: "capsule",  place: "Drop Hall" },
-  "electric-city": { a: -32,  r: .72, h: 128, b: 160, w: 30, kind: "spark",    place: "Spark Tower" },
-  "golfy":         { a: 22.2, r: .8156, h: 40, b: 46, w: 36, kind: "links",    place: "The Back Nine" },
-  "eios":          { a: 48,   r: .72, h: 70,  b: 88,  w: 44, kind: "rotunda",  place: "Council Rotunda" },
-  "toolbox":       { a: 80,   r: .72, h: 44,  b: 78,  w: 44, kind: "garage",   place: "Gear Garage" },
-  "astro":         { at: [234, 684],  h: 62,  b: 108, w: 40, kind: "observatory", place: "Star Observatory" },
-  "big-someday":   { at: [752, 668],  h: 52,  b: 98,  w: 40, kind: "cottage",  place: "Sprout Cottage" },
-  "routine":       { a: 125,  r: .8,  h: 72,  b: 96,  w: 34, kind: "pod",      place: "Habit Pod" }
+  "immerse":       { tall: [386, 334], wide: [338, 322], h: 98,  w: 46, kind: "dome",     place: "Story Dome" },
+  "blink-stop":    { tall: [618, 334], wide: [668, 322], h: 84,  w: 50, kind: "arena",    place: "Stare-Down Arena" },
+  "first-week":    { tall: [272, 462], wide: [172, 404], h: 78,  w: 46, kind: "capsule",  place: "Drop Hall" },
+  "big-someday":   { tall: [726, 450], wide: [786, 512], h: 60,  w: 40, kind: "cottage",  place: "Sprout Cottage" },
+  "golfy":         { tall: [284, 608], wide: [250, 500], h: 52,  w: 36, kind: "links",    place: "The Back Nine" },
+  "electric-city": { tall: [692, 644], wide: [838, 404], h: 128, w: 30, kind: "spark",    place: "Spark Tower" },
+  "astro":         { tall: [486, 664], wide: [490, 588], h: 62,  w: 32, kind: "observatory", place: "Star Observatory" },
+  "routine":       { tall: [362, 752], wide: [352, 578], h: 82,  w: 34, kind: "pod",      place: "Habit Pod" },
+  "eios":          { tall: [592, 764], wide: [616, 586], h: 75,  w: 44, kind: "rotunda",  place: "Council Rotunda" },
+  "about":         { tall: [500, 505], wide: [500, 430], h: 220, w: 30, kind: "lookout",  place: "The Lookout" },
+  // no building of its own: it opens from the About card and the Projects list
+  "toolbox":       { tall: [500, 505], wide: [500, 430], h: 220, w: 30, off: true,        place: "Gear Garage" }
 };
 APPS.forEach((a, i) => {
   const s = SPOTS[a.id];
-  if (s.at) { a.x = s.at[0]; a.y = s.at[1]; }
-  else { const rad = s.a * Math.PI / 180; a.x = CX + Math.cos(rad) * RX * s.r; a.y = CY + Math.sin(rad) * RY * s.r; }
+  [a.x, a.y] = TALL ? s.tall : s.wide;
   a.spot = s; a.place = s.place; a.dock = s.place;
 });
-const POND = { x: 440, y: 560, rx: 62, ry: 19 };
-const LIGHT = { x: 316, y: 314 };
-const CAT = { x: 560, y: 262 };
-const DOOR = { x: 556, y: 652 };
+const ONISLE = APPS.filter((a) => !a.spot.off);
+const POND = TALL ? { x: 476, y: 808, rx: 44, ry: 13 } : { x: 908, y: 492, rx: 42, ry: 13 };
+const LIGHT = { x: 84, y: 424 }; // wide screens only
+const CAT = TALL ? { x: 506, y: 236 } : { x: 566, y: 254 };
+const DOOR = { x: CX + 56, y: rim(56) + 30 };
 
 function el(tag, attrs, parent) {
   const n = document.createElementNS(NS, tag);
@@ -727,7 +761,7 @@ world.innerHTML = `<defs>
 
 /* ---------- Sky: painted cumulus, a sea far below ---------- */
 const sky = el("g", {}, world);
-el("circle", { cx: 860, cy: 150, r: 190, fill: "url(#sunG)", class: "sun" }, sky);
+el("circle", { cx: TALL ? 690 : 800, cy: TALL ? 190 : 150, r: 170, fill: "url(#sunG)", class: "sun" }, sky);
 const moonG = el("g", { class: "moon" }, sky);
 el("circle", { cx: 200, cy: 210, r: 60, fill: "url(#halo)", opacity: .25 }, moonG);
 el("circle", { cx: 200, cy: 210, r: 24, fill: "#f4f1ff" }, moonG);
@@ -735,10 +769,10 @@ el("circle", { cx: 211, cy: 203, r: 22, fill: "#14215e" }, moonG);
 const stars = el("g", { class: "stars" }, sky);
 for (let i = 0; i < 36; i++) el("circle", { cx: -200 + rnd() * 1400, cy: -200 + rnd() * 500, r: rnd() * 1.6 + .5, fill: "#fff", class: "twinkle", style: `animation-delay:${(rnd() * 4).toFixed(2)}s` }, stars);
 // sea and horizon
-el("rect", { x: -3000, y: 704, width: 7000, height: 4000, fill: "url(#seaG)" }, sky);
-el("rect", { x: -3000, y: 702, width: 7000, height: 3, class: "sea-line" }, sky);
-[[-40, 700, 110, 10], [990, 701, 80, 7]].forEach(([x, y, rx, ry]) => el("path", { d: `M${x - rx},${y + 2} Q${x - rx * .4},${y - ry} ${x},${y - ry * .7} Q${x + rx * .5},${y - ry * 1.2} ${x + rx},${y + 2} Z`, class: "far-land" }, sky));
-for (let i = 0; i < 18; i++) { const x = -300 + rnd() * 1600, y = 720 + rnd() * 260; el("path", { d: `M${x},${y} q${10 + rnd() * 14},-3 ${24 + rnd() * 20},0`, class: "foam", fill: "none", "stroke-width": 2, "stroke-linecap": "round" }, sky); }
+el("rect", { x: -3000, y: SEA, width: 7000, height: 4000, fill: "url(#seaG)" }, sky);
+el("rect", { x: -3000, y: SEA - 2, width: 7000, height: 3, class: "sea-line" }, sky);
+[[-40, SEA - 4, 110, 10], [990, SEA - 3, 80, 7]].forEach(([x, y, rx, ry]) => el("path", { d: `M${x - rx},${y + 2} Q${x - rx * .4},${y - ry} ${x},${y - ry * .7} Q${x + rx * .5},${y - ry * 1.2} ${x + rx},${y + 2} Z`, class: "far-land" }, sky));
+for (let i = 0; i < 10; i++) { const x = -300 + rnd() * 1600, y = SEA + 16 + rnd() * 240; el("path", { d: `M${x},${y} q${10 + rnd() * 14},-3 ${24 + rnd() * 20},0`, class: "foam", fill: "none", "stroke-width": 2, "stroke-linecap": "round" }, sky); }
 // cumulus clouds: shadow puffs underneath, white puffs on top, flat painted base
 function cumulus(x, y, s, cls, delay, dur) {
   const g = el("g", { class: cls, style: `animation-delay:${delay}s;animation-duration:${dur}s` }, sky);
@@ -748,32 +782,51 @@ function cumulus(x, y, s, cls, delay, dur) {
   el("rect", { x: x - 86 * s, y: y + 6 * s, width: 192 * s, height: 30 * s, rx: 15 * s, class: "cloud-sh" }, g);
   return g;
 }
-cumulus(-260, 640, 1.5, "cloud slow", -10, 220);
-cumulus(1180, 610, 1.25, "cloud slow", -120, 260);
-cumulus(160, 120, .9, "cloud", -30, 140);
-cumulus(760, 60, .75, "cloud", -80, 170);
-cumulus(420, -90, .6, "cloud", -50, 200);
-[[110, 590, .34], [920, 520, .26], [230, 340, .18], [800, 200, .14]].forEach(([x, y, s]) => {
+cumulus(TALL ? 60 : -230, SEA - 60, 1.4, "cloud slow", -10, 220);
+cumulus(1150, SEA - 90, 1.2, "cloud slow", -120, 260);
+if (!TALL) cumulus(160, 200, .6, "cloud", -60, 190);
+[TALL ? [226, 262, .3] : [96, 236, .3]].forEach(([x, y, s]) => {
   const g = el("g", { opacity: .7 }, sky);
   el("polygon", { points: pts([[x - 120 * s, y], [x + 120 * s, y], [x + 20 * s, y + 170 * s], [x - 30 * s, y + 120 * s]]), fill: "url(#rock)", ...ink(1.5) }, g);
   el("ellipse", { cx: x, cy: y, rx: 120 * s, ry: 46 * s, class: "grass-hi", ...ink(1.5) }, g);
 });
 
+/* ---------- The junkyard: a far-off island that says nothing until someone taps it ---------- */
+const YARD = { id: "junkyard", name: "The Junkyard", short: "Junkyard", color: "#d8a25a", x: TALL ? 764 : 930, y: TALL ? 252 : 236, spot: { h: 30 }, place: "Far, far away", status: ["", "dev"] };
+function drawYard(p, x, y, s) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, p), i = (w) => ink(w);
+  el("polygon", { points: pts([[-118, 0], [118, 0], [70, 60], [34, 74], [14, 128], [-16, 92], [-62, 70]]), fill: "#8a6a52", ...i(5) }, g);
+  el("ellipse", { rx: 118, ry: 34, fill: "#b9a27a", ...i(5) }, g);
+  // the heap, back to front: a rocket that never flew, a screen, a tire, a cog and a bent antenna
+  el("path", { d: "M34,-8 L58,-92 Q76,-122 90,-88 L84,-4 Z", fill: "#c8cfdd", ...i(5) }, g);
+  el("path", { d: "M62,-98 Q76,-122 89,-92 Z", fill: "#c8624f", ...i(4) }, g);
+  el("circle", { cx: 71, cy: -66, r: 9, fill: "#6d7fa3", ...i(4) }, g);
+  el("path", { d: "M84,-30 L106,-4 L84,-4 Z", fill: "#c8624f", ...i(4) }, g);
+  el("path", { d: "M-96,4 Q-70,-60 -20,-66 Q34,-70 62,4 Z", fill: "#8f8577", ...i(5) }, g);
+  el("path", { d: "M-52,-44 L-76,-104 M-76,-104 l-14,-4 M-76,-104 l10,-12", fill: "none", ...i(5) }, g);
+  el("polygon", { points: pts([[-44, -76], [14, -88], [22, -44], [-36, -34]]), fill: "#55607e", ...i(5) }, g);
+  el("polygon", { points: pts([[-36, -71], [7, -80], [13, -50], [-30, -42]]), fill: "#9fb6c9", ...i(3) }, g);
+  el("path", { d: "M-22,-68 L-10,-58 L-16,-52 L-2,-46", fill: "none", ...i(3) }, g);
+  el("circle", { cx: -62, cy: -12, r: 24, fill: "#3b4058", ...i(5) }, g); el("circle", { cx: -62, cy: -12, r: 10, fill: "#b9a27a", ...i(4) }, g);
+  el("circle", { cx: 30, cy: -14, r: 19, fill: "#d8a25a", "stroke-dasharray": "9 6", stroke: INK, "stroke-width": 9 }, g); el("circle", { cx: 30, cy: -14, r: 16, fill: "#d8a25a" }, g); el("circle", { cx: 30, cy: -14, r: 6, fill: "#8f8577", ...i(3) }, g);
+  return g;
+}
+if (JUNK.length) {
+  const yard = el("g", { class: "toy", tabindex: "0", role: "button", "aria-label": "A far-off island", "data-toy": "junk" }, world);
+  drawYard(el("g", { opacity: .66 }, yard), YARD.x, YARD.y, TALL ? .31 : .34);
+  el("circle", { class: "hit", cx: YARD.x, cy: YARD.y, r: 44, fill: "transparent" }, yard);
+  YARD.node = yard;
+}
+
 /* ---------- Island ---------- */
 const isle = el("g", { id: "isle" }, world);
-el("ellipse", { cx: CX + 20, cy: 770, rx: 300, ry: 30, fill: "#0b2a66", opacity: .16 }, isle);
+el("ellipse", { cx: CX + 20, cy: rim(0) + 128, rx: RX * .75, ry: 26, fill: "#0b2a66", opacity: .16 }, isle);
 const under = [], N = 24;
 for (let i = 0; i <= N; i++) {
-  const t = i / N, ang = Math.PI * t;
-  const x = CX + Math.cos(Math.PI - ang) * (RX - 4);
-  const depth = 120 + Math.sin(ang) * 170 + (i % 2 ? 26 : -8) * Math.sin(ang);
-  under.push([x, CY + 30 + depth * Math.sin(ang) * .88]);
+  const ang = Math.PI * i / N, k = Math.sin(ang);
+  under.push([CX - Math.cos(ang) * (RX - 4), EDGE + RY * k + (TALL ? 74 : 84) * k * k + (i % 2 ? 22 : -8) * k]);
 }
 el("polygon", { points: pts([[CX - RX, CY + 28], ...under, [CX + RX, CY + 28]]), fill: "url(#rock)", ...ink(3) }, isle);
-// earth strata and a hard shadow down the right side
-for (let k = 1; k <= 3; k++) el("path", { d: `M${CX - RX * (1 - k * .12)},${CY + 40 + k * 34} Q${CX},${CY + 70 + k * 52} ${CX + RX * (1 - k * .12)},${CY + 40 + k * 34}`, fill: "none", stroke: "rgba(70, 35, 15, .32)", "stroke-width": 3 }, isle);
-el("polygon", { points: pts([[CX + 140, CY + 150], ...under.filter((p) => p[0] > CX + 120), [CX + RX, CY + 28]]), fill: "rgba(60, 25, 10, .18)" }, isle);
-for (let i = 1; i < N; i += 2) el("line", { x1: under[i][0], y1: under[i][1], x2: under[i][0] + (i < N / 2 ? 18 : -18), y2: CY + 60, stroke: "rgba(60, 25, 10, .3)", "stroke-width": 2 }, isle);
 
 // tiny door in the rock (secret)
 const door = el("g", { class: "toy", tabindex: "0", role: "button", "aria-label": "A tiny door in the rock", "data-toy": "door" }, isle);
@@ -783,7 +836,7 @@ el("circle", { cx: DOOR.x + 5, cy: DOOR.y + 6, r: 1.6, fill: "#ffcf6b" }, door);
 el("ellipse", { class: "hit", cx: DOOR.x, cy: DOOR.y + 2, rx: 26, ry: 26, fill: "transparent" }, door);
 
 // hanging crystals (play a chord)
-const CRYSTALS = [[CX - 130, 676], [CX + 40, 716], [CX + 170, 680], [CX - 40, 738]];
+const CRYSTALS = [-150, 130, 190, -56].map((dx, i) => [CX + dx, rim(dx) + (i % 2 ? 84 : 62)]);
 const crystalNodes = CRYSTALS.map(([x, y], i) => {
   const g = el("g", { class: "toy", tabindex: "0", role: "button", "aria-label": `Crystal ${i + 1}`, "data-toy": "crystal", "data-n": i }, isle);
   const c = i % 2 ? "#7ef3ff" : "#ff8fd6";
@@ -799,22 +852,24 @@ const grass = el("ellipse", { cx: CX, cy: CY, rx: RX, ry: RY, fill: "url(#grass)
 el("path", { d: `M${CX - RX * .86},${CY - 20} Q${CX - 120},${CY - RY * 1.02} ${CX + RX * .7},${CY - RY * .62} Q${CX + 80},${CY - RY * .3} ${CX - RX * .86},${CY - 20} Z`, class: "grass-hi", opacity: .55, "data-grass": "1" }, isle);
 
 // waterfall off the left lip
-el("rect", { x: CX - 330, y: CY + 80, width: 22, height: 230, fill: "url(#water)", opacity: .8 }, isle);
-el("line", { x1: CX - 319, y1: CY + 80, x2: CX - 319, y2: CY + 310, stroke: "#ffffff", "stroke-width": 3, class: "fall", opacity: .9 }, isle);
+if (!TALL) {
+  const fx = -RX * .86, fy = rim(fx) - 28;
+  el("rect", { x: CX + fx, y: fy, width: 20, height: 220, fill: "url(#water)", opacity: .8 }, isle);
+  el("line", { x1: CX + fx + 10, y1: fy, x2: CX + fx + 10, y2: fy + 220, stroke: "#ffffff", "stroke-width": 3, class: "fall", opacity: .9 }, isle);
+}
 
 // sandy walkways from the Lookout plaza to each building
 const paths = el("g", { "pointer-events": "none" }, isle);
-const walk = (a) => `M${CX},${CY} Q${(CX + a.x) / 2},${(CY + a.y) / 2 + 18} ${a.x},${a.y}`;
-APPS.forEach((a) => { if (a.id !== "about" && !a.spot.at) el("path", { d: walk(a), fill: "none", stroke: INK, "stroke-width": 15, "stroke-linecap": "round", opacity: .5 }, paths); });
-APPS.forEach((a) => { if (a.id !== "about" && !a.spot.at) el("path", { d: walk(a), fill: "none", class: "walk", "stroke-width": 11, "stroke-linecap": "round" }, paths); });
-el("ellipse", { cx: CX, cy: CY + 4, rx: 70, ry: 28, class: "walk-f", ...ink(2.5) }, paths);
-for (let k = -2; k <= 2; k++) el("line", { x1: CX + k * 24 - 10, y1: CY - 18, x2: CX + k * 24 + 10, y2: CY + 26, stroke: INK, "stroke-width": 1, opacity: .25 }, paths);
+const HUB = APPS.find((a) => a.id === "about");
+const walk = (a) => `M${HUB.x},${HUB.y} Q${(HUB.x + a.x) / 2},${(HUB.y + a.y) / 2 + 18} ${a.x},${a.y}`;
+ONISLE.forEach((a) => { if (a.id !== "about") el("path", { d: walk(a), fill: "none", class: "walk", "stroke-width": 9, "stroke-linecap": "round", opacity: .6 }, paths); });
+el("ellipse", { cx: HUB.x, cy: HUB.y + 4, rx: 54, ry: 21, class: "walk-f", ...ink(2.2) }, paths);
 
 // pond (skip stones)
 const pond = el("g", { class: "toy", tabindex: "0", role: "button", "aria-label": "Pond. Skip a stone", "data-toy": "pond" }, isle);
 el("ellipse", { cx: POND.x, cy: POND.y + 3, rx: POND.rx + 7, ry: POND.ry + 6, class: "walk-f", ...ink(2.2) }, pond);
 el("ellipse", { cx: POND.x, cy: POND.y, rx: POND.rx, ry: POND.ry, fill: "url(#pondG)", ...ink(1.8) }, pond);
-el("path", { d: `M${POND.x - 40},${POND.y - 4} q10 -4 20 0 M${POND.x + 14},${POND.y + 6} q10 -4 20 0`, stroke: "#fff", "stroke-width": 1.8, fill: "none", opacity: .8 }, pond);
+el("path", { d: `M${POND.x - 28},${POND.y - 3} q8 -4 16 0 M${POND.x + 8},${POND.y + 5} q8 -4 16 0`, stroke: "#fff", "stroke-width": 1.8, fill: "none", opacity: .8 }, pond);
 const pondFx = el("g", {}, pond);
 el("ellipse", { class: "hit", cx: POND.x, cy: POND.y, rx: POND.rx + 10, ry: POND.ry + 14, fill: "transparent" }, pond);
 
@@ -825,7 +880,7 @@ const garden = el("g", {}, isle);
 function drawBuilding(a, parent) {
   const { x, y } = a, s = a.spot, w = s.w, c = a.color;
   const g = el("g", { class: "bld", tabindex: "0", role: "button", "aria-label": `${a.name}, ${s.place}, ${a.status[0]}. Open workshop`, "data-id": a.id }, parent);
-  if (!s.at) el("ellipse", { cx: x, cy: y + 4, rx: w + 16, ry: w * .5 + 8, fill: "#1f5a35", opacity: .28 }, g);
+  el("ellipse", { cx: x, cy: y + 4, rx: w + 16, ry: w * .5 + 8, fill: "#1f5a35", opacity: .28 }, g);
   if (s.kind === "lookout") {
     // a slender striped tower, a saucer lookout on top, and a sky platform floating above it
     cyl(g, x, y, 26, 10, 14, ".walk-f");
@@ -837,14 +892,6 @@ function drawBuilding(a, parent) {
     dome(g, x, ly - 22, 36, 13, 22, "#ff9f43", { band: "#ffffff", bw: 3 });
     el("line", { x1: x, y1: ly - 44, x2: x, y2: ly - 60, ...ink(2.5) }, g);
     el("circle", { cx: x, cy: ly - 62, r: 4, fill: "#ff5f6d", ...ink(1.6), class: "win" }, g);
-    const sp = el("g", { class: "float" }, g), yp = ly - 96;
-    el("path", { d: `M${x - 72},${yp + 8} Q${x},${yp + 62} ${x + 72},${yp + 8} Z`, fill: "#c98a4b", ...ink(2.2) }, sp);
-    el("path", { d: `M${x - 72},${yp} L${x - 72},${yp + 8} A72,17 0 0 0 ${x + 72},${yp + 8} L${x + 72},${yp} Z`, fill: "#e8a960", ...ink(2.2) }, sp);
-    el("path", { d: `M${x - 72},${yp + 4} A72,17 0 0 0 ${x + 72},${yp + 4}`, fill: "none", stroke: "#d9574a", "stroke-width": 2.5 }, sp);
-    el("ellipse", { cx: x, cy: yp, rx: 72, ry: 17, fill: "#f6f3e6", ...ink(2.2) }, sp);
-    for (let k = -1; k <= 1; k++) el("line", { x1: x + k * 30 - 4, y1: yp - 12, x2: x + k * 30 + 4, y2: yp + 12, stroke: "#c9c3ad", "stroke-width": 1.2 }, sp);
-    dome(sp, x + 14, yp - 2, 15, 6, 14, ".w1", { band: c, bw: 3, iw: 1.8 });
-    [[-44, 2], [-28, -6], [44, 0]].forEach(([dx, dy]) => { el("circle", { cx: x + dx, cy: yp + dy - 9, r: 7, fill: "#3fae5a", ...ink(1.6) }, sp); el("line", { x1: x + dx, y1: yp + dy - 2, x2: x + dx, y2: yp + dy + 2, ...ink(2) }, sp); });
   } else if (s.kind === "dome") {
     cyl(g, x, y, w, 18, 32, ".w1", { bands: [[24, 32, c]], windows: { at: 12, n: 5, r: 4.5 } });
     dome(g, x, y - 32, w, 18, 46, ".w1", { band: c, bw: 5 });
@@ -918,10 +965,8 @@ function drawBuilding(a, parent) {
     for (let k = 1; k <= 3; k++) el("line", { x1: x - w * .55, y1: y - k * 5.5, x2: x + w * .55, y2: y - k * 5.5, stroke: INK, "stroke-width": 1.2, opacity: .5 }, g);
     el("path", { d: `M${x - w * .78},${y - hd * .55} A${w * .9},${hd * .9} 0 0 1 ${x - w * .2},${y - hd * .94}`, fill: "none", stroke: "#fff", "stroke-width": 3.5, "stroke-linecap": "round", opacity: .9 }, g);
   } else if (s.kind === "cottage") {
-    // a tiny floating islet with a pink beach cottage and two palms
-    el("path", { d: `M${x - 64},${y} Q${x - 30},${y + 46} ${x - 2},${y + 74} Q${x + 30},${y + 40} ${x + 64},${y} Z`, fill: "url(#rock)", ...ink(2.4) }, g);
-    el("ellipse", { cx: x, cy: y, rx: 64, ry: 20, fill: "#f6dfa0", ...ink(2.4) }, g);
-    el("ellipse", { cx: x - 6, cy: y - 3, rx: 42, ry: 12, fill: "#7fd36a" }, g);
+    // a pink cottage in a sandy garden, with two palms
+    el("ellipse", { cx: x, cy: y + 3, rx: 58, ry: 18, class: "walk-f", ...ink(2) }, g);
     palm(g, x - 46, y + 2, .85, -1);
     const hx = x + 2, hy = y + 4, hw = 22, hd = 11, hh = 22;
     el("polygon", { points: pts([[hx - hw, hy - hh], [hx, hy - hh + hd], [hx, hy + hd], [hx - hw, hy]]), fill: "#ffb9cf", ...ink(2) }, g);
@@ -934,18 +979,17 @@ function drawBuilding(a, parent) {
     el("path", { d: `M${x + 22},${y + 10} l4,-12 m0,0 q6,-6 10,0 m-10,0 q-6,-5 -9,1`, fill: "none", stroke: c, "stroke-width": 2.6, "stroke-linecap": "round" }, g);
   }
   if (s.kind === "links") {
-    // a putting green with a bunker; the flagstick carries the badge
+    // a putting green with a bunker and a flag
     el("ellipse", { cx: x, cy: y, rx: 44, ry: 17, fill: "#2f9a4d", ...ink(2.2) }, g);
     el("ellipse", { cx: x + 3, cy: y - 2, rx: 32, ry: 11, fill: "#a5ea78" }, g);
     el("ellipse", { cx: x - 27, cy: y + 6, rx: 11, ry: 4.5, fill: "#f6dfa4", ...ink(1.6) }, g);
     el("ellipse", { cx: x, cy: y - 2, rx: 5, ry: 2, fill: INK }, g);
-    el("line", { x1: x, y1: y - 2, x2: x, y2: y - 34, ...ink(3) }, g);
+    el("line", { x1: x, y1: y - 2, x2: x, y2: y - 52, ...ink(3) }, g);
+    el("path", { d: `M${x},${y - 52} l25,8 l-25,9 z`, fill: c, ...ink(2) }, g);
     el("circle", { cx: x + 17, cy: y + 1, r: 3.6, fill: "#ffffff", ...ink(1.5) }, g);
   }
   if (s.kind === "observatory") {
-    // a floating islet with a night-blue dome, its shutter open and a telescope looking out
-    el("path", { d: `M${x - 62},${y} Q${x - 34},${y + 42} ${x + 4},${y + 72} Q${x + 28},${y + 42} ${x + 62},${y} Z`, fill: "url(#rock)", ...ink(2.4) }, g);
-    el("ellipse", { cx: x, cy: y, rx: 62, ry: 20, class: "grass-hi", ...ink(2.4) }, g);
+    // a night-blue dome, its shutter open and a telescope looking out
     cyl(g, x, y + 2, 32, 11, 20, ".w1", { bands: [[14, 20, c]], windows: { at: 7, n: 5, r: 3 } });
     dome(g, x, y - 18, 32, 11, 34, "#3b3f94", { band: c, bw: 4 });
     el("path", { d: `M${x + 4},${y - 51} Q${x + 21},${y - 42} ${x + 25},${y - 19} L${x + 13},${y - 15} Q${x + 11},${y - 36} ${x - 3},${y - 51} Z`, fill: "#ffe8a3", class: "win", ...ink(1.6) }, g);
@@ -954,20 +998,7 @@ function drawBuilding(a, parent) {
     el("path", { d: `M${x + 31},${y - 47.5} L${x + 38},${y - 53}`, fill: "none", stroke: c, "stroke-width": 8.5, "stroke-linecap": "round" }, g);
     [[-46, -44, 6], [-30, -66, 4], [58, -34, 4.5]].forEach(([dx, dy, r], i) => el("path", { d: `M${x + dx},${y + dy - r} l${r * .3},${r * .7} l${r * .7},${r * .3} l${-r * .7},${r * .3} l${-r * .3},${r * .7} l${-r * .3},${-r * .7} l${-r * .7},${-r * .3} l${r * .7},${-r * .3} z`, fill: "#ffe14d", ...ink(1.2), class: "twinkle", style: `animation-delay:${i * .9}s` }, g));
   }
-  if (s.b) {
-    const topY = y - s.b - (s.kind === "lookout" ? 0 : 0);
-    if (a.status[1] === "live") {
-      el("circle", { cx: x, cy: topY, r: 36, fill: c, opacity: .22, class: "beacon" }, g);
-      el("circle", { cx: x, cy: topY, r: 29, fill: "none", stroke: "#ffffff", "stroke-width": 2, opacity: .7, class: "beacon b2" }, g);
-    }
-    const holo = el("g", { class: "holo" }, g);
-    el("circle", { cx: x, cy: topY, r: 22, fill: "#ffffff", ...ink(2.4) }, holo);
-    el("circle", { cx: x, cy: topY, r: 17, fill: "none", stroke: c, "stroke-width": 3 }, holo);
-    const ic = el("g", { transform: `translate(${x - 12},${topY - 12})` }, holo);
-    ic.innerHTML = `<g fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[a.icon]}</g>`;
-  }
-  const hh = Math.max(s.h, s.b || 0);
-  el("ellipse", { class: "hit", cx: x, cy: y - hh / 2 - 8, rx: Math.max(w + 22, 62), ry: hh / 2 + 44, fill: "transparent" }, g);
+  el("ellipse", { class: "hit", cx: x, cy: y - s.h / 2, rx: Math.max(w + 20, 60), ry: s.h / 2 + 26, fill: "transparent" }, g);
   return g;
 }
 function drawLighthouse(p) {
@@ -1002,19 +1033,20 @@ function drawCat(p) {
 }
 
 const deco = [];
-for (let i = 0; i < 80 && deco.length < 24; i++) {
+for (let i = 0; i < 260 && deco.length < (TALL ? 8 : 13); i++) {
   const ang = rnd() * Math.PI * 2, rr = .25 + rnd() * .72;
   const x = CX + Math.cos(ang) * RX * rr, y = CY + Math.sin(ang) * RY * rr;
-  if (APPS.some((a) => Math.hypot((a.x - x) / 1.6, a.y - y) < 58)) continue;
-  if (Math.hypot((x - CX) / 2.2, y - CY) < 40) continue;
-  if (Math.hypot((POND.x - x) / 2, POND.y - y) < 36 || Math.hypot(LIGHT.x - x, LIGHT.y - y) < 44 || Math.hypot(CAT.x - x, CAT.y - y) < 36) continue;
+  // keep clear of every building, its name tag and the ground a thumb aims at
+  if (ONISLE.some((a) => Math.abs(a.x - x) < 92 && y > a.y - a.spot.h - 6 && y < a.y + 96)) continue;
+  if (deco.some((d) => Math.hypot(d[0] - x, d[1] - y) < 40)) continue;
+  if (Math.hypot((POND.x - x) / 2, POND.y - y) < 44 || Math.hypot(CAT.x - x, CAT.y - y) < 40 || (!TALL && Math.hypot(LIGHT.x - x, LIGHT.y - y) < 60)) continue;
   deco.push([x, y]);
 }
 let lampNode, catParts;
 const items = [
-  ...APPS.map((a) => ({ y: a.y, a })),
+  ...ONISLE.map((a) => ({ y: a.y, a })),
   ...deco.map(([x, y]) => ({ y, tree: [x, y] })),
-  { y: LIGHT.y, light: 1 }, { y: CAT.y, cat: 1 }
+  ...(TALL ? [] : [{ y: LIGHT.y, light: 1 }]), { y: CAT.y, cat: 1 }
 ].sort((p, q) => p.y - q.y);
 items.forEach((it) => {
   if (it.a) { const n = drawBuilding(it.a, isle); n.classList.add("rise"); n.style.setProperty("--i", APPS.indexOf(it.a)); n.addEventListener("animationend", (e) => { if (e.target === n) n.classList.remove("rise"); }); it.a.node = n; return; }
@@ -1025,17 +1057,24 @@ items.forEach((it) => {
   else if (r < .78) palm(isle, x, y, .7, rnd() < .5 ? -1 : 1);
   else { el("ellipse", { cx: x, cy: y, rx: 9, ry: 5.5, fill: "#b8b2a6", ...ink(1.6) }, isle); el("ellipse", { cx: x - 2, cy: y - 2, rx: 4, ry: 2, fill: "#fff", opacity: .6 }, isle); }
 });
-// name tags on their own layer so no roof ever hides one
+// one label per building, on its own layer so no roof ever hides it: bright when you can open it, quiet while it's still being built
 const tags = el("g", {}, isle);
-APPS.forEach((a) => {
-  const d = a.spot.at ? 20 : a.spot.w * .5, label = shortName(a), tw = label.length * 11.2 + 32;
-  const tag = el("g", { class: "bld", "data-id": a.id, "aria-hidden": "true" }, tags);
-  const plate = el("rect", { x: a.x - tw / 2, y: a.y + d + 8, width: tw, height: 30, rx: 15, fill: "#ffffff", ...ink(2.4) }, tag);
-  const dot = el("circle", { cx: a.x - tw / 2 + 13, cy: a.y + d + 23, r: 4.5, fill: a.color, ...ink(1.4) }, tag);
-  const t = el("text", { x: a.x + 6, y: a.y + d + 29.5, "text-anchor": "middle", fill: INK, "font-family": "Sora, system-ui, sans-serif", "font-size": 19, "font-weight": 800 }, tag);
-  t.textContent = label;
-  // once the font is in, size the plate to the word so the dot never touches it
-  const fit = () => { let n = 0; try { n = t.getComputedTextLength(); } catch (_) {} if (!n) return; const w = n + 38; plate.setAttribute("x", a.x - w / 2); plate.setAttribute("width", w); dot.setAttribute("cx", a.x - w / 2 + 14); t.setAttribute("x", a.x + 6); };
+ONISLE.forEach((a) => {
+  const label = shortName(a), soon = !!a.sealed, y = a.y + Math.max(20, a.spot.w * .5) + 4, H = soon ? 30 : 34, fs = soon ? 17.5 : 20;
+  const tag = el("g", { class: "bld tag" + (soon ? " soon" : ""), "data-id": a.id, "aria-hidden": "true" }, tags);
+  const plate = el("rect", { class: "plate", y, height: H, rx: H / 2, ...(soon ? { fill: "#22315f", "fill-opacity": .86 } : { fill: "#ffffff", ...ink(2.4) }) }, tag);
+  const ic = el("g", {}, tag);
+  if (!soon) el("circle", { cx: 0, cy: 0, r: 12.5, fill: a.color }, ic);
+  const gl = el("g", { transform: "translate(-9,-9) scale(.75)" }, ic);
+  gl.innerHTML = `<g fill="none" stroke="${soon ? "#c9d3f5" : INK}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICONS[a.icon]}</g>`;
+  const t = el("text", { y: y + H / 2 + fs * .35, fill: soon ? "#eef2ff" : INK, "font-family": "Sora, system-ui, sans-serif", "font-size": fs, "font-weight": soon ? 700 : 800 }, tag);
+  t.textContent = label; a.tag = tag;
+  // once the font is in, size the plate to the word
+  const fit = () => {
+    let n = 0; try { n = t.getComputedTextLength(); } catch (_) {} if (!n) n = label.length * fs * .6;
+    const w = n + 48, x = a.x - w / 2;
+    plate.setAttribute("x", x); plate.setAttribute("width", w); ic.setAttribute("transform", `translate(${x + 18},${y + H / 2})`); t.setAttribute("x", x + 35);
+  };
   fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", fit);
 });
 // lighthouse beam sits above everything on the island
@@ -1049,7 +1088,7 @@ for (let i = 0; i < 14; i++) {
     style: `--fx:${(rnd() * 40 - 20).toFixed(0)}px;--fy:${(rnd() * 30 - 22).toFixed(0)}px;--d:${(4 + rnd() * 5).toFixed(1)}s;animation-delay:${(-rnd() * 6).toFixed(1)}s` }, flies);
 }
 // hover pods (catchable): little round flying cars that circle the island
-const drones = [0, 1, 2].map((i) => {
+const drones = [0].map((i) => {
   const g = el("g", { class: "toy", "data-toy": "drone", "aria-hidden": "true" }, world);
   const c = ["#ffcf3f", "#ff7ad9", "#4ec3ff"][i];
   el("ellipse", { cy: 16, rx: 12, ry: 3, fill: "#1c2647", opacity: .18 }, g);
@@ -1065,7 +1104,7 @@ const FINDS = [
   { id: "cat", name: "Woke the island cat", hint: "Something small naps on the far edge." },
   { id: "door", name: "Found the door in the rock", hint: "Look under the island." },
   { id: "chord", name: "Played the crystal chord", hint: "Four crystals hang below. Ring them all." },
-  { id: "drone", name: "Caught a courier drone", hint: "They never stop circling. Tap one." },
+  { id: "drone", name: "Caught a courier drone", hint: "It never stops circling. Tap it." },
   { id: "skip", name: "Skipped a stone 5 times", hint: "The pond out front is good for skipping." },
   { id: "garden", name: "Grew a garden of 10", hint: "Tap the open grass." }
 ];
@@ -1073,9 +1112,9 @@ let found = new Set(store.get("finds", []));
 const findsCount = document.getElementById("finds-count"), findsPanel = document.getElementById("finds");
 function renderFinds() {
   findsCount.textContent = `${found.size}/${FINDS.length}`;
-  findsPanel.innerHTML = `<h3 id="finds-title">Island secrets</h3><p class="sub">${found.size === FINDS.length ? "You found them all. Nice." : "Nothing here is about my work. Just poke around."}</p>
-    <ul>${FINDS.map((f) => `<li class="${found.has(f.id) ? "got" : ""}"><span class="m">${found.has(f.id) ? "★" : "·"}</span><span class="t">${esc(found.has(f.id) ? f.name : f.hint)}</span></li>`).join("")}</ul>
-    <div class="row-end"><button class="lnk" type="button" data-reset>Start over</button><button class="lnk" type="button" data-shut>Close</button></div>`;
+  findsCount.hidden = !found.size;
+  document.getElementById("finds-body").innerHTML = `<h3 id="finds-title">Island secrets</h3><p class="sub">${found.size === FINDS.length ? "You found them all. Nice." : "Nothing here is about my work. Just poke around."}</p>
+    <ul>${FINDS.map((f) => `<li class="${found.has(f.id) ? "got" : ""}"><span class="m">${found.has(f.id) ? "★" : "·"}</span><span class="t">${esc(found.has(f.id) ? f.name : f.hint)}</span></li>`).join("")}</ul>`;
 }
 function discover(id) {
   if (found.has(id)) return;
@@ -1191,31 +1230,29 @@ const TIME_ICON = {
 const btnTime = document.getElementById("btn-time"), btnSound = document.getElementById("btn-sound");
 function setTime(t) {
   scene.dataset.time = t; store.set("time2", t);
-  btnTime.innerHTML = TIME_ICON[t]; btnTime.setAttribute("aria-label", `Time of day: ${t}. Change`);
+  btnTime.innerHTML = TIME_ICON[t] + `<span>${t[0].toUpperCase() + t.slice(1)}</span>`; btnTime.setAttribute("aria-label", `Time of day: ${t}. Change`);
 }
 btnTime.addEventListener("click", () => { const t = TIMES[(TIMES.indexOf(scene.dataset.time) + 1) % TIMES.length]; setTime(t); sfx.click(); toast(t === "night" ? "Night. The fireflies are out." : t === "day" ? "Morning on the island." : "Back to dusk."); });
 function setSound(on) {
   soundOn = on; store.set("sound", on);
   btnSound.setAttribute("aria-pressed", String(on)); btnSound.setAttribute("aria-label", on ? "Sound on. Mute" : "Sound off. Unmute");
-  btnSound.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#f3f5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/>${on ? '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
+  btnSound.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#f3f5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/>${on ? '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg><span>Sound ${on ? "on" : "off"}</span>`;
 }
 btnSound.addEventListener("click", () => { setSound(!soundOn); sfx.click(); });
 setTime(store.get("time2", "day")); setSound(soundOn);
 
 /* ---------- Harbor board ---------- */
 const list = document.getElementById("board-list");
-list.innerHTML = APPS.map((a) => `
+list.innerHTML = ONISLE.map((a) => `
   <li><button class="row" type="button" data-id="${a.id}" style="--c:${a.color}">
-    <span class="dockno">${a.dock}</span>
     <span class="nm"><span class="ic">${iconSVG(a.icon, 16)}</span><span>${esc(shortName(a))}</span></span>
     <span class="pill k-${a.status[1]}"><span class="dot"></span>${esc(a.status[0])}</span>
-    <span class="pitch">${esc(a.pitch.length > 96 ? a.pitch.slice(0, 94).replace(/\s+\S*$/, "") + "…" : a.pitch)}</span>
   </button></li>`).join("");
 list.addEventListener("click", (e) => { const b = e.target.closest(".row"); if (b) open(b.dataset.id); });
 list.addEventListener("pointerover", (e) => { if (e.pointerType !== "mouse") return; const b = e.target.closest(".row"); hot(b ? b.dataset.id : null); });
 list.addEventListener("pointerleave", () => hot(null));
 function hot(id) {
-  APPS.forEach((a) => a.node.classList.toggle("is-hot", a.id === id));
+  ONISLE.forEach((a) => { a.node.classList.toggle("is-hot", a.id === id); a.tag.classList.toggle("is-hot", a.id === id); });
   list.querySelectorAll(".row").forEach((r) => r.classList.toggle("is-hot", r.dataset.id === id));
 }
 function setMobileBoardHeight() {
@@ -1233,21 +1270,20 @@ function applyCam() {
 }
 function clampCam() {
   cam.w = Math.max(220, Math.min(home.w * 1.25, cam.w));
-  cam.cx = Math.max(140, Math.min(860, cam.cx));
-  cam.cy = Math.max(200, Math.min(720, cam.cy));
+  cam.cx = Math.max(140, Math.min(900, cam.cx));
+  cam.cy = Math.max(180, Math.min(rim(0) + 60, cam.cy));
 }
 function fitHome() {
   const { W, H } = viewSize();
-  const portrait = H > W * 1.05;
-  // island, labels and rings span about x 150..850 and y 140..790 (center 465, height 650)
-  const mast = (document.querySelector(".masthead") || {}).offsetHeight || (portrait ? 140 : 95);
-  const foot = portrait ? 58 : 0; // the round buttons along the bottom on phones
-  const room = Math.max(200, H - mast * .8 - foot); // keep the island clear of the masthead and those buttons
-  home.w = Math.max(portrait ? 680 : Math.max(800, 780 * W / H), 650 * W / room);
-  const topCover = mast * .8 * home.w / W; // masthead covers the top of the view
-  home.cx = portrait ? 511 : 500 - (mast > 200 ? Math.max(0, Math.min(90, (home.w - 900) * .3)) : 0); // on wide screens, step aside for the intro panel
-  home.cy = 465 - topCover / 2;
-  if (portrait) home.cy = Math.max(home.cy, 752 + (foot - H / 2) * home.w / W); // the lowest name tags stay tappable
+  // the whole island stays on screen: below the headline, above the round buttons, and no dragging needed
+  const mast = (document.querySelector(".masthead") || {}).offsetHeight || 110;
+  const foot = W < 900 ? 60 : 16, top = TALL ? CY - RY - 14 : 196, bottom = rim(0) + (TALL ? 76 : 104);
+  const need = bottom - top, room = Math.max(200, H - mast - foot);
+  home.w = Math.max(TALL ? 672 : 1010, need * W / room);
+  if (TALL) home.w = Math.min(home.w, 760); // on very short phones the rock below may slip behind the buttons, never the names
+  const k = home.w / W;
+  home.cx = CX; home.cy = (top + bottom) / 2 - (mast - foot) / 2 * k;
+  if (TALL) home.cy = Math.max(home.cy, 812 + (foot - H / 2) * k);
 }
 function flyTo(t, ms) {
   if (REDUCED) { Object.assign(cam, t); clampCam(); applyCam(); return; }
@@ -1311,6 +1347,7 @@ world.addEventListener("click", (e) => {
     else if (k === "cat") pokeCat();
     else if (k === "door") openDoor();
     else if (k === "crystal") ringCrystal(+toy.dataset.n);
+    else if (k === "junk") open("junkyard");
     else if (k === "drone") catchDrone(drones.find((d) => d.g === toy));
     return;
   }
@@ -1390,7 +1427,7 @@ function renderAbout(a) {
       <p class="lede">${esc(ABOUT.lede)}</p>
       ${ABOUT.story.map((p) => `<p class="story">${esc(p)}</p>`).join("")}
       <div><div class="sect-k">Find me</div><div class="find-me">${SOCIAL.map((l) => `<a href="${l.href}" target="_blank" rel="noopener" data-hi><span class="mark">${l.mark}</span><span class="n">${esc(l.name)}</span><span class="h">${esc(l.sub)}</span></a>`).join("")}</div></div>
-      <div><div class="sect-k">How I work</div><ol class="steps">${ABOUT.how.map((h) => `<li>${esc(h)}</li>`).join("")}</ol></div>
+      <div><div class="sect-k">How I work</div><ol class="steps">${ABOUT.how.map((h) => `<li>${esc(h)}</li>`).join("")}</ol><div class="actions" style="margin-top:12px"><button class="btn" type="button" data-go="toolbox">Open my toolbox</button></div></div>
       <div><div class="sect-k">On the bench right now</div><div class="bench-chips">${bench.map((x) => `<button type="button" data-go="${x.id}" style="--k:${x.color}">${iconSVG(x.icon, 16)}${esc(x.name)}</button>`).join("")}</div></div>
       <p class="role">${esc(ABOUT.role)}</p>
       ${navHTML(a)}
@@ -1406,6 +1443,25 @@ function renderAbout(a) {
   shop.querySelectorAll("[data-hi]").forEach((l) => l.addEventListener("click", () => tick(3)));
   shop.querySelector("#goal-hi").addEventListener("click", () => { tiles.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" }); tiles.classList.remove("nudge"); void tiles.offsetWidth; tiles.classList.add("nudge"); });
 }
+/* The junkyard card: each dropped project gets one line on what it was and one on what happened to it. */
+function renderYard(a) {
+  shop.style.setProperty("--c", a.color);
+  shop.innerHTML = `
+    <div class="bench yard"><svg id="yard-pic" viewBox="0 0 560 210" role="img" aria-label="A heap of old rockets, screens, tires and cogs on a small floating island"><defs><linearGradient id="ydSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#59618f"/><stop offset=".65" stop-color="#d99a78"/><stop offset="1" stop-color="#f3cf9a"/></linearGradient></defs><rect width="560" height="210" fill="url(#ydSky)"/></svg>
+      <div class="readout">You found it</div><button class="shop-x" id="shop-x" type="button" aria-label="Close the junkyard">×</button></div>
+    <div class="shop-body reveal">
+      <div class="top"><div><h2 id="shop-title">${esc(a.name)}</h2><div class="full">${esc(a.place)}</div></div></div>
+      <p class="lede">Every project I started with total confidence and then quietly stopped mentioning.</p>
+      ${JUNK.some((j) => j.standin) ? '<p class="standin-note">Preview only: anything called a stand-in is waiting for you to pick a project.</p>' : ""}
+      <ul class="junk">${JUNK.map((j) => `<li><div class="jh"><b>${esc(j.name)}</b><span>${esc(j.when)}</span></div><p>${esc(j.what)}</p><p class="why"><span class="k">What happened</span>${esc(j.why)}</p></li>`).join("")}</ul>
+      <p class="log">No refunds. Parts are free to a good home.</p>
+      <div class="nav one"><button type="button" data-close>Back to island</button></div>
+    </div>`;
+  const pic = shop.querySelector("#yard-pic");
+  [[64, 46, 8], [88, 58, 6], [482, 40, 7]].forEach(([x, y, r]) => el("path", { d: `M${x - r * 2},${y} q${r},${-r} ${r * 2},0 q${r},${-r} ${r * 2},0`, fill: "none", ...ink(2.4) }, pic));
+  drawYard(pic, 280, 116, .74);
+  wireShop();
+}
 /* The way in: one big button to the project's own site, or a plain line when it has none yet. */
 function goHTML(a) {
   const main = a.links.find((l) => l[2] === "primary");
@@ -1414,6 +1470,7 @@ function goHTML(a) {
 }
 function render(a) {
   if (a.id === "about") { renderAbout(a); return; }
+  if (a.id === "junkyard") { renderYard(a); return; }
   const links = a.links.filter((l) => l[2] !== "primary").map(([label, href]) => `<a class="btn" href="${href}" target="_blank" rel="noopener">${esc(label)}</a>`).join("");
   shop.style.setProperty("--c", a.color);
   shop.innerHTML = `
@@ -1459,14 +1516,14 @@ document.addEventListener("click", (e) => {
 const RENAMED = { kinvest: "big-someday", giftgrow: "big-someday", bigsomeday: "big-someday", astrology: "astro" };
 function open(id, fromNav) {
   id = RENAMED[id] || id;
-  const a = APPS.find((x) => x.id === id); if (!a) return;
+  const a = id === "junkyard" ? (JUNK.length ? YARD : null) : APPS.find((x) => x.id === id); if (!a) return;
   if (!currentId) { lastFocus = document.activeElement; camBefore = { cx: cam.cx, cy: cam.cy, w: cam.w }; }
   currentId = id; openedAt = performance.now(); findsPanel.hidden = true; hideHint();
   flyTo({ cx: a.x, cy: a.y - a.spot.h * .6, w: 300 });
   render(a); setCalm(true);
   backdrop.hidden = false; shop.hidden = false;
   requestAnimationFrame(() => { backdrop.classList.add("open"); shop.classList.add("open"); });
-  shop.querySelector(fromNav ? "[data-go]" : "#shop-x").focus({ preventScroll: true });
+  (fromNav && shop.querySelector("[data-go]") || shop.querySelector("#shop-x")).focus({ preventScroll: true });
   try { if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id); } catch (_) {}
 }
 function close() {
@@ -1507,7 +1564,7 @@ function renderList() {
         <p><span class="k">What I built</span>${esc(a.built || "")}</p>
         <div class="acts">${a.links.filter((l) => l[2] !== "primary").map(([label, href]) => `<a href="${href}" target="_blank" rel="noopener">${esc(label)}</a>`).join("")}<button type="button" data-shop="${a.id}">Its workshop</button></div>
       </article>`).join("")}
-      <div class="callout how" style="--c:${tool.color}"><div class="sect-k">How I build with agents</div><ul class="scan">${HOW.map((h) => `<li>${esc(h)}</li>`).join("")}</ul></div>
+      <div class="callout how" style="--c:${tool.color}"><div class="sect-k">How I build with agents</div><ul class="scan">${HOW.map((h) => `<li>${esc(h)}</li>`).join("")}</ul><div class="acts"><button type="button" data-shop="toolbox">Open my toolbox</button></div></div>
       <div><div class="sect-k">Get in touch</div><div class="contact">${contactHTML()}</div></div>
     </div>`;
   plist.querySelector("[data-close-list]").addEventListener("click", closeList);
@@ -1568,8 +1625,8 @@ function startTour(clean) {
   const step = () => {
     if (!touring) return;
     i++;
-    if (i >= APPS.length) { hot(null); flyTo(home, 1800); i = -1; tourTimer = setTimeout(step, 3400); return; }
-    const a = APPS[i];
+    if (i >= ONISLE.length) { hot(null); flyTo(home, 1800); i = -1; tourTimer = setTimeout(step, 3400); return; }
+    const a = ONISLE[i];
     hot(a.id); flyTo({ cx: a.x, cy: a.y - a.spot.h * .6, w: 380 }, 1600);
     setTimeout(() => { if (touring) toast(`<b>${esc(a.name)}</b> · ${esc(a.place)}`); }, 900);
     tourTimer = setTimeout(step, 3600);
@@ -1598,7 +1655,7 @@ function tick(now) {
   if (!REDUCED && !document.hidden && !calm) {
     drones.forEach((d) => {
       const t = now / (2600 + d.i * 700) + d.i * 2.1;
-      let x = CX + Math.cos(t) * (RX + 30 + d.i * 22), y = CY - 70 - d.i * 34 + Math.sin(t) * (RY * .5);
+      let x = CX + Math.cos(t) * (RX * .9), y = CY - 60 + Math.sin(t) * (RY * .7);
       if (d.zip) { const k = (now - d.zip) / 900; if (k >= 1) d.zip = 0; else { y -= Math.sin(Math.PI * k) * 260; x += Math.sin(Math.PI * k) * 80; } }
       d.g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
     });
