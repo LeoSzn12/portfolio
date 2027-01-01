@@ -576,9 +576,12 @@ const APPS = [
     scan: [], tags: [], standout: null, links: [] }
 ];
 
-/* The junkyard's contents: dropped projects only, and never a link. Empty list = no junkyard at all. */
-const JUNK = [
-  { name: "Gridiron AI", when: "Aug to Sep 2026", what: "A fantasy football war room with live scores, a mock draft and start-or-sit advice.", why: "Out for the season." }
+/* The junkyard's contents: dropped projects only, and never a link. While the list is empty, the card shows nameless wrecks. */
+const JUNK = [];
+const WRECKS = [
+  ["A rusty rocket", "Never left the pad."],
+  ["A cracked screen", "Nobody remembers what was on it."],
+  ["A pile of cogs", "Fit nothing. Kept anyway."]
 ];
 /* 24x24 stroke icons, original */
 const ICONS = {
@@ -812,12 +815,9 @@ function drawYard(p, x, y, s) {
   el("circle", { cx: 30, cy: -14, r: 19, fill: "#d8a25a", "stroke-dasharray": "9 6", stroke: INK, "stroke-width": 9 }, g); el("circle", { cx: 30, cy: -14, r: 16, fill: "#d8a25a" }, g); el("circle", { cx: 30, cy: -14, r: 6, fill: "#8f8577", ...i(3) }, g);
   return g;
 }
-let yardNode = null;
-if (JUNK.length) {
-  yardNode = el("g", { class: "toy", tabindex: "0", role: "button", "aria-label": "A far-off island", "data-toy": "junk" }, world);
-  drawYard(el("g", { opacity: .7 }, yardNode), YARD.x, YARD.y, .3);
-  el("circle", { class: "hit", cx: YARD.x, cy: YARD.y, r: 42, fill: "transparent" }, yardNode);
-}
+const yardNode = el("g", { class: "toy", tabindex: "0", role: "button", "aria-label": "A far-off island", "data-toy": "junk" }, world);
+drawYard(el("g", { opacity: .7 }, yardNode), YARD.x, YARD.y, .3);
+el("circle", { class: "hit", cx: YARD.x, cy: YARD.y, r: 42, fill: "transparent" }, yardNode);
 
 /* ---------- Island ---------- */
 const isle = el("g", { id: "isle" }, world);
@@ -1565,7 +1565,7 @@ function renderYard(a) {
     <div class="shop-body reveal">
       <div class="top"><div><h2 id="shop-title">${esc(a.name)}</h2><div class="full">${esc(a.place)}</div></div></div>
       <p class="lede">Where projects go when I stop mentioning them.</p>
-      <ul class="junk">${JUNK.map((j) => `<li><div class="jh"><b>${esc(j.name)}</b><span>${esc(j.when)}</span></div><p>${esc(j.what)}</p><p class="why"><span class="k">What happened</span>${esc(j.why)}</p></li>`).join("")}</ul>
+      <ul class="junk">${JUNK.length ? JUNK.map((j) => `<li><div class="jh"><b>${esc(j.name)}</b><span>${esc(j.when)}</span></div><p>${esc(j.what)}</p><p class="why"><span class="k">What happened</span>${esc(j.why)}</p></li>`).join("") : WRECKS.map(([n, w]) => `<li><div class="jh"><b>${n}</b><span>no name on it</span></div><p>${w}</p></li>`).join("")}</ul>
       <p class="log">No refunds. Plenty of room for more.</p>
       <div class="nav one"><button type="button" data-close>Back to island</button></div>
     </div>`;
@@ -1628,7 +1628,7 @@ document.addEventListener("click", (e) => {
 const RENAMED = { kinvest: "big-someday", giftgrow: "big-someday", bigsomeday: "big-someday", astrology: "astro" };
 function open(id, fromNav) {
   id = RENAMED[id] || id;
-  const a = id === "junkyard" ? (JUNK.length ? YARD : null) : APPS.find((x) => x.id === id); if (!a) return;
+  const a = id === "junkyard" ? YARD : APPS.find((x) => x.id === id); if (!a) return;
   if (!currentId) { lastFocus = document.activeElement; camBefore = { cx: cam.cx, cy: cam.cy, w: cam.w }; }
   currentId = id; openedAt = performance.now(); findsPanel.hidden = true; hideHint();
   flyTo({ cx: a.x, cy: a.y - a.spot.h * .6, w: 300 });
