@@ -9,7 +9,7 @@
 <meta property="og:description" content="I'm not an engineer. I learned to build with AI, and now my apps are live. Two are on the App Store. Tap a building to see how each one was built.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ankitpatel.si/">
-<meta property="og:image" content="https://ankitpatel.si/og.png?v=1227">
+<meta property="og:image" content="https://ankitpatel.si/og.png?v=0101">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ankit Patel: I'm not an engineer. I learned to build with AI, and now my apps are live. A floating island with one building per app.">
@@ -154,6 +154,12 @@ a { color: inherit; }
   .masthead.open .icon-btn { background: var(--ink); color: #1a1530; }
   .masthead .intro p { text-shadow: none; }
 }
+/* phones: the headline and one plain line; the longer intro waits behind the info button, so the island gets the room */
+@media (max-width: 899px) { .masthead p.sub { display: none; } .masthead p.proof { padding: 0; margin-top: 5px; background: none; } }
+@media (max-width: 899px) and (max-height: 500px) { .masthead p.proof { display: none; } }
+.masthead .sub-in { margin-bottom: 8px; } 
+/* wide screens: the headline, one line and the links; the board beside it already lists the projects */
+@media (min-width: 900px) { .masthead h1 { font-size: 32px; } .masthead p.sub { max-width: none; } .masthead .lead, .masthead .sub-in, .masthead p.role, .masthead #btn-projects { display: none; } .masthead .intro { margin: 2px 0 0; padding: 0; background: none; } }
 /* hint + toast */
 .hint, .toast {
   position: absolute; z-index: 5; left: 50%; transform: translateX(-50%);
@@ -197,6 +203,20 @@ a { color: inherit; }
 .finds li:not(.got) .t { color: var(--ink-dim); font-style: italic; }
 .finds .row-end { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
 .finds button.lnk { background: none; border: 0; color: var(--ink-dim); cursor: pointer; font-size: 12.5px; min-height: 36px; padding: 0 4px; }
+
+.finds .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+.finds .tools button { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.finds .tools svg { width: 20px; height: 20px; }
+
+/* Easter eggs */
+.aura { transform-box: fill-box; transform-origin: 50% 100%; animation: aura .16s linear infinite alternate; }
+@keyframes aura { from { transform: scale(.94, .96) } to { transform: scale(1.05, 1.06) } }
+.rumble { animation: rumble .09s linear infinite alternate; }
+@keyframes rumble { from { transform: translate(-1.6px, .8px) } to { transform: translate(1.6px, -.8px) } }
+.blackout .win { opacity: 0 !important; animation: none; }
+.scene::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #060a26; opacity: 0; transition: opacity .18s; }
+.scene.blackout::after { opacity: .58; }
+.scene.flash::after { background: #fff; opacity: .75; transition: none; }
 
 /* building + toys */
 .bld, .toy { cursor: pointer; outline: none; }
@@ -330,6 +350,12 @@ a { color: inherit; }
 .callout { border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line)); background: color-mix(in srgb, var(--c) 9%, transparent); border-radius: 14px; padding: 12px 14px; }
 .callout .sect-k { color: var(--c); margin-bottom: 2px; }
 .log { font-size: 13.5px; color: var(--ink-dim); margin: 0; }
+.yard .readout { color: #fff3dc; text-shadow: 0 1px 6px rgba(28, 38, 71, .8); }
+.junk { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.junk li { border: 1px dashed color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: 12px; padding: 11px 14px; }
+.junk .jh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; } .junk .jh b { font-family: var(--font-display); font-size: 16px; } .junk .jh span { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-dim); flex: none; }
+.junk p { margin: 3px 0 0; font-size: 14.5px; line-height: 1.45; color: #dbe1fb; } .junk .why { color: var(--ink); } .junk .k { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--c); margin-right: 7px; }
+.nav.one { grid-template-columns: 1fr; }
 .agents { border-top: 1px solid var(--line); padding-top: 12px; }
 .agents .scan li { font-size: 14px; }
 .agents .unv { margin: 8px 0 0; font-size: 13px; color: var(--ink-dim); }
@@ -400,7 +426,7 @@ a { color: inherit; }
   .dock-btn { width: 40px; height: 40px; background: rgba(10, 16, 40, .62); }
   .dock-btn svg { width: 19px; height: 19px; }
   .finds { bottom: calc(env(safe-area-inset-bottom, 0px) + 62px); }
-  .hint { bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); }
+  .hint { left: calc(max(12px, env(safe-area-inset-left, 0px)) + 142px); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); font-size: 12px; padding: 6px 10px; } .hint .eb-more { display: none; } /* between the round buttons, never over a name */
   .toast { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); font-size: 12.5px; padding: 6px 12px; }
 }
 .calm .world, .calm .world * { animation-play-state: paused !important; }
@@ -429,7 +455,8 @@ a { color: inherit; }
         </div>
       </div>
       <div class="intro" id="intro">
-        <p>Immerse and Blink Stop are on the App Store. First Week, Big Someday and Golfy run right in your browser. Four more are on the bench.<span class="lead-more"> Each building here is one of them.</span></p>
+        <p class="sub-in">I try every new AI tool by building something real with it, one experiment at a time.</p>
+        <p class="lead">Immerse and Blink Stop are on the App Store. First Week, Big Someday and Golfy run right in your browser. Four more are on the bench.<span class="lead-more"> Each building here is one of them.</span></p>
         <p class="role">Open to collaborations, projects and the right team</p>
         <nav class="cta" aria-label="About and social links">
           <button type="button" class="cta-main" id="btn-me">About me</button>
@@ -439,7 +466,7 @@ a { color: inherit; }
         </nav>
       </div>
     </header>
-    <div class="hint" id="hint">Tap a building to go inside</div>
+    <div class="hint" id="hint">Tap a building<span class="eb-more"> to go inside</span></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <nav class="social" id="social" aria-label="Find Ankit online">
       <a href="https://www.linkedin.com/in/ankitpatel12/" target="_blank" rel="noopener" aria-label="LinkedIn"><b>in</b></a>
@@ -447,11 +474,13 @@ a { color: inherit; }
       <a href="https://github.com/LeoSzn12" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6.5-5.5 5.5L8 17.500M16 6.500l5.500 5.500-5.500 5.500"/></svg></a>
     </nav>
     <div class="dock" id="dock">
-      <button class="dock-btn" type="button" id="btn-finds" aria-label="Island secrets found"><svg viewBox="0 0 24 24" fill="none" stroke="#ffcf6b" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9 1.3 5.8L12 16l-4.9 3 1.3-5.8L4 9.3l5.8-.7z"/></svg><span class="badge" id="finds-count">0/6</span></button>
-      <button class="dock-btn" type="button" id="btn-time" aria-label="Change time of day"></button>
-      <button class="dock-btn" type="button" id="btn-sound" aria-pressed="true" aria-label="Sound on"></button>
+      <button class="dock-btn" type="button" id="btn-finds" aria-label="Play: island secrets, day or night, and sound"><svg viewBox="0 0 24 24" fill="none" stroke="#ffcf6b" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9 1.3 5.8L12 16l-4.9 3 1.3-5.8L4 9.3l5.8-.7z"/></svg><span class="badge" id="finds-count">0/6</span></button>
     </div>
-    <section class="finds" id="finds" hidden aria-labelledby="finds-title"></section>
+    <section class="finds" id="finds" hidden aria-labelledby="finds-title">
+      <div id="finds-body"></div>
+      <div class="tools"><button type="button" id="btn-time" aria-label="Change time of day"></button><button type="button" id="btn-sound" aria-pressed="true" aria-label="Sound on"></button></div>
+      <div class="row-end"><button class="lnk" type="button" data-reset>Start over</button><button class="lnk" type="button" data-shut>Close</button></div>
+    </section>
   </main>
 
   <aside class="board" id="board" aria-labelledby="board-title">
@@ -547,6 +576,10 @@ const APPS = [
     scan: [], tags: [], standout: null, links: [] }
 ];
 
+/* The junkyard's contents: dropped projects only, and never a link. Empty list = no junkyard at all. */
+const JUNK = [
+  { name: "Gridiron AI", when: "Aug to Sep 2026", what: "A fantasy football war room with live scores, a mock draft and start-or-sit advice.", why: "Out for the season." }
+];
 /* 24x24 stroke icons, original */
 const ICONS = {
   book: '<path d="M4 5.5c2.5-1 5-1 8 1 3-2 5.5-2 8-1v13c-2.5-1-5-1-8 1-3-2-5.5-2-8-1z"/><path d="M12 6.5v13"/>',
@@ -630,31 +663,33 @@ const sfx = {
 };
 
 /* ---------- Island geometry ---------- */
-const CX = 500, CY = 420, RX = 400, RY = 175;
+const CX = 500, CY = 440, RX = 436, RY = 222, SEA = 770;
+const rim = (dx) => CY + 30 + RY * Math.sqrt(Math.max(0, 1 - (dx / RX) ** 2)); // the front edge of the grass
 // Each project gets an original building in a 90s anime sky-island style. h = height, b = badge height, w = footprint half-width.
 const SPOTS = {
   "about":         { a: 0,    r: 0,   h: 250, b: 0,   w: 30, kind: "lookout",  place: "The Lookout" },
-  "immerse":       { a: -110, r: .72, h: 80,  b: 120, w: 46, kind: "dome",     place: "Story Dome" },
-  "blink-stop":    { a: -62,  r: .72, h: 40,  b: 84,  w: 50, kind: "arena",    place: "Stare-Down Arena" },
-  "first-week":    { a: -150, r: .72, h: 70,  b: 110, w: 46, kind: "capsule",  place: "Drop Hall" },
-  "electric-city": { a: -32,  r: .72, h: 128, b: 160, w: 30, kind: "spark",    place: "Spark Tower" },
-  "golfy":         { a: 22.2, r: .8156, h: 40, b: 46, w: 36, kind: "links",    place: "The Back Nine" },
-  "eios":          { a: 48,   r: .72, h: 70,  b: 88,  w: 44, kind: "rotunda",  place: "Council Rotunda" },
-  "toolbox":       { a: 80,   r: .72, h: 44,  b: 78,  w: 44, kind: "garage",   place: "Gear Garage" },
-  "astro":         { at: [234, 684],  h: 62,  b: 108, w: 40, kind: "observatory", place: "Star Observatory" },
-  "big-someday":   { at: [752, 668],  h: 52,  b: 98,  w: 40, kind: "cottage",  place: "Sprout Cottage" },
-  "routine":       { a: 125,  r: .8,  h: 72,  b: 96,  w: 34, kind: "pod",      place: "Habit Pod" }
+  "immerse":       { p: [376, 300], h: 80,  b: 120, w: 46, kind: "dome",     place: "Story Dome" },
+  "blink-stop":    { p: [652, 304], h: 40,  b: 84,  w: 50, kind: "arena",    place: "Stare-Down Arena" },
+  "first-week":    { p: [248, 384], h: 70,  b: 110, w: 46, kind: "capsule",  place: "Drop Hall" },
+  "electric-city": { p: [762, 386], h: 128, b: 160, w: 30, kind: "spark",    place: "Spark Tower" },
+  "golfy":         { p: [800, 522], h: 40, b: 46, w: 36, kind: "links",    place: "The Back Nine" },
+  "eios":          { p: [684, 572], h: 70,  b: 88,  w: 44, kind: "rotunda",  place: "Council Rotunda" },
+  "toolbox":       { p: [552, 622], h: 44,  b: 78,  w: 44, kind: "garage",   place: "Gear Garage" },
+  "astro":         { at: [228, 762],  h: 62,  b: 108, w: 40, kind: "observatory", place: "Star Observatory" },
+  "big-someday":   { at: [764, 740],  h: 52,  b: 98,  w: 40, kind: "cottage",  place: "Sprout Cottage" },
+  "routine":       { p: [294, 568],  h: 72,  b: 96,  w: 34, kind: "pod",      place: "Habit Pod" }
 };
 APPS.forEach((a, i) => {
   const s = SPOTS[a.id];
   if (s.at) { a.x = s.at[0]; a.y = s.at[1]; }
+  else if (s.p) { a.x = s.p[0]; a.y = s.p[1]; }
   else { const rad = s.a * Math.PI / 180; a.x = CX + Math.cos(rad) * RX * s.r; a.y = CY + Math.sin(rad) * RY * s.r; }
   a.spot = s; a.place = s.place; a.dock = s.place;
 });
-const POND = { x: 440, y: 560, rx: 62, ry: 19 };
-const LIGHT = { x: 316, y: 314 };
-const CAT = { x: 560, y: 262 };
-const DOOR = { x: 556, y: 652 };
+const POND = { x: 424, y: 612, rx: 62, ry: 19 };
+const LIGHT = { x: 300, y: 318 };
+const CAT = { x: 606, y: 448 };
+const DOOR = { x: 566, y: 726 };
 
 function el(tag, attrs, parent) {
   const n = document.createElementNS(NS, tag);
@@ -735,10 +770,10 @@ el("circle", { cx: 211, cy: 203, r: 22, fill: "#14215e" }, moonG);
 const stars = el("g", { class: "stars" }, sky);
 for (let i = 0; i < 36; i++) el("circle", { cx: -200 + rnd() * 1400, cy: -200 + rnd() * 500, r: rnd() * 1.6 + .5, fill: "#fff", class: "twinkle", style: `animation-delay:${(rnd() * 4).toFixed(2)}s` }, stars);
 // sea and horizon
-el("rect", { x: -3000, y: 704, width: 7000, height: 4000, fill: "url(#seaG)" }, sky);
-el("rect", { x: -3000, y: 702, width: 7000, height: 3, class: "sea-line" }, sky);
-[[-40, 700, 110, 10], [990, 701, 80, 7]].forEach(([x, y, rx, ry]) => el("path", { d: `M${x - rx},${y + 2} Q${x - rx * .4},${y - ry} ${x},${y - ry * .7} Q${x + rx * .5},${y - ry * 1.2} ${x + rx},${y + 2} Z`, class: "far-land" }, sky));
-for (let i = 0; i < 18; i++) { const x = -300 + rnd() * 1600, y = 720 + rnd() * 260; el("path", { d: `M${x},${y} q${10 + rnd() * 14},-3 ${24 + rnd() * 20},0`, class: "foam", fill: "none", "stroke-width": 2, "stroke-linecap": "round" }, sky); }
+el("rect", { x: -3000, y: SEA, width: 7000, height: 4000, fill: "url(#seaG)" }, sky);
+el("rect", { x: -3000, y: SEA - 2, width: 7000, height: 3, class: "sea-line" }, sky);
+[[-60, SEA - 4, 110, 10], [1010, SEA - 3, 80, 7]].forEach(([x, y, rx, ry]) => el("path", { d: `M${x - rx},${y + 2} Q${x - rx * .4},${y - ry} ${x},${y - ry * .7} Q${x + rx * .5},${y - ry * 1.2} ${x + rx},${y + 2} Z`, class: "far-land" }, sky));
+for (let i = 0; i < 18; i++) { const x = -300 + rnd() * 1600, y = SEA + 16 + rnd() * 260; el("path", { d: `M${x},${y} q${10 + rnd() * 14},-3 ${24 + rnd() * 20},0`, class: "foam", fill: "none", "stroke-width": 2, "stroke-linecap": "round" }, sky); }
 // cumulus clouds: shadow puffs underneath, white puffs on top, flat painted base
 function cumulus(x, y, s, cls, delay, dur) {
   const g = el("g", { class: cls, style: `animation-delay:${delay}s;animation-duration:${dur}s` }, sky);
@@ -748,30 +783,55 @@ function cumulus(x, y, s, cls, delay, dur) {
   el("rect", { x: x - 86 * s, y: y + 6 * s, width: 192 * s, height: 30 * s, rx: 15 * s, class: "cloud-sh" }, g);
   return g;
 }
-cumulus(-260, 640, 1.5, "cloud slow", -10, 220);
-cumulus(1180, 610, 1.25, "cloud slow", -120, 260);
-cumulus(160, 120, .9, "cloud", -30, 140);
-cumulus(760, 60, .75, "cloud", -80, 170);
-cumulus(420, -90, .6, "cloud", -50, 200);
-[[110, 590, .34], [920, 520, .26], [230, 340, .18], [800, 200, .14]].forEach(([x, y, s]) => {
+cumulus(-280, 690, 1.5, "cloud slow", -10, 220);
+cumulus(1200, 660, 1.25, "cloud slow", -120, 260);
+cumulus(160, 236, .6, "cloud", -60, 190);
+[[24, 640, .34], [985, 560, .26], [110, 300, .16]].forEach(([x, y, s]) => {
   const g = el("g", { opacity: .7 }, sky);
   el("polygon", { points: pts([[x - 120 * s, y], [x + 120 * s, y], [x + 20 * s, y + 170 * s], [x - 30 * s, y + 120 * s]]), fill: "url(#rock)", ...ink(1.5) }, g);
   el("ellipse", { cx: x, cy: y, rx: 120 * s, ry: 46 * s, class: "grass-hi", ...ink(1.5) }, g);
 });
 
+/* ---------- The junkyard: a far-off island that says nothing until someone taps it ---------- */
+const YARD = { id: "junkyard", name: "The Junkyard", short: "Junkyard", color: "#d8a25a", x: 214, y: 196, spot: { h: 30 }, place: "Far, far away", status: ["", "dev"] };
+function drawYard(p, x, y, s) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, p), i = (w) => ink(w);
+  el("polygon", { points: pts([[-118, 0], [118, 0], [70, 60], [34, 74], [14, 128], [-16, 92], [-62, 70]]), fill: "#8a6a52", ...i(5) }, g);
+  el("ellipse", { rx: 118, ry: 34, fill: "#b9a27a", ...i(5) }, g);
+  // the heap, back to front: a rocket that never flew, a screen, a tire, a cog and a bent antenna
+  el("path", { d: "M34,-8 L58,-92 Q76,-122 90,-88 L84,-4 Z", fill: "#c8cfdd", ...i(5) }, g);
+  el("path", { d: "M62,-98 Q76,-122 89,-92 Z", fill: "#c8624f", ...i(4) }, g);
+  el("circle", { cx: 71, cy: -66, r: 9, fill: "#6d7fa3", ...i(4) }, g);
+  el("path", { d: "M84,-30 L106,-4 L84,-4 Z", fill: "#c8624f", ...i(4) }, g);
+  el("path", { d: "M-96,4 Q-70,-60 -20,-66 Q34,-70 62,4 Z", fill: "#8f8577", ...i(5) }, g);
+  el("path", { d: "M-52,-44 L-76,-104 M-76,-104 l-14,-4 M-76,-104 l10,-12", fill: "none", ...i(5) }, g);
+  el("polygon", { points: pts([[-44, -76], [14, -88], [22, -44], [-36, -34]]), fill: "#55607e", ...i(5) }, g);
+  el("polygon", { points: pts([[-36, -71], [7, -80], [13, -50], [-30, -42]]), fill: "#9fb6c9", ...i(3) }, g);
+  el("path", { d: "M-22,-68 L-10,-58 L-16,-52 L-2,-46", fill: "none", ...i(3) }, g);
+  el("circle", { cx: -62, cy: -12, r: 24, fill: "#3b4058", ...i(5) }, g); el("circle", { cx: -62, cy: -12, r: 10, fill: "#b9a27a", ...i(4) }, g);
+  el("circle", { cx: 30, cy: -14, r: 19, fill: "#d8a25a", "stroke-dasharray": "9 6", stroke: INK, "stroke-width": 9 }, g); el("circle", { cx: 30, cy: -14, r: 16, fill: "#d8a25a" }, g); el("circle", { cx: 30, cy: -14, r: 6, fill: "#8f8577", ...i(3) }, g);
+  return g;
+}
+let yardNode = null;
+if (JUNK.length) {
+  yardNode = el("g", { class: "toy", tabindex: "0", role: "button", "aria-label": "A far-off island", "data-toy": "junk" }, world);
+  drawYard(el("g", { opacity: .7 }, yardNode), YARD.x, YARD.y, .3);
+  el("circle", { class: "hit", cx: YARD.x, cy: YARD.y, r: 42, fill: "transparent" }, yardNode);
+}
+
 /* ---------- Island ---------- */
 const isle = el("g", { id: "isle" }, world);
-el("ellipse", { cx: CX + 20, cy: 770, rx: 300, ry: 30, fill: "#0b2a66", opacity: .16 }, isle);
+el("ellipse", { cx: CX + 20, cy: 872, rx: 320, ry: 30, fill: "#0b2a66", opacity: .16 }, isle);
 const under = [], N = 24;
 for (let i = 0; i <= N; i++) {
   const t = i / N, ang = Math.PI * t;
   const x = CX + Math.cos(Math.PI - ang) * (RX - 4);
-  const depth = 120 + Math.sin(ang) * 170 + (i % 2 ? 26 : -8) * Math.sin(ang);
+  const depth = 160 + Math.sin(ang) * 232 + (i % 2 ? 26 : -8) * Math.sin(ang);
   under.push([x, CY + 30 + depth * Math.sin(ang) * .88]);
 }
 el("polygon", { points: pts([[CX - RX, CY + 28], ...under, [CX + RX, CY + 28]]), fill: "url(#rock)", ...ink(3) }, isle);
 // earth strata and a hard shadow down the right side
-for (let k = 1; k <= 3; k++) el("path", { d: `M${CX - RX * (1 - k * .12)},${CY + 40 + k * 34} Q${CX},${CY + 70 + k * 52} ${CX + RX * (1 - k * .12)},${CY + 40 + k * 34}`, fill: "none", stroke: "rgba(70, 35, 15, .32)", "stroke-width": 3 }, isle);
+for (let k = 1; k <= 3; k++) el("path", { d: `M${CX - RX * (1 - k * .12)},${CY + 52 + k * 44} Q${CX},${CY + 120 + k * 76} ${CX + RX * (1 - k * .12)},${CY + 52 + k * 44}`, fill: "none", stroke: "rgba(70, 35, 15, .32)", "stroke-width": 3 }, isle);
 el("polygon", { points: pts([[CX + 140, CY + 150], ...under.filter((p) => p[0] > CX + 120), [CX + RX, CY + 28]]), fill: "rgba(60, 25, 10, .18)" }, isle);
 for (let i = 1; i < N; i += 2) el("line", { x1: under[i][0], y1: under[i][1], x2: under[i][0] + (i < N / 2 ? 18 : -18), y2: CY + 60, stroke: "rgba(60, 25, 10, .3)", "stroke-width": 2 }, isle);
 
@@ -783,7 +843,7 @@ el("circle", { cx: DOOR.x + 5, cy: DOOR.y + 6, r: 1.6, fill: "#ffcf6b" }, door);
 el("ellipse", { class: "hit", cx: DOOR.x, cy: DOOR.y + 2, rx: 26, ry: 26, fill: "transparent" }, door);
 
 // hanging crystals (play a chord)
-const CRYSTALS = [[CX - 130, 676], [CX + 40, 716], [CX + 170, 680], [CX - 40, 738]];
+const CRYSTALS = [[CX - 134, 766], [CX + 42, 812], [CX + 172, 764], [CX - 44, 838]];
 const crystalNodes = CRYSTALS.map(([x, y], i) => {
   const g = el("g", { class: "toy", tabindex: "0", role: "button", "aria-label": `Crystal ${i + 1}`, "data-toy": "crystal", "data-n": i }, isle);
   const c = i % 2 ? "#7ef3ff" : "#ff8fd6";
@@ -799,8 +859,8 @@ const grass = el("ellipse", { cx: CX, cy: CY, rx: RX, ry: RY, fill: "url(#grass)
 el("path", { d: `M${CX - RX * .86},${CY - 20} Q${CX - 120},${CY - RY * 1.02} ${CX + RX * .7},${CY - RY * .62} Q${CX + 80},${CY - RY * .3} ${CX - RX * .86},${CY - 20} Z`, class: "grass-hi", opacity: .55, "data-grass": "1" }, isle);
 
 // waterfall off the left lip
-el("rect", { x: CX - 330, y: CY + 80, width: 22, height: 230, fill: "url(#water)", opacity: .8 }, isle);
-el("line", { x1: CX - 319, y1: CY + 80, x2: CX - 319, y2: CY + 310, stroke: "#ffffff", "stroke-width": 3, class: "fall", opacity: .9 }, isle);
+el("rect", { x: CX - 362, y: CY + 112, width: 22, height: 250, fill: "url(#water)", opacity: .8 }, isle);
+el("line", { x1: CX - 351, y1: CY + 112, x2: CX - 351, y2: CY + 360, stroke: "#ffffff", "stroke-width": 3, class: "fall", opacity: .9 }, isle);
 
 // sandy walkways from the Lookout plaza to each building
 const paths = el("g", { "pointer-events": "none" }, isle);
@@ -820,6 +880,7 @@ el("ellipse", { class: "hit", cx: POND.x, cy: POND.y, rx: POND.rx + 10, ry: POND
 
 // garden layer (planted glowblooms)
 const garden = el("g", {}, isle);
+const BALL = { x: 352, y: 500 }, STORM = { x: 816, y: 156 };
 
 /* ---------- Buildings ---------- */
 function drawBuilding(a, parent) {
@@ -837,14 +898,14 @@ function drawBuilding(a, parent) {
     dome(g, x, ly - 22, 36, 13, 22, "#ff9f43", { band: "#ffffff", bw: 3 });
     el("line", { x1: x, y1: ly - 44, x2: x, y2: ly - 60, ...ink(2.5) }, g);
     el("circle", { cx: x, cy: ly - 62, r: 4, fill: "#ff5f6d", ...ink(1.6), class: "win" }, g);
-    const sp = el("g", { class: "float" }, g), yp = ly - 96;
-    el("path", { d: `M${x - 72},${yp + 8} Q${x},${yp + 62} ${x + 72},${yp + 8} Z`, fill: "#c98a4b", ...ink(2.2) }, sp);
-    el("path", { d: `M${x - 72},${yp} L${x - 72},${yp + 8} A72,17 0 0 0 ${x + 72},${yp + 8} L${x + 72},${yp} Z`, fill: "#e8a960", ...ink(2.2) }, sp);
-    el("path", { d: `M${x - 72},${yp + 4} A72,17 0 0 0 ${x + 72},${yp + 4}`, fill: "none", stroke: "#d9574a", "stroke-width": 2.5 }, sp);
-    el("ellipse", { cx: x, cy: yp, rx: 72, ry: 17, fill: "#f6f3e6", ...ink(2.2) }, sp);
+    const sp = el("g", { class: "float" }, g), yp = ly - 102;
+    el("path", { d: `M${x - 88},${yp + 8} Q${x},${yp + 74} ${x + 88},${yp + 8} Z`, fill: "#c98a4b", ...ink(2.2) }, sp);
+    el("path", { d: `M${x - 88},${yp} L${x - 88},${yp + 8} A88,20 0 0 0 ${x + 88},${yp + 8} L${x + 88},${yp} Z`, fill: "#e8a960", ...ink(2.2) }, sp);
+    el("path", { d: `M${x - 88},${yp + 4} A88,20 0 0 0 ${x + 88},${yp + 4}`, fill: "none", stroke: "#d9574a", "stroke-width": 2.5 }, sp);
+    el("ellipse", { cx: x, cy: yp, rx: 88, ry: 20, fill: "#f6f3e6", ...ink(2.2) }, sp);
     for (let k = -1; k <= 1; k++) el("line", { x1: x + k * 30 - 4, y1: yp - 12, x2: x + k * 30 + 4, y2: yp + 12, stroke: "#c9c3ad", "stroke-width": 1.2 }, sp);
     dome(sp, x + 14, yp - 2, 15, 6, 14, ".w1", { band: c, bw: 3, iw: 1.8 });
-    [[-44, 2], [-28, -6], [44, 0]].forEach(([dx, dy]) => { el("circle", { cx: x + dx, cy: yp + dy - 9, r: 7, fill: "#3fae5a", ...ink(1.6) }, sp); el("line", { x1: x + dx, y1: yp + dy - 2, x2: x + dx, y2: yp + dy + 2, ...ink(2) }, sp); });
+    [[-58, 2], [-38, -7], [56, 0]].forEach(([dx, dy]) => { el("circle", { cx: x + dx, cy: yp + dy - 9, r: 7, fill: "#3fae5a", ...ink(1.6) }, sp); el("line", { x1: x + dx, y1: yp + dy - 2, x2: x + dx, y2: yp + dy + 2, ...ink(2) }, sp); });
   } else if (s.kind === "dome") {
     cyl(g, x, y, w, 18, 32, ".w1", { bands: [[24, 32, c]], windows: { at: 12, n: 5, r: 4.5 } });
     dome(g, x, y - 32, w, 18, 46, ".w1", { band: c, bw: 5 });
@@ -1002,11 +1063,14 @@ function drawCat(p) {
 }
 
 const deco = [];
-for (let i = 0; i < 80 && deco.length < 24; i++) {
+for (let i = 0; i < 80 && deco.length < 20; i++) {
   const ang = rnd() * Math.PI * 2, rr = .25 + rnd() * .72;
   const x = CX + Math.cos(ang) * RX * rr, y = CY + Math.sin(ang) * RY * rr;
   if (APPS.some((a) => Math.hypot((a.x - x) / 1.6, a.y - y) < 58)) continue;
+  if (APPS.some((a) => (a.spot.b && Math.hypot(a.x - x, a.y - a.spot.b - y + 22) < 46) || (Math.abs(a.x - x) < 84 && y > a.y + 16 && y < a.y + 88))) continue; // no tree in front of an icon or behind a name
   if (Math.hypot((x - CX) / 2.2, y - CY) < 40) continue;
+  if (Math.abs(BALL.x - x) < 40 && y > BALL.y - 20 && y < BALL.y + 70) continue;
+  if (Math.abs(CAT.x - x) < 44 && y > CAT.y - 30 && y < CAT.y + 62) continue;
   if (Math.hypot((POND.x - x) / 2, POND.y - y) < 36 || Math.hypot(LIGHT.x - x, LIGHT.y - y) < 44 || Math.hypot(CAT.x - x, CAT.y - y) < 36) continue;
   deco.push([x, y]);
 }
@@ -1038,6 +1102,20 @@ APPS.forEach((a) => {
   const fit = () => { let n = 0; try { n = t.getComputedTextLength(); } catch (_) {} if (!n) return; const w = n + 38; plate.setAttribute("x", a.x - w / 2); plate.setAttribute("width", w); dot.setAttribute("cx", a.x - w / 2 + 14); t.setAttribute("x", a.x + 6); };
   fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", fit);
 });
+// a golf ball someone lost
+const ball = el("g", { class: "toy", tabindex: "0", role: "button", "aria-label": "Something small and white in the grass", "data-toy": "ball" }, isle);
+el("ellipse", { cx: BALL.x, cy: BALL.y + 4, rx: 6, ry: 2.2, fill: "#1f5a35", opacity: .35 }, ball);
+el("circle", { cx: BALL.x, cy: BALL.y, r: 4.6, fill: "#ffffff", ...ink(1.8) }, ball);
+el("circle", { class: "hit", cx: BALL.x, cy: BALL.y, r: 26, fill: "transparent" }, ball);
+// a small cloud in a bad mood
+const storm = el("g", { class: "toy", tabindex: "0", role: "button", "aria-label": "A small grumpy cloud", "data-toy": "storm" }, world);
+{
+  const g = el("g", { class: "float" }, storm), { x, y } = STORM;
+  [[-18, 2, 11], [-5, -7, 14], [12, -3, 12], [22, 4, 8]].forEach(([dx, dy, r]) => el("circle", { cx: x + dx, cy: y + dy, r, fill: "#6f7ba6", ...ink(2) }, g));
+  [[-18, 2, 9.6], [-5, -7, 12.6], [12, -3, 10.6], [22, 4, 6.6], [-6, 5, 9], [8, 5, 9]].forEach(([dx, dy, r]) => el("circle", { cx: x + dx, cy: y + dy, r, fill: "#8b97c2" }, g));
+  el("path", { d: `M${x - 11},${y - 6} l7,3 M${x + 11},${y - 6} l-7,3 M${x - 5},${y + 6} q5,-4 10,0`, fill: "none", ...ink(1.9) }, g);
+  el("circle", { class: "hit", cx: x, cy: y, r: 36, fill: "transparent" }, storm);
+}
 // lighthouse beam sits above everything on the island
 const beamG = el("g", { opacity: 0, "pointer-events": "none" }, isle);
 const beam = el("polygon", { points: pts([[0, 0], [520, -46], [520, 46]]), fill: "url(#beam)" }, beamG);
@@ -1062,26 +1140,31 @@ const drones = [0, 1, 2].map((i) => {
 
 /* ---------- Discoveries ---------- */
 const FINDS = [
-  { id: "cat", name: "Woke the island cat", hint: "Something small naps on the far edge." },
+  { id: "cat", name: "Woke the island cat", hint: "Something small is having a nap." },
   { id: "door", name: "Found the door in the rock", hint: "Look under the island." },
   { id: "chord", name: "Played the crystal chord", hint: "Four crystals hang below. Ring them all." },
   { id: "drone", name: "Caught a courier drone", hint: "They never stop circling. Tap one." },
   { id: "skip", name: "Skipped a stone 5 times", hint: "The pond out front is good for skipping." },
-  { id: "garden", name: "Grew a garden of 10", hint: "Tap the open grass." }
+  { id: "garden", name: "Grew a garden of 10", hint: "Tap the open grass." },
+  { id: "ball", name: "Hit the longest drive in the sky", hint: "Somebody lost a golf ball." },
+  { id: "storm", name: "Knocked out the power", hint: "One cloud is in a bad mood." },
+  { id: "power", name: "Woke the cat's true power", hint: "Some cats shouldn't be poked three times." },
+  { id: "yard", name: "Found the junkyard", hint: "One place isn't on any map." }
 ];
 let found = new Set(store.get("finds", []));
 const findsCount = document.getElementById("finds-count"), findsPanel = document.getElementById("finds");
 function renderFinds() {
+  findsCount.hidden = !found.size;
   findsCount.textContent = `${found.size}/${FINDS.length}`;
-  findsPanel.innerHTML = `<h3 id="finds-title">Island secrets</h3><p class="sub">${found.size === FINDS.length ? "You found them all. Nice." : "Nothing here is about my work. Just poke around."}</p>
-    <ul>${FINDS.map((f) => `<li class="${found.has(f.id) ? "got" : ""}"><span class="m">${found.has(f.id) ? "★" : "·"}</span><span class="t">${esc(found.has(f.id) ? f.name : f.hint)}</span></li>`).join("")}</ul>
-    <div class="row-end"><button class="lnk" type="button" data-reset>Start over</button><button class="lnk" type="button" data-shut>Close</button></div>`;
+  document.getElementById("finds-body").innerHTML = `<h3 id="finds-title">Island secrets</h3><p class="sub">${found.size === FINDS.length ? "You found them all. Your visitor will be back." : "Just poke around. Find them all and someone big stops by."}</p>
+    <ul>${FINDS.map((f) => `<li class="${found.has(f.id) ? "got" : ""}"><span class="m">${found.has(f.id) ? "★" : "·"}</span><span class="t">${esc(found.has(f.id) ? f.name : f.hint)}</span></li>`).join("")}</ul>`;
 }
 function discover(id) {
   if (found.has(id)) return;
   found.add(id); store.set("finds", [...found]); renderFinds();
   const f = FINDS.find((x) => x.id === id);
   sfx.found(); toast(`<b>Secret ${found.size} of ${FINDS.length}:</b> ${esc(f.name)}`);
+  if (found.size === FINDS.length) setTimeout(visitor, 1600);
   const b = document.getElementById("btn-finds"); b.classList.remove("ping"); void b.offsetWidth; b.classList.add("ping");
 }
 document.getElementById("btn-finds").addEventListener("click", () => { findsPanel.hidden = !findsPanel.hidden; if (!findsPanel.hidden) findsPanel.querySelector("[data-shut]").focus(); });
@@ -1090,6 +1173,7 @@ findsPanel.addEventListener("click", (e) => {
   if (e.target.closest("[data-reset]")) { found = new Set(); store.set("finds", []); store.set("best", 0); bestSkip = 0; plantedTotal = 0; renderFinds(); toast("Secrets reset. Happy hunting."); }
 });
 renderFinds();
+if (found.size === FINDS.length) setTimeout(() => visitor(), 7000);
 
 let toastTimer;
 const toastEl = document.getElementById("toast");
@@ -1155,14 +1239,77 @@ function toggleLight() {
   sfx.hum();
   toast(lightOn ? (scene.dataset.time === "night" ? "The lighthouse is on. Best at night, too." : "Lighthouse on. Try it at night.") : "Lighthouse off.");
 }
+/* A lost ball: one tap sends it over the sea with a glowing tracer line, the way Golfy draws a shot. */
+let ballGone = false;
+function hitBall() {
+  if (ballGone) return; ballGone = true; ball.style.opacity = 0; sfx.click(); tone(1700, .05, "square", .03);
+  const a = [BALL.x, BALL.y], m = [BALL.x + 250, BALL.y - 620], b = [BALL.x + 620, SEA + 40], dur = REDUCED ? 1 : 1900, t0 = performance.now();
+  const glow = el("path", { fill: "none", stroke: "#b6ff3c", "stroke-width": 9, opacity: .35, "stroke-linecap": "round", "pointer-events": "none" }, world), line = el("path", { fill: "none", stroke: "#f4ffd8", "stroke-width": 3.2, "stroke-linecap": "round", "pointer-events": "none" }, world);
+  const dot = el("circle", { r: 4.6, fill: "#fff", ...ink(1.6), "pointer-events": "none" }, world), q = (p, i) => (1 - p) ** 2 * a[i] + 2 * p * (1 - p) * m[i] + p * p * b[i];
+  let d = `M${a[0]},${a[1]}`;
+  (function fly(now) {
+    const p = Math.max(0, Math.min(1, (now - t0) / dur)), x = q(p, 0), y = q(p, 1);
+    d += ` L${x.toFixed(1)},${y.toFixed(1)}`; glow.setAttribute("d", d); line.setAttribute("d", d); dot.setAttribute("cx", x); dot.setAttribute("cy", y);
+    if (p < 1) { requestAnimationFrame(fly); return; }
+    dot.remove(); sfx.plop(0);
+    if (!found.has("ball")) discover("ball"); else toast(`<b>${280 + Math.floor(Math.random() * 90)} yards.</b> In the sea, but still.`);
+    [glow, line].forEach((n) => { n.style.transition = "opacity 1.2s"; n.style.opacity = 0; }); setTimeout(() => { glow.remove(); line.remove(); ball.style.opacity = 1; ballGone = false; }, 1500);
+  })(t0);
+}
+/* The grumpy cloud: a bolt to the Spark Tower, and the whole island goes dark for a moment. */
+let storming = false;
+function strike() {
+  if (storming) return; storming = true;
+  const e = APPS.find((a) => a.id === "electric-city"), x0 = STORM.x - 2, y0 = STORM.y + 14, x1 = e.x, y1 = e.y - 128;
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, bolt = el("path", { d: `M${x0},${y0} L${mx + 14},${my - 4} L${mx - 6},${my + 2} L${x1},${y1}`, fill: "none", stroke: "#fff27a", "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round", "pointer-events": "none" }, world);
+  tone(70, .9, "sawtooth", .06); tone(48, 1.3, "square", .03, .08);
+  if (!REDUCED) { scene.classList.add("flash"); setTimeout(() => scene.classList.remove("flash"), 70); }
+  setTimeout(() => { bolt.remove(); scene.classList.add("blackout"); }, 180);
+  setTimeout(() => toast("Power's out. Good thing someone is building a game about this."), 400);
+  setTimeout(() => { scene.classList.remove("blackout"); sfx.hum(); storming = false; discover("storm"); }, 2700);
+}
+/* Poke the cat three times and it stops being a normal cat. */
+let pokes = 0, pokeT = 0, powered = false;
+function powerCat() {
+  powered = true; pokes = 0;
+  const { x, y } = CAT, spikes = (R, r, n) => Array.from({ length: n * 2 + 1 }, (_, i) => { const a = Math.PI + Math.PI * i / (n * 2), k = i % 2 ? R * (1 + .5 * Math.sin(Math.PI * i / (n * 2))) : r; return [x + Math.cos(a) * k * .92, y + 2 + Math.sin(a) * k]; });
+  const aura = el("g", { class: "aura" }); catParts.g.insertBefore(aura, catParts.g.firstChild); isle.appendChild(catParts.g); // in front of everything while it lasts
+  el("polygon", { points: pts(spikes(50, 30, 7)), fill: "#ffd83d", opacity: .55 }, aura); el("polygon", { points: pts(spikes(38, 24, 6)), fill: "#fff6b8", opacity: .9 }, aura);
+  isle.classList.add("rumble"); [110, 147, 196, 262, 349, 466, 622].forEach((f, i) => tone(f, .5, "sawtooth", .025, i * .13));
+  setTimeout(() => { catParts.g.style.transition = "transform 1s cubic-bezier(.3,0,.2,1)"; catParts.g.style.transformOrigin = `${x}px ${y}px`; catParts.g.style.transform = "translateY(-30px) scale(1.55)"; }, 250);
+  setTimeout(() => isle.classList.remove("rumble"), 1300);
+  setTimeout(() => { toast("The cat has been holding back this whole time."); }, 900);
+  setTimeout(() => { catParts.g.style.transform = ""; aura.remove(); setTimeout(() => { catParts.g.style.transition = ""; powered = false; }, 1000); discover("power"); }, 3600);
+}
+/* Find every secret and a sky whale swims by. */
+function visitor() {
+  if (currentId || listOpen || document.hidden) { setTimeout(visitor, 1200); return; } // waits until the island is in view
+  if (document.getElementById("whale")) return;
+  const g = el("g", { id: "whale", "pointer-events": "none" }); world.insertBefore(g, isle);
+  const w = el("g", {}, g);
+  el("path", { d: "M-150,6 Q-196,-4 -214,-44 Q-182,-34 -168,-20 Q-160,-44 -132,-54 Q-142,-22 -128,-6 Z", fill: "#3f5fb0", ...ink(4) }, w);
+  el("path", { d: "M-150,2 Q-90,-78 40,-74 Q150,-68 158,0 Q156,58 60,64 Q-70,70 -150,2 Z", fill: "#5a80d8", ...ink(4) }, w);
+  el("path", { d: "M-96,38 Q-10,10 156,10 Q150,58 60,64 Q-40,68 -96,38 Z", fill: "#eaf2ff", ...ink(3) }, w);
+  for (let k = 0; k < 5; k++) el("path", { d: `M${10 + k * 26},${62 - k * 3} Q${30 + k * 24},${40 - k * 3} ${44 + k * 24},${18 - k}`, fill: "none", stroke: "#a9bfe8", "stroke-width": 3 }, w);
+  el("circle", { cx: 112, cy: -14, r: 6, fill: INK }, w); el("circle", { cx: 114, cy: -16, r: 2, fill: "#fff" }, w); el("path", { d: "M128,12 q14,4 24,-4", fill: "none", ...ink(3) }, w);
+  el("path", { d: "M20,44 Q-6,92 -44,98 Q-36,64 -14,40 Z", fill: "#4a6ec4", ...ink(4) }, w);
+  el("ellipse", { cx: 34, cy: -74, rx: 44, ry: 11, class: "grass-hi", ...ink(3) }, w); tree(w, 22, -76, false); tree(w, 50, -75, false);
+  [[196, 2.6], [247, 2.4], [165, 3]].forEach(([f, d], i) => tone(f, d, "sine", .05, i * 1.1));
+  const t0 = performance.now(), dur = 15000;
+  if (REDUCED) { g.setAttribute("transform", "translate(560 190) scale(.8)"); setTimeout(() => g.remove(), 6000); return; }
+  (function swim(now) { const p = (now - t0) / dur; if (p >= 1) { g.remove(); return; } g.setAttribute("transform", `translate(${(-260 + 1560 * p).toFixed(1)} ${(190 + Math.sin(p * 9) * 26).toFixed(1)}) rotate(${(Math.cos(p * 9) * 5).toFixed(1)}) scale(.95)`); requestAnimationFrame(swim); })(t0);
+}
 function pokeCat() {
+  if (powered) return;
+  const now = performance.now(); pokes = now - pokeT < 4500 ? pokes + 1 : 1; pokeT = now;
+  if (pokes >= 3) { discover("cat"); powerCat(); return; }
   if (!catAwake) {
     catAwake = true; catParts.z.style.display = "none";
     catParts.eyes.setAttribute("d", `M${CAT.x - 16},${CAT.y - 10} a1.6 1.6 0 1 0 0.1 0 M${CAT.x - 10},${CAT.y - 10} a1.6 1.6 0 1 0 0.1 0`);
     catParts.eyes.setAttribute("stroke-width", 2.4);
     sfx.mrrp(); toast("Mrrp?"); discover("cat");
     setTimeout(() => { catAwake = false; catParts.z.style.display = ""; catParts.eyes.setAttribute("d", `M${CAT.x - 17},${CAT.y - 10} h3 M${CAT.x - 11},${CAT.y - 10} h3`); catParts.eyes.setAttribute("stroke-width", 1.4); }, 4000);
-  } else { sfx.mrrp(); toast("The cat would like to go back to sleep."); }
+  } else { sfx.mrrp(); toast("It really wants to go back to sleep."); }
 }
 function openDoor() {
   doorOpen = !doorOpen;
@@ -1191,13 +1338,13 @@ const TIME_ICON = {
 const btnTime = document.getElementById("btn-time"), btnSound = document.getElementById("btn-sound");
 function setTime(t) {
   scene.dataset.time = t; store.set("time2", t);
-  btnTime.innerHTML = TIME_ICON[t]; btnTime.setAttribute("aria-label", `Time of day: ${t}. Change`);
+  btnTime.innerHTML = TIME_ICON[t] + `<span>${t[0].toUpperCase() + t.slice(1)}</span>`; btnTime.setAttribute("aria-label", `Time of day: ${t}. Change`);
 }
 btnTime.addEventListener("click", () => { const t = TIMES[(TIMES.indexOf(scene.dataset.time) + 1) % TIMES.length]; setTime(t); sfx.click(); toast(t === "night" ? "Night. The fireflies are out." : t === "day" ? "Morning on the island." : "Back to dusk."); });
 function setSound(on) {
   soundOn = on; store.set("sound", on);
   btnSound.setAttribute("aria-pressed", String(on)); btnSound.setAttribute("aria-label", on ? "Sound on. Mute" : "Sound off. Unmute");
-  btnSound.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#f3f5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/>${on ? '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
+  btnSound.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#f3f5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/>${on ? '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg><span>Sound ${on ? "on" : "off"}</span>`;
 }
 btnSound.addEventListener("click", () => { setSound(!soundOn); sfx.click(); });
 setTime(store.get("time2", "day")); setSound(soundOn);
@@ -1233,21 +1380,21 @@ function applyCam() {
 }
 function clampCam() {
   cam.w = Math.max(220, Math.min(home.w * 1.25, cam.w));
-  cam.cx = Math.max(140, Math.min(860, cam.cx));
-  cam.cy = Math.max(200, Math.min(720, cam.cy));
+  cam.cx = Math.max(100, Math.min(900, cam.cx));
+  cam.cy = Math.max(180, Math.min(800, cam.cy));
 }
 function fitHome() {
   const { W, H } = viewSize();
   const portrait = H > W * 1.05;
-  // island, labels and rings span about x 150..850 and y 140..790 (center 465, height 650)
+  // island, labels and rings span about x 64..936 and y 150..850 (center 498, height 700)
   const mast = (document.querySelector(".masthead") || {}).offsetHeight || (portrait ? 140 : 95);
   const foot = portrait ? 58 : 0; // the round buttons along the bottom on phones
-  const room = Math.max(200, H - mast * .8 - foot); // keep the island clear of the masthead and those buttons
-  home.w = Math.max(portrait ? 680 : Math.max(800, 780 * W / H), 650 * W / room);
-  const topCover = mast * .8 * home.w / W; // masthead covers the top of the view
-  home.cx = portrait ? 511 : 500 - (mast > 200 ? Math.max(0, Math.min(90, (home.w - 900) * .3)) : 0); // on wide screens, step aside for the intro panel
-  home.cy = 465 - topCover / 2;
-  if (portrait) home.cy = Math.max(home.cy, 752 + (foot - H / 2) * home.w / W); // the lowest name tags stay tappable
+  const room = Math.max(200, H - mast * .95 - foot); // keep the island clear of the masthead and those buttons
+  home.w = Math.max(portrait ? 684 : Math.max(880, 800 * W / H), 700 * W / room);
+  const topCover = mast * .95 * home.w / W; // masthead covers the top of the view
+  home.cx = portrait ? 512 : 500 - (mast > 200 ? Math.max(0, Math.min(90, (home.w - 900) * .3)) : 0); // on wide screens, step aside for the intro panel
+  home.cy = 498 - topCover / 2 + (portrait ? foot * home.w / W / 2 : 0);
+  if (portrait) home.cy = Math.max(home.cy, 826 + (foot - H / 2) * home.w / W); // the lowest name tags stay tappable
 }
 function flyTo(t, ms) {
   if (REDUCED) { Object.assign(cam, t); clampCam(); applyCam(); return; }
@@ -1311,6 +1458,9 @@ world.addEventListener("click", (e) => {
     else if (k === "cat") pokeCat();
     else if (k === "door") openDoor();
     else if (k === "crystal") ringCrystal(+toy.dataset.n);
+    else if (k === "junk") { open("junkyard"); setTimeout(() => discover("yard"), 900); }
+    else if (k === "ball") hitBall();
+    else if (k === "storm") strike();
     else if (k === "drone") catchDrone(drones.find((d) => d.g === toy));
     return;
   }
@@ -1406,6 +1556,24 @@ function renderAbout(a) {
   shop.querySelectorAll("[data-hi]").forEach((l) => l.addEventListener("click", () => tick(3)));
   shop.querySelector("#goal-hi").addEventListener("click", () => { tiles.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" }); tiles.classList.remove("nudge"); void tiles.offsetWidth; tiles.classList.add("nudge"); });
 }
+/* The junkyard card: each dropped project gets one line on what it was and one on what happened to it. */
+function renderYard(a) {
+  shop.style.setProperty("--c", a.color);
+  shop.innerHTML = `
+    <div class="bench yard"><svg id="yard-pic" viewBox="0 0 560 210" role="img" aria-label="A heap of old rockets, screens, tires and cogs on a small floating island"><defs><linearGradient id="ydSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#59618f"/><stop offset=".65" stop-color="#d99a78"/><stop offset="1" stop-color="#f3cf9a"/></linearGradient></defs><rect width="560" height="210" fill="url(#ydSky)"/></svg>
+      <div class="readout">You found it</div><button class="shop-x" id="shop-x" type="button" aria-label="Close the junkyard">×</button></div>
+    <div class="shop-body reveal">
+      <div class="top"><div><h2 id="shop-title">${esc(a.name)}</h2><div class="full">${esc(a.place)}</div></div></div>
+      <p class="lede">Where projects go when I stop mentioning them.</p>
+      <ul class="junk">${JUNK.map((j) => `<li><div class="jh"><b>${esc(j.name)}</b><span>${esc(j.when)}</span></div><p>${esc(j.what)}</p><p class="why"><span class="k">What happened</span>${esc(j.why)}</p></li>`).join("")}</ul>
+      <p class="log">No refunds. Plenty of room for more.</p>
+      <div class="nav one"><button type="button" data-close>Back to island</button></div>
+    </div>`;
+  const pic = shop.querySelector("#yard-pic");
+  [[64, 46, 8], [88, 58, 6], [482, 40, 7]].forEach(([x, y, r]) => el("path", { d: `M${x - r * 2},${y} q${r},${-r} ${r * 2},0 q${r},${-r} ${r * 2},0`, fill: "none", ...ink(2.4) }, pic));
+  drawYard(pic, 280, 116, .74);
+  wireShop();
+}
 /* The way in: one big button to the project's own site, or a plain line when it has none yet. */
 function goHTML(a) {
   const main = a.links.find((l) => l[2] === "primary");
@@ -1414,6 +1582,7 @@ function goHTML(a) {
 }
 function render(a) {
   if (a.id === "about") { renderAbout(a); return; }
+  if (a.id === "junkyard") { renderYard(a); return; }
   const links = a.links.filter((l) => l[2] !== "primary").map(([label, href]) => `<a class="btn" href="${href}" target="_blank" rel="noopener">${esc(label)}</a>`).join("");
   shop.style.setProperty("--c", a.color);
   shop.innerHTML = `
@@ -1459,14 +1628,14 @@ document.addEventListener("click", (e) => {
 const RENAMED = { kinvest: "big-someday", giftgrow: "big-someday", bigsomeday: "big-someday", astrology: "astro" };
 function open(id, fromNav) {
   id = RENAMED[id] || id;
-  const a = APPS.find((x) => x.id === id); if (!a) return;
+  const a = id === "junkyard" ? (JUNK.length ? YARD : null) : APPS.find((x) => x.id === id); if (!a) return;
   if (!currentId) { lastFocus = document.activeElement; camBefore = { cx: cam.cx, cy: cam.cy, w: cam.w }; }
   currentId = id; openedAt = performance.now(); findsPanel.hidden = true; hideHint();
   flyTo({ cx: a.x, cy: a.y - a.spot.h * .6, w: 300 });
   render(a); setCalm(true);
   backdrop.hidden = false; shop.hidden = false;
   requestAnimationFrame(() => { backdrop.classList.add("open"); shop.classList.add("open"); });
-  shop.querySelector(fromNav ? "[data-go]" : "#shop-x").focus({ preventScroll: true });
+  (fromNav && shop.querySelector("[data-go]") || shop.querySelector("#shop-x")).focus({ preventScroll: true });
   try { if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id); } catch (_) {}
 }
 function close() {
