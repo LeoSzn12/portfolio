@@ -660,7 +660,7 @@ const sfx = {
 
 /* ---------- Island geometry ---------- */
 // Tall screens get a tall island and wide screens a wide one, so the projects spread out and still fit without dragging.
-const TALL = innerHeight > innerWidth * 1.05;
+const SIZED = innerWidth > 50, TALL = SIZED ? innerHeight > innerWidth * 1.05 : screen.height > screen.width * 1.05;
 const CX = 500, CY = TALL ? 515 : 430, RX = TALL ? 318 : 486, RY = TALL ? 322 : 208, EDGE = CY + 30;
 const SEA = TALL ? 930 : 704;
 const rim = (dx) => EDGE + RY * Math.sqrt(Math.max(0, 1 - (dx / RX) ** 2)); // y of the island's front edge
@@ -1671,7 +1671,12 @@ function tick(now) {
   }
   requestAnimationFrame(tick);
 }
+let flip = 0;
 function layout() {
+  // turned the phone or reshaped the window: draw the island that fits, with the same card open
+  clearTimeout(flip);
+  const turned = () => SIZED && innerWidth > 50 && (innerHeight > innerWidth * 1.05) !== TALL;
+  if (turned()) flip = setTimeout(() => { if (turned()) location.reload(); }, 300);
   const r = world.getBoundingClientRect();
   if (r.width < 2 || r.height < 2) return;
   setMobileBoardHeight(); fitHome();
