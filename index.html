@@ -594,7 +594,7 @@ const APPS = [
 ];
 
 /* The junkyard's contents: names of dropped projects only, and never a link. While the list is empty, the card shows nameless wrecks. */
-const JUNK = ["Origin Graph", "Market Wars", "AgentDesk", "LM Council", "OpenClaw Meter", "BookTok Trailer Studio", "Looma"];
+const JUNK = ["Origin Graph", "Market Wars", "AgentDesk", "LM Council", "OpenClaw Meter", "BookTok Trailer Studio", "Looma", "Gridiron AI", "Lead Generation App", "AI Coding Tutor"];
 const WRECKS = [
   ["A rusty rocket", "Never left the pad."],
   ["A cracked screen", "Nobody remembers what was on it."],
@@ -1115,7 +1115,7 @@ APPS.forEach((a) => {
   const dot = el("circle", { cx: a.x - tw / 2 + 13, cy: a.y + d + 23 + more / 2, r: 4.5, fill: a.color, ...ink(1.4) }, tag);
   const t = el("text", { x: a.x + 6, y: a.y + d + 29.5, "text-anchor": "middle", fill: INK, "font-family": "Sora, system-ui, sans-serif", "font-size": 19, "font-weight": 800 }, tag);
   if (lines.length === 1) t.textContent = label;
-  else lines.forEach((l, i) => { el("tspan", { x: a.x + 6, dy: i ? 20 : 0 }, t).textContent = l; });
+  else lines.forEach((l, i) => { if (i) t.append(" "); el("tspan", { x: a.x + 6, dy: i ? 20 : 0 }, t).textContent = l; });
   const spans = [...t.querySelectorAll("tspan")];
   // once the font is in, size the plate to the word so the dot never touches it
   const fit = () => { let n = 0; try { n = spans.length ? Math.max(...spans.map((q) => q.getComputedTextLength())) : t.getComputedTextLength(); } catch (_) {} if (!n) return; const w = n + 38; plate.setAttribute("x", a.x - w / 2); plate.setAttribute("width", w); dot.setAttribute("cx", a.x - w / 2 + 14); t.setAttribute("x", a.x + 6); };
