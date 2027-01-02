@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Ankit Patel | I build apps with AI</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="I'm not an engineer. I learned to build with AI, and now my apps are live: two on the App Store, three more on the web, four in progress. Each one is a building on this island.">
+<meta name="description" content="I'm not an engineer. I learned to build with AI, and now my apps are live: two on the App Store, four more on the web, three in progress. Each one is a building on this island.">
 <meta property="og:title" content="Ankit Patel | I build apps with AI">
 <meta property="og:description" content="I'm not an engineer. I learned to build with AI, and now my apps are live. Two are on the App Store. Tap a building to see how each one was built.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ankitpatel.si/">
-<meta property="og:image" content="https://ankitpatel.si/og.png?v=0101">
+<meta property="og:image" content="https://ankitpatel.si/og.png?v=0102">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ankit Patel: I'm not an engineer. I learned to build with AI, and now my apps are live. A floating island with one building per app.">
@@ -334,12 +334,17 @@ a { color: inherit; }
 }
 .bench { position: relative; flex: none; background: #0a1026; }
 .bench svg { display: block; width: 100%; height: auto; }
-.bench .readout { position: absolute; left: 16px; top: 14px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--c); text-shadow: 0 0 10px var(--c); }
+.bench .readout { position: absolute; left: 16px; top: 14px; right: 68px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--c); text-shadow: 0 0 10px var(--c); }
 .shop-x { position: absolute; right: 12px; top: 10px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(14,21,48,.8); cursor: pointer; font-size: 22px; line-height: 1; display: grid; place-items: center; }
 .shop-body { overflow-y: auto; overscroll-behavior: contain; padding: 18px max(20px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 14px; }
 .shop-body .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .shop-body h2 { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1.05; margin: 0; letter-spacing: -0.02em; }
 .shop-body .full { font-family: var(--font-mono); font-size: 11px; color: var(--ink-dim); letter-spacing: .08em; text-transform: uppercase; }
+.hook { font-family: var(--font-display); font-weight: 800; font-size: 20px; line-height: 1.22; letter-spacing: -.01em; margin: 0; color: var(--c); text-wrap: balance; }
+.pitch-top { display: flex; flex-direction: column; gap: 7px; } .pitch-top .lede { font-size: 16px; line-height: 1.42; }
+.pcard .hook { font-size: 16.5px; }
+/* very short screens: the one-liner, then the button, then the rest, so the link is never below the fold */
+@media (max-width: 899px) and (max-height: 560px) { .pitch-top { display: contents; } .shop-body > .top { order: -4; } .pitch-top .hook { order: -3; font-size: 18px; } .shop-body > .go { order: -2; } .pitch-top .lede { order: -1; } .shop-body > .sealed { order: -1; } }
 .shop-body .lede { font-size: 17px; line-height: 1.45; margin: 0; max-width: 60ch; }
 .sect-k { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 6px; }
 .scan { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
@@ -459,7 +464,7 @@ a { color: inherit; }
       </div>
       <div class="intro" id="intro">
         <p class="sub-in">I try every new AI tool by building something real with it, one experiment at a time.</p>
-        <p class="lead">Immerse and Blink Stop are on the App Store. First Week, Big Someday and Golfy run right in your browser. Four more are on the bench.<span class="lead-more"> Each building here is one of them.</span></p>
+        <p class="lead">Immerse and Blink Stop are on the App Store. First Week, Big Someday, Golfy and Routine run right in your browser. Three more are on the bench.<span class="lead-more"> Each building here is one of them.</span></p>
         <p class="role">Open to collaborations, projects and the right team</p>
         <nav class="cta" aria-label="About and social links">
           <button type="button" class="cta-main" id="btn-me">About me</button>
@@ -469,7 +474,7 @@ a { color: inherit; }
         </nav>
       </div>
     </header>
-    <div class="hint" id="hint">Tap a building<span class="eb-more"> to go inside</span></div>
+    <div class="hint" id="hint">9 apps. Tap one.</div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <nav class="social" id="social" aria-label="Find Ankit online">
       <a href="https://www.linkedin.com/in/ankitpatel12/" target="_blank" rel="noopener" aria-label="LinkedIn"><b>in</b></a>
@@ -503,35 +508,40 @@ a { color: inherit; }
 /* ---------- Shared project data (from the live portfolio) ---------- */
 const APPS = [
   { id: "immerse", agents: {"lines": ["Started in August 2025 as a Replit project, built with Replit's AI agent: 567 commits through December 2025.", "Book upload, chapter audio with OpenAI voices, FFmpeg trailers and character portraits, on React, Vite and Express."], "unverified": "I built the App Store app and immersebooks.com in a separate codebase, so their later work isn't in this history."}, built: "Started on Replit's AI agent (567 commits in five months), then shipped the iPhone app and the website: trailers, character chat, recaps and reader shelves.", name: "Immerse", color: "#8d7bff", icon: "book", status: ["Live", "live"],
-    pitch: "Cinematic book trailers, a cast you can meet, and a bookshelf that shows who you are as a reader.",
+    hook: "Pick your next book the way you pick a movie.",
+    pitch: "Watch the trailer, meet the cast, then save it to a shelf that shows your taste. If you're behind on a series, it catches you up.",
     scan: ["Watch a book's trailer and meet its characters before you pick what to read next",
            "Catch up on a series with book-by-book recaps, or read the classics with audio",
            "Find books by trope or mood, and build a shelf with your Top 5 and half-star reviews"],
     tags: ["iPhone app", "Web"], standout: ["Standout", "Character chat: talk with the cast of a book."],
     links: [["Visit Immerse", "https://immersebooks.com", "primary"], ["App Store", "https://apps.apple.com/app/id6761164604"]] },
   { id: "blink-stop", agents: {"lines": ["Began as a web game in November 2025, then became an iPhone app in fall 2026: on-device MediaPipe face tracking wrapped with Capacitor.", "Claude Code wrote or co-wrote 60 of the 128 commits, including Balloon Pop, Blink Rush, Sharpeye and the App Store prep.", "GitHub Actions builds the iPhone app in the cloud and sends it to TestFlight after an approval step."], "unverified": "The release dates aren't in the code history; they're on the App Store listing."}, built: "Took a web game to the App Store with Claude Code: on-device face tracking, cloud builds to TestFlight, and new modes that land on the web first.", name: "Blink Stop", color: "#ff4d6d", icon: "eye", status: ["Live", "live"],
-    pitch: "Party games you play with your eyes. Blink to pop balloons, or hold a stare longer than everyone else in the room.",
+    hook: "Party games you play with your eyes.",
+    pitch: "Your phone's camera watches you blink. Blink to pop balloons, or hold your stare and outlast your friends. Up to 8 people can play on one phone.",
     scan: ["Pass the phone with 2 to 8 players, or play the daily Balloon Pop, where everyone gets the same balloons",
-           "New on the website: Blink Rush, Sharpeye, Blink Slice, and a New Year countdown you can't blink through",
+           "New on the website: Blink Rush, Sharpeye and Blink Slice",
            "Face tracking runs on the device, and the camera picture never leaves it"],
     tags: ["JavaScript", "MediaPipe", "Capacitor", "iOS", "Vercel"], standout: ["AI inside", "An on-device face-landmark model catches every blink in real time."],
     links: [["Play Blink Stop", "https://www.playblinkstop.com", "primary"], ["App Store", "https://apps.apple.com/us/app/blink-stop/id6822026817"], ["Code", "https://github.com/LeoSzn12/blink-stop"]] },
   { id: "first-week", agents: {"lines": ["Started in July 2026 from a fresh Next.js app. CLAUDE.md points to one AGENTS.md, so every agent works from the same rules.", "Codex prepared the friends-and-deploy release. Claude Code built artist mode in December 2026 and keeps the web version shipping.", "Before a build goes out, a scripted check plays both games in a phone-sized browser."], "unverified": "Many of the earlier commits don't say which agent wrote them."}, built: "Built with agents from one AGENTS.md rulebook: the song drafts, the computer rivals, the release week and a check that plays the game before it ships.", name: "First Week", color: "#ffc83f", icon: "record", status: ["Live on the web", "live"],
-    pitch: "Draft an album on a budget, drop it, and see whose record sells more in its first week.",
+    hook: "It's fantasy football for albums.",
+    pitch: "Pick an artist, draft seven songs with $22, and drop the album. Whoever sells more in the first week wins. Play the computer or pass your phone around.",
     scan: ["Artist mode: one artist, seven songs, $22 to spend, and the hits cost more",
            "Play the computer, or pass one phone around with 2 to 4 friends",
            "Or draft across Hip-Hop, R&B, Country, EDM, Bollywood and whole decades, with a new Today's Drop to beat"],
     tags: ["Next.js", "TypeScript", "Zustand", "Web Audio", "GitHub Pages"], standout: ["What makes it fun", "Every song sits on a cover the game drew itself, and every dollar on a hit is one you can't spend later."],
     links: [["Play First Week", "https://firstweek.ankitpatel.si/artist/", "primary"], ["All game modes", "https://firstweek.ankitpatel.si/"], ["Code", "https://github.com/LeoSzn12/album-architect"]] },
   { id: "big-someday", agents: {"lines": ["Abacus DeepAgent built the first full version in January 2026.", "AGENTS.md holds a permanent agent charter, and CLAUDE.md and GEMINI.md sit beside it. Its money rule: the app never holds the money.", "Claude Code handled the launch work, and it opened to everyone as Big Someday on December 26, 2026."], "unverified": "The October commits don't say which agent wrote them.", "src": "From the project's code history and launch notes."}, built: "Abacus DeepAgent built the first version, and Claude Code took it to launch. Every agent works from one charter whose first rule is that the app never touches the money.", name: "Big Someday", color: "#ff9a6b", icon: "gift", status: ["Live on the web", "live"],
-    pitch: "A private gift page for your kid. Family chips in for the big things, leaves notes and comes to the party.",
+    hook: "One link for your kid's birthday, instead of one more toy.",
+    pitch: "Text it to family. They can RSVP, leave a note your kid reads when they're older, or chip in for things like swim lessons and college.",
     scan: ["One link for every birthday: goals, party RSVPs, gift ideas and sizes",
            "Gifts go straight to an account the parents already have, so Big Someday never holds the money",
            "Every note is kept, with sealed letters that open when they turn 18"],
     tags: ["Next.js", "TypeScript", "Resend"], standout: ["Why I made it", "I wanted to be part of a friend's kid's someday, and an envelope didn't feel like enough."],
     links: [["Visit Big Someday", "https://bigsomeday.com", "primary"], ["See a sample page", "https://bigsomeday.com/sample"]] },
   { id: "golfy", agents: {"lines": ["Started in November 2026 and built with Claude Code, which wrote or co-wrote 16 of the 21 commits.", "The phone app and its 22 tools for Claude and ChatGPT share the same golf math.", "The shot tracer and the swing analysis both run right on the phone. A script films made-up swings to score the tracer before I try it on real ones."], "unverified": null}, built: "Built with Claude Code: a phone web app and a set of MCP tools for AI assistants, both running on the same golf math.", name: "Golfy", color: "#a3e635", icon: "flag", status: ["Live on the web", "live"],
-    pitch: "Hand a friend your phone and swing. Golfy films the shot, looks for the ball in flight and draws its line on the replay.",
+    hook: "The line you see on TV golf, drawn on your own shot.",
+    pitch: "Hand a friend your phone and swing. Golfy looks for the ball in the air and traces it on the replay. It also tells you how far to the green and which club to hit.",
     scan: ["One button, Ready to swing. The shot tracer is new and still being tested on real swings",
            "Mark your ball, walk to it, and GPS tells you how far it went. Lost it? The ball finder points you back",
            "GPS distances to the green, and a club pick for the wind and your own yardages",
@@ -539,28 +549,32 @@ const APPS = [
     tags: ["JavaScript", "GPS", "MediaPipe", "MCP", "Vercel"], standout: ["AI inside", "It checks your swing for tempo, head movement and weight shift, with a drill for each."],
     links: [["Open Golfy", "https://golfy.ankitpatel.si", "primary"]] },
   { id: "astro", agents: {"lines": ["Started in December 2026 and built with Claude: the chart math, the plain-English readings and the tests.", "One agent builds it. A second one, which didn't, works through the math again on its own and tests the readings against the charts.", "The chart math was compared with a separate program on 400 made-up births."], "unverified": null, "src": "From Astro's own build notes."}, built: "Building it with Claude, with a second agent that rechecks the first one's math and reads every line against the chart.", name: "Astro", color: "#c77dff", icon: "star", status: ["In the works", "dev"],
-    pitch: "The astrology app that explains itself, in plain English, with the reason behind every line.",
+    hook: "Your birth chart, in plain English.",
+    pitch: "Every line comes with the reason behind it. See it the Western, Vedic or Chinese way, and go as deep as you want. You don't need to know any astrology.",
     scan: ["Every term explained: what it is and why it matters",
            "Switch between Western, Vedic and Chinese readings, or see them together",
            "Pick how deep it goes: Simple, Why or Expert"],
     tags: ["JavaScript", "Web app"], standout: ["Who it's for", "Anyone curious about their chart who wants it in plain words."],
     links: [], sealed: "Not open yet. I'm still building it." },
   { id: "electric-city", agents: {"lines": ["It began as one web file. In November 2026 Claude Code wrapped it as an offline iPhone and iPad app, with tests, privacy pages and an App Store listing.", "In December agents started rebuilding it in 3D: the town, an open dollhouse and Volt are modeled in Blender, and every circuit lights up on its own.", "Then six AI play-testers, from a kid to an electrician, went through the jobs and found about 60 things to fix."], "unverified": null, "src": "From the project's code history and build notes."}, built: "Took it from a one-file web game to an iPhone and iPad app with Claude Code, and now to a 3D town modeled in Blender by agents.", name: "Electric City", color: "#3fd2ff", icon: "bolt", status: ["In testing", "test"],
-    pitch: "A storm knocks out the whole town, and you bring the lights back. Along the way you learn how electricity really works.",
+    hook: "A storm took out the power. You get to fix it.",
+    pitch: "Wire up houses, high rises and a stadium in a 3D town, and learn how electricity really works along the way. It's made for kids, and grown-ups learn from it too.",
     scan: ["31 jobs in 3D: a house, apartments and a high rise, a stadium on game night, and a blast yard",
            "Made for kids, and deep enough for grown-ups who want to know their breakers and switchgear",
            "In the blast yard you set off the mistakes, replay them in slow motion, then pick what would have stopped them"],
     tags: ["Blender", "JavaScript", "iOS"], standout: ["The big moment", "You make the last connection with your own hands, and the street lights up."],
     links: [], sealed: "Not open yet. It's in testing." },
-  { id: "eios", agents: {"lines": ["Built since July 2026. About two thirds of the 83 commits are written or co-written with Claude.", "The web app answers from a private library of sources and shows the passages it cites.", "In December 2026 the Claude plugin was rebuilt to be much shorter, with a separate mode that debates the big decisions in full."], "unverified": null}, built: "Built with Claude: a web app that answers from cited sources, and a Claude plugin that pressure-tests a decision and gives one clear call.", name: "EIOS", full: "Executive Intelligence OS", color: "#c9d0ff", icon: "council", status: ["In development", "dev"],
-    pitch: "A council of AI advisors for hard decisions. It argues the other side, then gives you one clear call.",
-    scan: ["One answer you can act on, with the strongest case against it",
-           "One step for this week, and what would change its mind",
-           "Remembers your decisions, so you can check later which ones were right"],
+  { id: "eios", agents: {"lines": ["Built since July 2026. About two thirds of the 83 commits are written or co-written with Claude.", "The web app answers from a private library of sources and shows the passages it cites.", "In January 2027 the Claude plugin was rebuilt so each advisor answers on its own before the plan is written."], "unverified": null}, built: "Built with Claude: a web app that answers from cited sources, and a Claude plugin where four advisors answer on their own before you get one plan.", name: "Executive AI Council", sign: ["Executive", "AI Council"], color: "#c9d0ff", icon: "council", status: ["In development", "dev"],
+    hook: "A boardroom for people who don't have one.",
+    pitch: "Ask a business question and four AI advisors each answer it. You see where they disagree, then you get one plan. It's for founders and small business owners.",
+    scan: ["Four advisors answer the same question, so you hear more than one side",
+           "Show it something you made and get it back with fixes, or have them debate a choice",
+           "Keeps your decisions, so you can check later which ones were right"],
     tags: ["TypeScript", "Turborepo", "Claude API", "Claude plugin"], standout: ["AI inside", "It also comes as a Claude plugin, so the council can work right inside Claude."],
     links: [], sealed: "No public site yet. I'm still building it." },
   { id: "routine", agents: {"lines": ["Started November 16, 2026: a Cloudflare Worker with a D1 database, plus agent tools (MCP) so an assistant can check you in and plan your day.", "Claude Code added the research-based habit coach and the GitHub Actions deploy to Cloudflare."], "unverified": "The first build commit is signed \"Routine builder\", so the agent behind it isn't named."}, built: "Turned my own points system into an app with MCP tools, so any AI assistant can check you in and plan your day. Claude Code added the coach and the deploy.", name: "Routine", color: "#4ef09a", icon: "ring", status: ["Live on the web", "live"],
-    pitch: "The points system I've run on a whiteboard for 15+ years, turned into a daily habit coach.",
+    hook: "Three small habits. Three days. Then you level up.",
+    pitch: "It's the points system I've kept on a whiteboard for 15+ years, turned into an app. Miss a day and you don't lose your level. The coach helps you make it smaller and start again.",
     scan: ["Pick 3 small habits, do them for 3 days, and level up",
            "Coaching tips grounded in habit research",
            "Ask your own AI assistant to check you in or plan your day"],
@@ -569,7 +583,7 @@ const APPS = [
   { id: "toolbox", name: "The Toolbox", short: "Toolbox", color: "#ff7ad9", icon: "wrench", status: ["Always growing", "dev"],
     pitch: "The models, agents and tools I keep reaching for, and what I use each one for. New ones get tried the week they drop.",
     scan: ["Agents that write code with me: Claude Code, Codex, Gemini, Antigravity and Abacus DeepAgent",
-           "Models inside my apps: on-device face tracking with MediaPipe in Blink Stop, and Claude in EIOS",
+           "Models inside my apps: on-device face tracking with MediaPipe in Blink Stop, and Claude in Executive AI Council",
            "3D, video and launch content: Blender, Google Flow, Remotion and FFmpeg",
            "Shipping: GitHub Actions, Vercel, Cloudflare and Capacitor for iOS"],
     tags: [], standout: ["How I work", "I give agents a written charter or rulebook, then review and ship what they build."],
@@ -679,7 +693,7 @@ const SPOTS = {
   "first-week":    { p: [248, 384], h: 70,  b: 110, w: 46, kind: "capsule",  place: "Drop Hall" },
   "electric-city": { p: [762, 386], h: 128, b: 160, w: 30, kind: "spark",    place: "Spark Tower" },
   "golfy":         { p: [800, 522], h: 40, b: 46, w: 36, kind: "links",    place: "The Back Nine" },
-  "eios":          { p: [684, 572], h: 70,  b: 88,  w: 44, kind: "rotunda",  place: "Council Rotunda" },
+  "eios":          { p: [675, 556], h: 70,  b: 88,  w: 44, kind: "rotunda",  place: "Council Rotunda" },
   "toolbox":       { p: [552, 622], h: 44,  b: 78,  w: 44, kind: "garage",   place: "Gear Garage" },
   "astro":         { at: [228, 762],  h: 62,  b: 108, w: 40, kind: "observatory", place: "Star Observatory" },
   "big-someday":   { at: [764, 740],  h: 52,  b: 98,  w: 40, kind: "cottage",  place: "Sprout Cottage" },
@@ -1095,14 +1109,16 @@ items.forEach((it) => {
 // name tags on their own layer so no roof ever hides one
 const tags = el("g", {}, isle);
 APPS.forEach((a) => {
-  const d = a.spot.at ? 20 : a.spot.w * .5, label = shortName(a), tw = label.length * 11.2 + 32;
+  const d = a.spot.at ? 20 : a.spot.w * .5, lines = a.sign || [shortName(a)], label = lines.reduce((m, l) => l.length > m.length ? l : m), tw = label.length * 11.2 + 32, more = (lines.length - 1) * 20;
   const tag = el("g", { class: "bld", "data-id": a.id, "aria-hidden": "true" }, tags);
-  const plate = el("rect", { x: a.x - tw / 2, y: a.y + d + 8, width: tw, height: 30, rx: 15, fill: "#ffffff", ...ink(2.4) }, tag);
-  const dot = el("circle", { cx: a.x - tw / 2 + 13, cy: a.y + d + 23, r: 4.5, fill: a.color, ...ink(1.4) }, tag);
+  const plate = el("rect", { x: a.x - tw / 2, y: a.y + d + 8, width: tw, height: 30 + more, rx: 15, fill: "#ffffff", ...ink(2.4) }, tag);
+  const dot = el("circle", { cx: a.x - tw / 2 + 13, cy: a.y + d + 23 + more / 2, r: 4.5, fill: a.color, ...ink(1.4) }, tag);
   const t = el("text", { x: a.x + 6, y: a.y + d + 29.5, "text-anchor": "middle", fill: INK, "font-family": "Sora, system-ui, sans-serif", "font-size": 19, "font-weight": 800 }, tag);
-  t.textContent = label;
+  if (lines.length === 1) t.textContent = label;
+  else lines.forEach((l, i) => { el("tspan", { x: a.x + 6, dy: i ? 20 : 0 }, t).textContent = l; });
+  const spans = [...t.querySelectorAll("tspan")];
   // once the font is in, size the plate to the word so the dot never touches it
-  const fit = () => { let n = 0; try { n = t.getComputedTextLength(); } catch (_) {} if (!n) return; const w = n + 38; plate.setAttribute("x", a.x - w / 2); plate.setAttribute("width", w); dot.setAttribute("cx", a.x - w / 2 + 14); t.setAttribute("x", a.x + 6); };
+  const fit = () => { let n = 0; try { n = spans.length ? Math.max(...spans.map((q) => q.getComputedTextLength())) : t.getComputedTextLength(); } catch (_) {} if (!n) return; const w = n + 38; plate.setAttribute("x", a.x - w / 2); plate.setAttribute("width", w); dot.setAttribute("cx", a.x - w / 2 + 14); t.setAttribute("x", a.x + 6); };
   fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", fit);
 });
 // a golf ball someone lost
@@ -1359,7 +1375,7 @@ list.innerHTML = APPS.map((a) => `
     <span class="dockno">${a.dock}</span>
     <span class="nm"><span class="ic">${iconSVG(a.icon, 16)}</span><span>${esc(shortName(a))}</span></span>
     <span class="pill k-${a.status[1]}"><span class="dot"></span>${esc(a.status[0])}</span>
-    <span class="pitch">${esc(a.pitch.length > 96 ? a.pitch.slice(0, 94).replace(/\s+\S*$/, "") + "…" : a.pitch)}</span>
+    <span class="pitch">${esc(a.hook ? a.hook : a.pitch.length > 96 ? a.pitch.slice(0, 94).replace(/\s+\S*$/, "") + "…" : a.pitch)}</span>
   </button></li>`).join("");
 list.addEventListener("click", (e) => { const b = e.target.closest(".row"); if (b) open(b.dataset.id); });
 list.addEventListener("pointerover", (e) => { if (e.pointerType !== "mouse") return; const b = e.target.closest(".row"); hot(b ? b.dataset.id : null); });
@@ -1594,8 +1610,8 @@ function render(a) {
     <div class="shop-body reveal">
       <div class="top"><div><h2 id="shop-title">${esc(a.name)}</h2><div class="full">${esc(a.place)}${a.full ? " · " + esc(a.full) : ""}</div></div>
         <span class="pill k-${a.status[1]}"><span class="dot"></span>${esc(a.status[0])}</span></div>
-      ${goHTML(a)}
-      <p class="lede">${esc(a.pitch)}</p>
+      ${a.hook ? `<div class="pitch-top"><p class="hook">${esc(a.hook)}</p><p class="lede">${esc(a.pitch)}</p></div>
+      ${goHTML(a)}` : `${goHTML(a)}<p class="lede">${esc(a.pitch)}</p>`}
       ${links ? `<div class="actions">${links}</div>` : ""}
       <div><div class="sect-k">${a.id === "toolbox" ? "On the wall" : "Highlights"}</div><ul class="scan">${a.scan.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
       ${a.standout ? `<div class="callout"><div class="sect-k">${esc(a.standout[0])}</div>${esc(a.standout[1])}</div>` : ""}
@@ -1628,7 +1644,7 @@ document.addEventListener("click", (e) => {
   if (performance.now() - openedAt < 350) { e.preventDefault(); return; }
   if (TOUCH) a.removeAttribute("target");
 }, true);
-const RENAMED = { kinvest: "big-someday", giftgrow: "big-someday", bigsomeday: "big-someday", astrology: "astro" };
+const RENAMED = { kinvest: "big-someday", giftgrow: "big-someday", bigsomeday: "big-someday", astrology: "astro", "executive-ai-council": "eios", "ai-council": "eios" };
 function open(id, fromNav) {
   id = RENAMED[id] || id;
   const a = id === "junkyard" ? YARD : APPS.find((x) => x.id === id); if (!a) return;
@@ -1660,7 +1676,7 @@ const PROJECTS = APPS.filter((a) => a.id !== "about" && a.id !== "toolbox");
 const HOW = [
   "Shipped two apps to the App Store: Immerse and Blink Stop",
   "Agents build from a written rulebook (AGENTS.md, CLAUDE.md); I review and ship what they make",
-  "Built tools for AI assistants: MCP tools in Routine and a Claude plugin in EIOS",
+  "Built tools for AI assistants: MCP tools in Routine and a Claude plugin in Executive AI Council",
   "Cloud builds send my iPhone apps to TestFlight after I approve them"
 ];
 const contactHTML = () => CONTACT.filter(([, href]) => href).map(([label, href]) =>
@@ -1674,8 +1690,8 @@ function renderList() {
       ${PROJECTS.map((a) => `
       <article class="pcard" style="--c:${a.color}">
         <div class="top"><h3><span class="ic">${iconSVG(a.icon, 18)}</span>${esc(a.name)}</h3><span class="pill k-${a.status[1]}"><span class="dot"></span>${esc(a.status[0])}</span></div>
+        <p class="hook">${esc(a.hook)}</p><p>${esc(a.pitch)}</p>
         ${goHTML(a)}
-        <p><span class="k">What it is</span>${esc(a.pitch)}</p>
         <p><span class="k">What I built</span>${esc(a.built || "")}</p>
         <div class="acts">${a.links.filter((l) => l[2] !== "primary").map(([label, href]) => `<a href="${href}" target="_blank" rel="noopener">${esc(label)}</a>`).join("")}<button type="button" data-shop="${a.id}">Its workshop</button></div>
       </article>`).join("")}
